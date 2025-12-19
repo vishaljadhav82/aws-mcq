@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Auto Scaling MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "AWS App Runner म्हणजे काय?",
+    "options": {
+      "A": "Fully managed service for deploying web applications and APIs",
+      "B": "Service for managing EC2 instances",
+      "C": "Serverless function service",
+      "D": "Container registry only"
+    },
+    "answer": "A",
+    "explanation": "App Runner is a fully managed service to deploy containerized web apps and APIs without managing servers."
+  },
+  {
+    "id": 2,
+    "question": "AWS App Runner underlying infrastructure कोण manage करतो?",
+    "options": {
+      "A": "AWS",
+      "B": "User",
+      "C": "ECS",
+      "D": "EC2 only"
+    },
+    "answer": "A",
+    "explanation": "App Runner AWS-managed compute environment वापरतो, user infrastructure manage करत नाही."
+  },
+  {
+    "id": 3,
+    "question": "App Runner applications deploy कशावर आधारित आहेत?",
+    "options": {
+      "A": "Container images or source code",
+      "B": "Only EC2 instances",
+      "C": "Lambda functions only",
+      "D": "S3 buckets only"
+    },
+    "answer": "A",
+    "explanation": "App Runner apps deploy होऊ शकतात from source code (Git repository) किंवा container image (ECR)."
+  },
+  {
+    "id": 4,
+    "question": "AWS App Runner autoscaling कसे support करतो?",
+    "options": {
+      "A": "Automatic scaling based on request volume",
+      "B": "Manual scaling only",
+      "C": "Fargate handles scaling",
+      "D": "IAM roles scale automatically"
+    },
+    "answer": "A",
+    "explanation": "App Runner request volume आधारित automatic scaling करता येतो, users manually scale करू शकतात पण AWS managed."
+  },
+  {
+    "id": 5,
+    "question": "App Runner मध्ये source code वापरून deployment कशी होते?",
+    "options": {
+      "A": "GitHub repository किंवा CodeCommit connect करून build आणि deploy",
+      "B": "Direct EC2 instance copy",
+      "C": "Lambda function create",
+      "D": "S3 upload only"
+    },
+    "answer": "A",
+    "explanation": "App Runner source code GitHub किंवा CodeCommit connect करून automatically build आणि deploy करतो."
+  },
+  {
+    "id": 6,
+    "question": "App Runner container deployment कशासाठी use होतो?",
+    "options": {
+      "A": "Directly deploy pre-built container images from ECR",
+      "B": "EC2 only",
+      "C": "Fargate only",
+      "D": "Lambda functions"
+    },
+    "answer": "A",
+    "explanation": "Pre-built container images ECR पासून App Runner वापरून deploy करता येतात."
+  },
+  {
+    "id": 7,
+    "question": "App Runner deployment types कोणते आहेत?",
+    "options": {
+      "A": "Source code deployment आणि container image deployment",
+      "B": "EC2 deployment only",
+      "C": "Fargate deployment only",
+      "D": "Lambda deployment only"
+    },
+    "answer": "A",
+    "explanation": "App Runner supports deployment from source code (Git) किंवा container image (ECR)."
+  },
+  {
+    "id": 8,
+    "question": "AWS App Runner traffic routing कसा करते?",
+    "options": {
+      "A": "Automatic load balancing across instances",
+      "B": "Manual routing only",
+      "C": "IAM roles route traffic",
+      "D": "CloudFront only"
+    },
+    "answer": "A",
+    "explanation": "App Runner automatically traffic balance करतो across service instances."
+  },
+  {
+    "id": 9,
+    "question": "App Runner services public endpoints कसे provide करतात?",
+    "options": {
+      "A": "Automatically generate HTTPS URL for each service",
+      "B": "EC2 IP only",
+      "C": "Lambda API Gateway only",
+      "D": "User must configure manually"
+    },
+    "answer": "A",
+    "explanation": "Each App Runner service automatically public HTTPS URL provide करते."
+  },
+  {
+    "id": 10,
+    "question": "App Runner application secrets कशी manage करतो?",
+    "options": {
+      "A": "AWS Secrets Manager integration",
+      "B": "User environment variables only",
+      "C": "S3 bucket only",
+      "D": "IAM roles manage secrets"
+    },
+    "answer": "A",
+    "explanation": "App Runner AWS Secrets Manager integration वापरून secrets safely manage करतो."
+  },
+  {
+    "id": 11,
+    "question": "App Runner services monitoring कशी होते?",
+    "options": {
+      "A": "CloudWatch metrics आणि logs",
+      "B": "IAM roles only",
+      "C": "EC2 console only",
+      "D": "Lambda handles monitoring"
+    },
+    "answer": "A",
+    "explanation": "App Runner services CloudWatch metrics आणि logs automatically provide करतात."
+  },
+  {
+    "id": 12,
+    "question": "App Runner service scaling limits कोण define करतो?",
+    "options": {
+      "A": "User-defined min and max instances",
+      "B": "Automatic only",
+      "C": "Fargate manages limits",
+      "D": "IAM role limits"
+    },
+    "answer": "A",
+    "explanation": "User minimum आणि maximum instance count define करू शकतो for auto scaling."
+  },
+  {
+    "id": 13,
+    "question": "AWS App Runner health checks कशी handle करतो?",
+    "options": {
+      "A": "Automatic HTTP health checks on service endpoints",
+      "B": "User manual ping only",
+      "C": "EC2 checks only",
+      "D": "Fargate handles health checks"
+    },
+    "answer": "A",
+    "explanation": "App Runner automatically HTTP health checks चालवतो to ensure service availability."
+  },
+  {
+    "id": 14,
+    "question": "App Runner service encryption कशी support करतो?",
+    "options": {
+      "A": "TLS/HTTPS encryption by default",
+      "B": "IAM roles encrypt only",
+      "C": "EC2 encrypt only",
+      "D": "Fargate handles encryption only"
+    },
+    "answer": "A",
+    "explanation": "App Runner services automatically TLS/HTTPS encryption provide करतात."
+  },
+  {
+    "id": 15,
+    "question": "App Runner custom domain support कशी देते?",
+    "options": {
+      "A": "User-specified custom domain via DNS configuration",
+      "B": "Automatic only",
+      "C": "Fargate only",
+      "D": "IAM role required"
+    },
+    "answer": "A",
+    "explanation": "Users App Runner service custom domain assign करू शकतात using DNS configuration."
+  },
+  {
+    "id": 16,
+    "question": "App Runner service logging कशी configure करतो?",
+    "options": {
+      "A": "CloudWatch Logs integration",
+      "B": "S3 only",
+      "C": "EC2 logs only",
+      "D": "IAM roles manage logging"
+    },
+    "answer": "A",
+    "explanation": "App Runner logs automatically CloudWatch Logs मध्ये send करतो."
+  },
+  {
+    "id": 17,
+    "question": "App Runner VPC support कशी आहे?",
+    "options": {
+      "A": "Can connect to private VPC resources using VPC connectors",
+      "B": "Public access only",
+      "C": "EC2 handles VPC",
+      "D": "IAM manages VPC"
+    },
+    "answer": "A",
+    "explanation": "App Runner VPC connectors वापरून private VPC resources access करू शकतो."
+  },
+  {
+    "id": 18,
+    "question": "App Runner service deployment frequency किती support करतो?",
+    "options": {
+      "A": "Continuous deployments supported from source code or image",
+      "B": "Manual only",
+      "C": "Once per week only",
+      "D": "Fargate deployment only"
+    },
+    "answer": "A",
+    "explanation": "App Runner continuous deployment pipelines support करतो from Git or ECR."
+  },
+  {
+    "id": 19,
+    "question": "AWS App Runner authentication support कशी देते?",
+    "options": {
+      "A": "IAM-based authentication, JWT, or custom auth",
+      "B": "EC2 only",
+      "C": "Fargate only",
+      "D": "Not supported"
+    },
+    "answer": "A",
+    "explanation": "App Runner services IAM policies, JWT, या custom authentication mechanisms integrate करू शकतात."
+  },
+  {
+    "id": 20,
+    "question": "App Runner automatic updates कशी handle करतो?",
+    "options": {
+      "A": "AWS manages runtime updates automatically",
+      "B": "User manually updates",
+      "C": "EC2 handles updates",
+      "D": "Fargate handles updates"
+    },
+    "answer": "A",
+    "explanation": "AWS automatically App Runner runtime updates manage करतो without user intervention."
+  },
+  {
+    "id": 21,
+    "question": "App Runner CPU आणि memory configuration कशी support करतो?",
+    "options": {
+      "A": "User-specified CPU and memory per service instance",
+      "B": "Automatic only",
+      "C": "EC2 instance types fixed",
+      "D": "Fargate handles memory only"
+    },
+    "answer": "A",
+    "explanation": "User CPU आणि memory requirement select करू शकतो प्रत्येक service instance साठी."
+  },
+  {
+    "id": 22,
+    "question": "App Runner instances किती प्रकारचे होते?",
+    "options": {
+      "A": "Single type per service, scalable instances managed by AWS",
+      "B": "Multiple instance types manually managed",
+      "C": "EC2 only",
+      "D": "Fargate tasks only"
+    },
+    "answer": "A",
+    "explanation": "App Runner service single instance type define करून AWS-managed scaling करते."
+  },
+  {
+    "id": 23,
+    "question": "App Runner environment variables कशासाठी वापरतात?",
+    "options": {
+      "A": "Application configuration and secrets reference",
+      "B": "IAM role assignment only",
+      "C": "Logging only",
+      "D": "EC2 instance types"
+    },
+    "answer": "A",
+    "explanation": "App Runner environment variables application configuration किंवा secret references साठी वापरले जातात."
+  },
+  {
+    "id": 24,
+    "question": "App Runner service updates कशा प्रकारे deploy होतात?",
+    "options": {
+      "A": "Blue/green deployments automatically handled",
+      "B": "Manual only",
+      "C": "EC2 instance update required",
+      "D": "Fargate update only"
+    },
+    "answer": "A",
+    "explanation": "App Runner blue/green deployment approach वापरतो to deploy updates safely."
+  },
+  {
+    "id": 25,
+    "question": "App Runner autoscaling triggers कशावर आधारित असतात?",
+    "options": {
+      "A": "Request concurrency and CPU utilization",
+      "B": "IAM roles only",
+      "C": "User-defined schedules only",
+      "D": "EC2 instance load only"
+    },
+    "answer": "A",
+    "explanation": "App Runner automatically scale services based on request concurrency आणि CPU utilization."
+  },
+  {
+    "id": 26,
+    "question": "App Runner service network configuration कशी handle करते?",
+    "options": {
+      "A": "Supports public internet and private VPC access via connectors",
+      "B": "Public only",
+      "C": "Private only",
+      "D": "IAM role handles network"
+    },
+    "answer": "A",
+    "explanation": "App Runner services public internet access आणि private VPC connectors support करतात."
+  },
+  {
+    "id": 27,
+    "question": "App Runner source code deployment कशाला automatic build करते?",
+    "options": {
+      "A": "Build and containerize code using AWS build service",
+      "B": "User must build manually",
+      "C": "EC2 handles build",
+      "D": "Fargate handles build"
+    },
+    "answer": "A",
+    "explanation": "App Runner automatically build आणि containerize code before deploying."
+  },
+  {
+    "id": 28,
+    "question": "App Runner service rollback कसे support करतो?",
+    "options": {
+      "A": "Rollback to previous working deployment automatically",
+      "B": "Manual only",
+      "C": "EC2 handles rollback",
+      "D": "Fargate handles rollback only"
+    },
+    "answer": "A",
+    "explanation": "App Runner automatic rollback feature allows reverting to last healthy deployment."
+  },
+  {
+    "id": 29,
+    "question": "App Runner service encryption at rest कशी handle करतो?",
+    "options": {
+      "A": "AWS managed encryption for storage",
+      "B": "User must encrypt manually",
+      "C": "EC2 instance storage only",
+      "D": "Fargate storage only"
+    },
+    "answer": "A",
+    "explanation": "App Runner automatically encrypts storage at rest using AWS-managed keys."
+  },
+  {
+    "id": 30,
+    "question": "App Runner service traffic splitting कशी support करतो?",
+    "options": {
+      "A": "Supports canary deployments with partial traffic routing",
+      "B": "Manual routing only",
+      "C": "IAM manages routing",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "App Runner supports canary deployments allowing partial traffic routing to new versions."
+  },
+  {
+    "id": 31,
+    "question": "App Runner service custom headers support कशी देते?",
+    "options": {
+      "A": "Allows adding HTTP headers for responses",
+      "B": "Only default headers",
+      "C": "EC2 handles headers",
+      "D": "Fargate handles headers"
+    },
+    "answer": "A",
+    "explanation": "App Runner allows configuration of custom HTTP headers for responses."
+  },
+  {
+    "id": 32,
+    "question": "App Runner metrics कशा provide करतो?",
+    "options": {
+      "A": "CloudWatch metrics including requests, latency, and CPU",
+      "B": "Manual logging only",
+      "C": "EC2 monitoring only",
+      "D": "Fargate metrics only"
+    },
+    "answer": "A",
+    "explanation": "App Runner automatically provides metrics to CloudWatch for monitoring."
+  },
+  {
+    "id": 33,
+    "question": "App Runner service scaling cooldown कसा handle करतो?",
+    "options": {
+      "A": "AWS automatically handles cooldown periods between scale events",
+      "B": "User must manually handle",
+      "C": "EC2 handles cooldown",
+      "D": "Fargate handles cooldown only"
+    },
+    "answer": "A",
+    "explanation": "AWS App Runner automatically manages cooldown between scaling events to prevent thrashing."
+  },
+  {
+    "id": 34,
+    "question": "App Runner service authentication providers कोणते support करतो?",
+    "options": {
+      "A": "JWT, OIDC, and IAM-based",
+      "B": "IAM only",
+      "C": "EC2 only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "App Runner supports JWT, OIDC, and IAM-based authentication mechanisms."
+  },
+  {
+    "id": 35,
+    "question": "App Runner service logging destinations कोणते support करतो?",
+    "options": {
+      "A": "CloudWatch Logs",
+      "B": "S3 only",
+      "C": "EC2 only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "App Runner automatically sends logs to CloudWatch Logs for analysis."
+  },
+  {
+    "id": 36,
+    "question": "App Runner environment secret management कशी करते?",
+    "options": {
+      "A": "Integrates with AWS Secrets Manager",
+      "B": "User environment variables only",
+      "C": "EC2 only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "Secrets securely stored and referenced from AWS Secrets Manager in App Runner."
+  },
+  {
+    "id": 37,
+    "question": "App Runner service deployment triggers कोणते आहेत?",
+    "options": {
+      "A": "New commit in Git or new container image in ECR",
+      "B": "Manual only",
+      "C": "IAM role event",
+      "D": "EC2 event only"
+    },
+    "answer": "A",
+    "explanation": "App Runner deployment automatically triggers on new Git commits or new container images."
+  },
+  {
+    "id": 38,
+    "question": "App Runner service health check failure कसा handle करतो?",
+    "options": {
+      "A": "Automatically replaces unhealthy instances",
+      "B": "User must manually replace",
+      "C": "EC2 handles replacement",
+      "D": "Fargate handles failure"
+    },
+    "answer": "A",
+    "explanation": "App Runner automatically replaces unhealthy instances to maintain service availability."
+  },
+  {
+    "id": 39,
+    "question": "App Runner custom domain SSL certificates कशी handle करतो?",
+    "options": {
+      "A": "Automatically provisions and renews via ACM",
+      "B": "User manually uploads",
+      "C": "EC2 only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "App Runner automatically provisions and renews SSL certificates for custom domains using ACM."
+  },
+  {
+    "id": 40,
+    "question": "App Runner service request timeout configuration support करते?",
+    "options": {
+      "A": "Yes, configurable per service",
+      "B": "No, fixed timeout",
+      "C": "EC2 handles timeout",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "Users can configure request timeout for App Runner services."
+  },
+  {
+    "id": 41,
+    "question": "App Runner VPC connector कशासाठी वापरतो?",
+    "options": {
+      "A": "Access private resources in a VPC from App Runner services",
+      "B": "Public internet only",
+      "C": "EC2 handles VPC only",
+      "D": "Fargate handles VPC only"
+    },
+    "answer": "A",
+    "explanation": "VPC connectors allow App Runner services to access private resources inside a VPC."
+  },
+  {
+    "id": 42,
+    "question": "App Runner request metrics कोण provide करतो?",
+    "options": {
+      "A": "Request count, latency, and error rate in CloudWatch",
+      "B": "Manual log only",
+      "C": "EC2 only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "App Runner provides request-related metrics automatically in CloudWatch."
+  },
+  {
+    "id": 43,
+    "question": "App Runner custom environment secrets refresh कशी होते?",
+    "options": {
+      "A": "Automatic refresh from AWS Secrets Manager",
+      "B": "Manual refresh only",
+      "C": "EC2 handles refresh",
+      "D": "Fargate handles refresh only"
+    },
+    "answer": "A",
+    "explanation": "Secrets updated in Secrets Manager automatically reflected in App Runner services."
+  },
+  {
+    "id": 44,
+    "question": "App Runner container image updates कशी trigger करतात?",
+    "options": {
+      "A": "New image pushed to ECR triggers deployment",
+      "B": "Manual only",
+      "C": "EC2 handles update",
+      "D": "Fargate handles only"
+    },
+    "answer": "A",
+    "explanation": "New container image in ECR triggers automatic deployment in App Runner."
+  },
+  {
+    "id": 45,
+    "question": "App Runner request concurrency limit support करतो का?",
+    "options": {
+      "A": "Yes, user-configurable",
+      "B": "No",
+      "C": "EC2 handles only",
+      "D": "Fargate handles only"
+    },
+    "answer": "A",
+    "explanation": "Users can configure concurrency limits per instance to optimize scaling."
+  },
+  {
+    "id": 46,
+    "question": "App Runner service logs retention policy कशी configure करतो?",
+    "options": {
+      "A": "Via CloudWatch Logs retention settings",
+      "B": "Fixed by AWS only",
+      "C": "EC2 handles retention",
+      "D": "Fargate handles retention only"
+    },
+    "answer": "A",
+    "explanation": "Log retention can be configured in CloudWatch Logs for App Runner services."
+  },
+  {
+    "id": 47,
+    "question": "App Runner service automatic retry कशी support करतो?",
+    "options": {
+      "A": "Retries failed requests automatically",
+      "B": "No retries",
+      "C": "EC2 handles retries",
+      "D": "Fargate handles retries only"
+    },
+    "answer": "A",
+    "explanation": "App Runner automatically retries failed requests to improve reliability."
+  },
+  {
+    "id": 48,
+    "question": "App Runner deployment lifecycle events logs कशी provide करतो?",
+    "options": {
+      "A": "CloudWatch Logs for build, deploy, and health checks",
+      "B": "Manual logging only",
+      "C": "EC2 handles logs",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "App Runner sends detailed deployment lifecycle logs to CloudWatch Logs."
+  },
+  {
+    "id": 49,
+    "question": "App Runner service automatic rollback support करते का?",
+    "options": {
+      "A": "Yes, if deployment fails health checks",
+      "B": "No",
+      "C": "EC2 handles rollback",
+      "D": "Fargate handles only"
+    },
+    "answer": "A",
+    "explanation": "App Runner automatically rolls back to previous healthy deployment if a new deployment fails."
+  },
+  {
+    "id": 50,
+    "question": "App Runner billing कशावर आधारित आहे?",
+    "options": {
+      "A": "Based on instance size (CPU/memory) and request duration",
+      "B": "Fixed monthly fee",
+      "C": "EC2 instance hours only",
+      "D": "Fargate tasks only"
+    },
+    "answer": "A",
+    "explanation": "App Runner pricing depends on allocated CPU/memory and duration of request processing."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

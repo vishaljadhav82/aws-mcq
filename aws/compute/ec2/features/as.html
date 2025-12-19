@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Auto Scaling MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "EC2 Auto Scaling म्हणजे काय?",
+    "options": {
+      "A": "Manual instance launch process",
+      "B": "Automatically instances add/remove करणारी service",
+      "C": "Only load balancing service",
+      "D": "Backup service"
+    },
+    "answer": "B",
+    "explanation": "EC2 Auto Scaling workload नुसार instances आपोआप add किंवा remove करते."
+  },
+  {
+    "id": 2,
+    "question": "EC2 Auto Scaling चा मुख्य उद्देश काय आहे?",
+    "options": {
+      "A": "High cost",
+      "B": "High availability आणि scalability",
+      "C": "Manual control",
+      "D": "Security"
+    },
+    "answer": "B",
+    "explanation": "Auto Scaling high availability आणि scalability देते."
+  },
+  {
+    "id": 3,
+    "question": "Auto Scaling Group (ASG) म्हणजे काय?",
+    "options": {
+      "A": "Single EC2 instance",
+      "B": "Group of EC2 instances",
+      "C": "IAM Group",
+      "D": "Security Group"
+    },
+    "answer": "B",
+    "explanation": "ASG म्हणजे EC2 instances चा logical group."
+  },
+  {
+    "id": 4,
+    "question": "Auto Scaling मध्ये minimum capacity म्हणजे काय?",
+    "options": {
+      "A": "Maximum instances",
+      "B": "Initial instances",
+      "C": "किमान चालू असलेली instances संख्या",
+      "D": "Stopped instances"
+    },
+    "answer": "C",
+    "explanation": "Minimum capacity म्हणजे ASG मध्ये कायम चालू असलेली किमान instances."
+  },
+  {
+    "id": 5,
+    "question": "Auto Scaling मध्ये maximum capacity म्हणजे काय?",
+    "options": {
+      "A": "Stopped instances",
+      "B": "Allowed maximum instances",
+      "C": "Minimum instances",
+      "D": "Backup instances"
+    },
+    "answer": "B",
+    "explanation": "Maximum capacity म्हणजे ASG मध्ये चालू होऊ शकणाऱ्या instances ची कमाल संख्या."
+  },
+  {
+    "id": 6,
+    "question": "Desired capacity म्हणजे काय?",
+    "options": {
+      "A": "Stopped instances",
+      "B": "Current running instances",
+      "C": "Target number of instances",
+      "D": "Maximum capacity"
+    },
+    "answer": "C",
+    "explanation": "Desired capacity म्हणजे ASG ला हवी असलेली instances संख्या."
+  },
+  {
+    "id": 7,
+    "question": "Launch Template कशासाठी वापरले जाते?",
+    "options": {
+      "A": "Billing",
+      "B": "Instance configuration define करण्यासाठी",
+      "C": "Monitoring",
+      "D": "Security"
+    },
+    "answer": "B",
+    "explanation": "Launch Template मध्ये AMI, instance type, key pair इ. define केले जाते."
+  },
+  {
+    "id": 8,
+    "question": "Auto Scaling कोणत्या metric वर scale करू शकते?",
+    "options": {
+      "A": "CPU Utilization",
+      "B": "Network traffic",
+      "C": "Custom metrics",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "Auto Scaling विविध metrics वर scale करू शकते."
+  },
+  {
+    "id": 9,
+    "question": "Scaling Policy म्हणजे काय?",
+    "options": {
+      "A": "Security rule",
+      "B": "Scaling कधी आणि कसे होईल याचे नियम",
+      "C": "Billing policy",
+      "D": "IAM policy"
+    },
+    "answer": "B",
+    "explanation": "Scaling Policy instances add/remove कधी करायचे हे ठरवते."
+  },
+  {
+    "id": 10,
+    "question": "Dynamic Scaling म्हणजे काय?",
+    "options": {
+      "A": "Manual scaling",
+      "B": "Fixed scaling",
+      "C": "Metric based automatic scaling",
+      "D": "Backup scaling"
+    },
+    "answer": "C",
+    "explanation": "Dynamic scaling metrics वर आधारित automatic scaling करते."
+  },
+  {
+    "id": 11,
+    "question": "Scheduled Scaling कशासाठी वापरली जाते?",
+    "options": {
+      "A": "Random scaling",
+      "B": "Time-based scaling",
+      "C": "Emergency scaling",
+      "D": "Security"
+    },
+    "answer": "B",
+    "explanation": "Scheduled scaling ठराविक वेळेला instances scale करते."
+  },
+  {
+    "id": 12,
+    "question": "Auto Scaling Health Check कोणावर आधारित असते?",
+    "options": {
+      "A": "EC2 status checks",
+      "B": "ELB health checks",
+      "C": "Both",
+      "D": "IAM checks"
+    },
+    "answer": "C",
+    "explanation": "Auto Scaling EC2 आणि ELB दोन्ही health checks वापरते."
+  },
+  {
+    "id": 13,
+    "question": "Unhealthy instance आढळल्यास Auto Scaling काय करते?",
+    "options": {
+      "A": "Ignore",
+      "B": "Restart only",
+      "C": "Terminate आणि replace",
+      "D": "Stop"
+    },
+    "answer": "C",
+    "explanation": "Auto Scaling unhealthy instance terminate करून नवीन launch करते."
+  },
+  {
+    "id": 14,
+    "question": "Auto Scaling Multi-AZ support करते का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only single AZ",
+      "D": "Only US regions"
+    },
+    "answer": "B",
+    "explanation": "Auto Scaling Multi-AZ मध्ये instances distribute करते."
+  },
+  {
+    "id": 15,
+    "question": "Auto Scaling Load Balancer सोबत वापरता येते का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only ALB",
+      "D": "Only Classic ELB"
+    },
+    "answer": "B",
+    "explanation": "Auto Scaling ELB/ALB/NLB सोबत integrate होते."
+  },
+  {
+    "id": 16,
+    "question": "Target Tracking Scaling म्हणजे काय?",
+    "options": {
+      "A": "Manual tracking",
+      "B": "Fixed scaling",
+      "C": "Target metric maintain करणारी scaling",
+      "D": "Scheduled scaling"
+    },
+    "answer": "C",
+    "explanation": "Target Tracking scaling ठराविक metric value maintain करते."
+  },
+  {
+    "id": 17,
+    "question": "Step Scaling म्हणजे काय?",
+    "options": {
+      "A": "One instance scaling",
+      "B": "Multiple steps based scaling",
+      "C": "Time-based",
+      "D": "Manual"
+    },
+    "answer": "B",
+    "explanation": "Step Scaling वेगवेगळ्या thresholds वर वेगवेगळे steps वापरते."
+  },
+  {
+    "id": 18,
+    "question": "Auto Scaling मध्ये cooldown period म्हणजे काय?",
+    "options": {
+      "A": "Billing delay",
+      "B": "Scaling नंतरची wait time",
+      "C": "Shutdown time",
+      "D": "Backup time"
+    },
+    "answer": "B",
+    "explanation": "Cooldown period scaling actions दरम्यानचा wait time असतो."
+  },
+  {
+    "id": 19,
+    "question": "Auto Scaling मध्ये default cooldown किती असतो?",
+    "options": {
+      "A": "60 seconds",
+      "B": "120 seconds",
+      "C": "300 seconds",
+      "D": "600 seconds"
+    },
+    "answer": "C",
+    "explanation": "Default cooldown 300 seconds (5 minutes) असतो."
+  },
+  {
+    "id": 20,
+    "question": "Auto Scaling मध्ये scale in म्हणजे काय?",
+    "options": {
+      "A": "Instances add करणे",
+      "B": "Instances remove करणे",
+      "C": "Restart",
+      "D": "Backup"
+    },
+    "answer": "B",
+    "explanation": "Scale in म्हणजे instances कमी करणे."
+  },
+  {
+    "id": 21,
+    "question": "Scale out म्हणजे काय?",
+    "options": {
+      "A": "Instances कमी करणे",
+      "B": "Instances add करणे",
+      "C": "Terminate all",
+      "D": "Stop"
+    },
+    "answer": "B",
+    "explanation": "Scale out म्हणजे नवीन instances add करणे."
+  },
+  {
+    "id": 22,
+    "question": "Auto Scaling मध्ये billing कसे होते?",
+    "options": {
+      "A": "Auto Scaling साठी charge",
+      "B": "Only EC2 instances साठी charge",
+      "C": "Monthly fixed",
+      "D": "Free"
+    },
+    "answer": "B",
+    "explanation": "Auto Scaling service free आहे, EC2 usage साठी पैसे लागतात."
+  },
+  {
+    "id": 23,
+    "question": "Auto Scaling मध्ये termination policy कशासाठी असते?",
+    "options": {
+      "A": "Launch rule",
+      "B": "कोणती instance terminate करायची ते ठरवण्यासाठी",
+      "C": "Billing",
+      "D": "Security"
+    },
+    "answer": "B",
+    "explanation": "Termination policy instance removal ठरवते."
+  },
+  {
+    "id": 24,
+    "question": "Default termination policy कोणती आहे?",
+    "options": {
+      "A": "Oldest instance",
+      "B": "Newest instance",
+      "C": "AZ balance first",
+      "D": "Random"
+    },
+    "answer": "C",
+    "explanation": "Default policy AZ balance ठेवण्याचा प्रयत्न करते."
+  },
+  {
+    "id": 25,
+    "question": "Auto Scaling मध्ये lifecycle hooks कशासाठी वापरतात?",
+    "options": {
+      "A": "Billing",
+      "B": "Custom actions during launch/terminate",
+      "C": "Monitoring",
+      "D": "Security"
+    },
+    "answer": "B",
+    "explanation": "Lifecycle hooks launch/terminate दरम्यान custom scripts चालवतात."
+  },
+  {
+    "id": 26,
+    "question": "Auto Scaling मध्ये instance protection म्हणजे काय?",
+    "options": {
+      "A": "Security group",
+      "B": "Scale in पासून instance protect करणे",
+      "C": "Backup",
+      "D": "Encryption"
+    },
+    "answer": "B",
+    "explanation": "Instance protection मुळे scale in दरम्यान instance terminate होत नाही."
+  },
+  {
+    "id": 27,
+    "question": "Auto Scaling मध्ये Spot Instances वापरता येतात का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only On-Demand",
+      "D": "Only Reserved"
+    },
+    "answer": "B",
+    "explanation": "Auto Scaling मध्ये Spot आणि On-Demand दोन्ही वापरता येतात."
+  },
+  {
+    "id": 28,
+    "question": "Mixed Instances Policy म्हणजे काय?",
+    "options": {
+      "A": "Only one instance type",
+      "B": "Multiple instance types आणि pricing models",
+      "C": "Only Spot",
+      "D": "Only Reserved"
+    },
+    "answer": "B",
+    "explanation": "Mixed Instances Policy मध्ये विविध instance types आणि pricing वापरता येते."
+  },
+  {
+    "id": 29,
+    "question": "Auto Scaling CloudWatch शी integrate होते का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only logging",
+      "D": "Only alarms"
+    },
+    "answer": "B",
+    "explanation": "CloudWatch metrics आणि alarms Auto Scaling साठी वापरले जातात."
+  },
+  {
+    "id": 30,
+    "question": "Auto Scaling मध्ये custom metrics वापरता येतात का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only CPU",
+      "D": "Only Network"
+    },
+    "answer": "B",
+    "explanation": "CloudWatch custom metrics Auto Scaling साठी वापरता येतात."
+  },
+  {
+    "id": 31,
+    "question": "Auto Scaling fault tolerance कसे वाढवते?",
+    "options": {
+      "A": "Manual restart",
+      "B": "Unhealthy instances replace करून",
+      "C": "Backup घेऊन",
+      "D": "Encryption"
+    },
+    "answer": "B",
+    "explanation": "Unhealthy instances replace केल्यामुळे fault tolerance वाढते."
+  },
+  {
+    "id": 32,
+    "question": "Auto Scaling मध्ये rolling update कसे करता येते?",
+    "options": {
+      "A": "Manual",
+      "B": "Instance refresh",
+      "C": "Reboot",
+      "D": "Stop"
+    },
+    "answer": "B",
+    "explanation": "Instance Refresh वापरून rolling update करता येते."
+  },
+  {
+    "id": 33,
+    "question": "Instance Refresh कशासाठी वापरले जाते?",
+    "options": {
+      "A": "Scaling",
+      "B": "AMI/Configuration update",
+      "C": "Billing",
+      "D": "Security"
+    },
+    "answer": "B",
+    "explanation": "Instance Refresh नवीन AMI/config apply करण्यासाठी वापरले जाते."
+  },
+  {
+    "id": 34,
+    "question": "Auto Scaling मध्ये desired capacity manually बदलता येते का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only once",
+      "D": "Only CLI"
+    },
+    "answer": "B",
+    "explanation": "Desired capacity manually update करता येते."
+  },
+  {
+    "id": 35,
+    "question": "Auto Scaling कोणत्या application साठी योग्य आहे?",
+    "options": {
+      "A": "Static workload",
+      "B": "Variable workload",
+      "C": "Offline apps",
+      "D": "Single user apps"
+    },
+    "answer": "B",
+    "explanation": "Variable workload साठी Auto Scaling योग्य आहे."
+  },
+  {
+    "id": 36,
+    "question": "Auto Scaling cost optimization कसे करते?",
+    "options": {
+      "A": "Always max instances",
+      "B": "Demand नुसार scale करून",
+      "C": "Reserved only",
+      "D": "Manual shutdown"
+    },
+    "answer": "B",
+    "explanation": "Demand नुसार instances scale केल्याने cost कमी होते."
+  },
+  {
+    "id": 37,
+    "question": "Auto Scaling मध्ये alarms कशासाठी वापरले जातात?",
+    "options": {
+      "A": "Billing",
+      "B": "Scaling trigger",
+      "C": "Security",
+      "D": "Backup"
+    },
+    "answer": "B",
+    "explanation": "CloudWatch alarms scaling trigger करतात."
+  },
+  {
+    "id": 38,
+    "question": "Auto Scaling मध्ये manual termination allowed आहे का?",
+    "options": {
+      "A": "No",
+      "B": "Yes, पण ASG नवीन instance launch करेल",
+      "C": "Always blocked",
+      "D": "Only admin"
+    },
+    "answer": "B",
+    "explanation": "Manual termination केल्यास ASG नवीन instance launch करते."
+  },
+  {
+    "id": 39,
+    "question": "Auto Scaling मध्ये security groups कुठे define होतात?",
+    "options": {
+      "A": "ASG",
+      "B": "Launch Template",
+      "C": "ELB",
+      "D": "IAM"
+    },
+    "answer": "B",
+    "explanation": "Security groups Launch Template मध्ये define होतात."
+  },
+  {
+    "id": 40,
+    "question": "Auto Scaling मध्ये key pair कुठे define केली जाते?",
+    "options": {
+      "A": "ASG",
+      "B": "Launch Template",
+      "C": "CloudWatch",
+      "D": "ELB"
+    },
+    "answer": "B",
+    "explanation": "Key pair Launch Template मध्ये define केली जाते."
+  },
+  {
+    "id": 41,
+    "question": "Auto Scaling मध्ये AZ rebalance म्हणजे काय?",
+    "options": {
+      "A": "Billing",
+      "B": "Instances AZ मध्ये evenly distribute करणे",
+      "C": "Manual task",
+      "D": "Security"
+    },
+    "answer": "B",
+    "explanation": "AZ rebalance मुळे instances सर्व AZ मध्ये evenly पसरतात."
+  },
+  {
+    "id": 42,
+    "question": "Auto Scaling मध्ये warm pool म्हणजे काय?",
+    "options": {
+      "A": "Stopped instances pool",
+      "B": "Pre-initialized instances pool",
+      "C": "Backup pool",
+      "D": "Load balancer"
+    },
+    "answer": "B",
+    "explanation": "Warm pool मध्ये pre-initialized instances ठेवले जातात."
+  },
+  {
+    "id": 43,
+    "question": "Warm pool चा फायदा काय आहे?",
+    "options": {
+      "A": "High cost",
+      "B": "Faster scaling",
+      "C": "Security",
+      "D": "Backup"
+    },
+    "answer": "B",
+    "explanation": "Warm pool मुळे instances जलद scale होतात."
+  },
+  {
+    "id": 44,
+    "question": "Auto Scaling मध्ये scale in protection कधी वापरतात?",
+    "options": {
+      "A": "Critical instances साठी",
+      "B": "All instances",
+      "C": "Stopped instances",
+      "D": "Billing"
+    },
+    "answer": "A",
+    "explanation": "Critical instances terminate होऊ नयेत म्हणून वापरतात."
+  },
+  {
+    "id": 45,
+    "question": "Auto Scaling मध्ये EC2 instances कोण launch करते?",
+    "options": {
+      "A": "User manually",
+      "B": "ASG using Launch Template",
+      "C": "ELB",
+      "D": "IAM"
+    },
+    "answer": "B",
+    "explanation": "ASG Launch Template वापरून EC2 instances launch करते."
+  },
+  {
+    "id": 46,
+    "question": "Auto Scaling मध्ये failure handling कसे होते?",
+    "options": {
+      "A": "Ignore",
+      "B": "Retry and replace",
+      "C": "Stop scaling",
+      "D": "Alert only"
+    },
+    "answer": "B",
+    "explanation": "Failure झाल्यास Auto Scaling instance replace करते."
+  },
+  {
+    "id": 47,
+    "question": "Auto Scaling मध्ये application downtime कमी कसे होते?",
+    "options": {
+      "A": "Manual intervention",
+      "B": "Auto replacement आणि scaling",
+      "C": "Backup only",
+      "D": "Encryption"
+    },
+    "answer": "B",
+    "explanation": "Auto replacement आणि scaling मुळे downtime कमी होतो."
+  },
+  {
+    "id": 48,
+    "question": "Auto Scaling मध्ये stateful applications योग्य आहेत का?",
+    "options": {
+      "A": "Yes",
+      "B": "No",
+      "C": "Depends on design",
+      "D": "Never"
+    },
+    "answer": "C",
+    "explanation": "Proper design असल्यास stateful apps वापरता येतात."
+  },
+  {
+    "id": 49,
+    "question": "Auto Scaling मध्ये best practice काय आहे?",
+    "options": {
+      "A": "Single AZ",
+      "B": "Stateless applications",
+      "C": "Manual scaling",
+      "D": "Fixed capacity"
+    },
+    "answer": "B",
+    "explanation": "Stateless applications Auto Scaling साठी best practice आहेत."
+  },
+  {
+    "id": 50,
+    "question": "EC2 Auto Scaling वापरण्याचा मुख्य फायदा काय आहे?",
+    "options": {
+      "A": "Complexity",
+      "B": "High cost",
+      "C": "Automatic scalability आणि availability",
+      "D": "Manual control"
+    },
+    "answer": "C",
+    "explanation": "Auto Scaling मुळे application आपोआप scale होऊन highly available राहते."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

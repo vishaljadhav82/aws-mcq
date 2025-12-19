@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>On Demand Instance MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "AWS On-Demand Instances म्हणजे काय?",
+    "options": {
+      "A": "Long-term contract instances",
+      "B": "Pay-as-you-go pricing model",
+      "C": "Free EC2 instances",
+      "D": "Only Spot instances"
+    },
+    "answer": "B",
+    "explanation": "On-Demand मध्ये तुम्ही वापरल्याप्रमाणे पैसे देता."
+  },
+  {
+    "id": 2,
+    "question": "On-Demand Instances साठी कोणती upfront payment आवश्यक आहे?",
+    "options": {
+      "A": "Full upfront",
+      "B": "Partial upfront",
+      "C": "No upfront payment",
+      "D": "Annual upfront"
+    },
+    "answer": "C",
+    "explanation": "On-Demand मध्ये upfront payment लागत नाही."
+  },
+  {
+    "id": 3,
+    "question": "AWS On-Demand Instances चा मुख्य फायदा काय आहे?",
+    "options": {
+      "A": "Lowest cost",
+      "B": "Flexibility आणि scalability",
+      "C": "Guaranteed capacity discount",
+      "D": "Free storage"
+    },
+    "answer": "B",
+    "explanation": "On-Demand flexibility देते आणि scaling सोपे असते."
+  },
+  {
+    "id": 4,
+    "question": "On-Demand Instances कोणत्या workload साठी योग्य आहेत?",
+    "options": {
+      "A": "Steady state workloads",
+      "B": "Short-term आणि unpredictable workloads",
+      "C": "Batch processing only",
+      "D": "Archived workloads"
+    },
+    "answer": "B",
+    "explanation": "Unpredictable workloads साठी On-Demand योग्य आहेत."
+  },
+  {
+    "id": 5,
+    "question": "On-Demand Instances चे billing कसे होते?",
+    "options": {
+      "A": "Per request",
+      "B": "Per month fixed",
+      "C": "Per second or hour",
+      "D": "Per GB storage"
+    },
+    "answer": "C",
+    "explanation": "EC2 On-Demand instances per second/hour billed होतात."
+  },
+  {
+    "id": 6,
+    "question": "On-Demand pricing कोणत्या AWS service साठी लागू होते?",
+    "options": {
+      "A": "EC2 only",
+      "B": "EC2, RDS, Lambda",
+      "C": "EC2 आणि काही इतर services",
+      "D": "S3 only"
+    },
+    "answer": "C",
+    "explanation": "On-Demand pricing अनेक AWS services मध्ये असते."
+  },
+  {
+    "id": 7,
+    "question": "On-Demand Instances stop केल्यावर billing कसे होते?",
+    "options": {
+      "A": "Billing सुरूच राहते",
+      "B": "Billing थांबते (compute साठी)",
+      "C": "Double billing होते",
+      "D": "Free होते"
+    },
+    "answer": "B",
+    "explanation": "Instance stop केल्यावर compute billing थांबते."
+  },
+  {
+    "id": 8,
+    "question": "On-Demand Instances terminate केल्यावर काय होते?",
+    "options": {
+      "A": "Charges चालू राहतात",
+      "B": "Billing थांबते आणि resources delete होतात",
+      "C": "Instance pause होते",
+      "D": "Free tier मध्ये जाते"
+    },
+    "answer": "B",
+    "explanation": "Terminate केल्यावर billing आणि instance दोन्ही थांबतात."
+  },
+  {
+    "id": 9,
+    "question": "On-Demand Instances Reserved Instances पेक्षा कशात वेगळ्या आहेत?",
+    "options": {
+      "A": "More discount",
+      "B": "No commitment",
+      "C": "Lower performance",
+      "D": "Less availability"
+    },
+    "answer": "B",
+    "explanation": "On-Demand मध्ये long-term commitment नसते."
+  },
+  {
+    "id": 10,
+    "question": "On-Demand Instances कोणत्या scenario मध्ये महाग पडतात?",
+    "options": {
+      "A": "Short-term use",
+      "B": "Long-running steady workloads",
+      "C": "Testing",
+      "D": "Development"
+    },
+    "answer": "B",
+    "explanation": "Long-term steady workloads साठी Reserved Instances स्वस्त पडतात."
+  },
+  {
+    "id": 11,
+    "question": "On-Demand Instances Auto Scaling सोबत वापरता येतात का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय",
+      "C": "फक्त manual scaling",
+      "D": "फक्त Spot"
+    },
+    "answer": "B",
+    "explanation": "Auto Scaling मध्ये On-Demand वापरता येतात."
+  },
+  {
+    "id": 12,
+    "question": "On-Demand pricing मध्ये कोणता risk नसतो?",
+    "options": {
+      "A": "Instance termination by AWS",
+      "B": "High hourly cost",
+      "C": "Unpredictable billing",
+      "D": "Capacity commitment"
+    },
+    "answer": "D",
+    "explanation": "On-Demand मध्ये capacity commitment नसते."
+  },
+  {
+    "id": 13,
+    "question": "On-Demand Instances capacity कशी मिळते?",
+    "options": {
+      "A": "Best-effort basis",
+      "B": "Guaranteed for years",
+      "C": "Pre-purchased",
+      "D": "Spot market"
+    },
+    "answer": "A",
+    "explanation": "On-Demand capacity best-effort basis वर मिळते."
+  },
+  {
+    "id": 14,
+    "question": "On-Demand Instances development/testing साठी का योग्य आहेत?",
+    "options": {
+      "A": "Always cheapest",
+      "B": "No upfront आणि easy start/stop",
+      "C": "High GPU support",
+      "D": "Free storage"
+    },
+    "answer": "B",
+    "explanation": "Start/stop flexibility मुळे dev/test साठी योग्य आहेत."
+  },
+  {
+    "id": 15,
+    "question": "On-Demand Instances Spot Instances पेक्षा कशात वेगळ्या आहेत?",
+    "options": {
+      "A": "More interruption",
+      "B": "Stable आणि interruption-free",
+      "C": "Lower cost",
+      "D": "No billing"
+    },
+    "answer": "B",
+    "explanation": "On-Demand मध्ये interruption नसते."
+  },
+  {
+    "id": 16,
+    "question": "AWS On-Demand Instances मध्ये free tier लागू होतो का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय (eligibility असेल तर)",
+      "C": "फक्त Spot साठी",
+      "D": "फक्त Reserved साठी"
+    },
+    "answer": "B",
+    "explanation": "Free tier eligibility असल्यास लागू होतो."
+  },
+  {
+    "id": 17,
+    "question": "On-Demand Instances वापरताना cost optimize कसे करावे?",
+    "options": {
+      "A": "Instances चालू ठेवणे",
+      "B": "Unused instances stop/terminate करणे",
+      "C": "Always biggest instance वापरणे",
+      "D": "No monitoring"
+    },
+    "answer": "B",
+    "explanation": "Unused instances बंद केल्याने cost कमी होते."
+  },
+  {
+    "id": 18,
+    "question": "On-Demand pricing मध्ये price change कधी होऊ शकतो?",
+    "options": {
+      "A": "Never",
+      "B": "AWS price update केल्यावर",
+      "C": "Daily",
+      "D": "Per user"
+    },
+    "answer": "B",
+    "explanation": "AWS pricing update केल्यावर बदल होऊ शकतो."
+  },
+  {
+    "id": 19,
+    "question": "On-Demand Instances multi-AZ architecture मध्ये वापरता येतात का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय",
+      "C": "फक्त single AZ",
+      "D": "फक्त reserved"
+    },
+    "answer": "B",
+    "explanation": "Multi-AZ मध्ये वापरता येतात."
+  },
+  {
+    "id": 20,
+    "question": "Which workload should NOT primarily use On-Demand Instances?",
+    "options": {
+      "A": "Unpredictable traffic",
+      "B": "Short-term testing",
+      "C": "Always-on production workload",
+      "D": "Dev environment"
+    },
+    "answer": "C",
+    "explanation": "Always-on workloads साठी Reserved/ Savings Plans चांगले असतात."
+  },
+  {
+    "id": 21,
+    "question": "On-Demand Instances मध्ये instance type change करता येतो का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय",
+      "C": "फक्त reserved मध्ये",
+      "D": "फक्त Spot मध्ये"
+    },
+    "answer": "B",
+    "explanation": "Instance type change करणे flexible असते."
+  },
+  {
+    "id": 22,
+    "question": "On-Demand Instances मध्ये minimum usage period काय आहे?",
+    "options": {
+      "A": "1 year",
+      "B": "1 month",
+      "C": "1 hour/second",
+      "D": "No minimum"
+    },
+    "answer": "C",
+    "explanation": "Per second/hour billing असल्यामुळे minimum कमी असतो."
+  },
+  {
+    "id": 23,
+    "question": "On-Demand pricing कोणत्या pricing model मध्ये येते?",
+    "options": {
+      "A": "Commitment-based",
+      "B": "Subscription-based",
+      "C": "Usage-based",
+      "D": "Prepaid"
+    },
+    "answer": "C",
+    "explanation": "Usage-based pricing model आहे."
+  },
+  {
+    "id": 24,
+    "question": "On-Demand Instances Reserved Instances सोबत combine करता येतात का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय",
+      "C": "फक्त Spot सोबत",
+      "D": "फक्त Savings Plans सोबत नाही"
+    },
+    "answer": "B",
+    "explanation": "Mixed usage common आहे."
+  },
+  {
+    "id": 25,
+    "question": "On-Demand Instances cost estimation साठी कोणती AWS service वापरावी?",
+    "options": {
+      "A": "AWS Calculator",
+      "B": "CloudTrail",
+      "C": "IAM",
+      "D": "CloudWatch"
+    },
+    "answer": "A",
+    "explanation": "AWS Pricing Calculator वापरतात."
+  },
+  {
+    "id": 26,
+    "question": "On-Demand Instances capacity shortage झाल्यास काय होऊ शकते?",
+    "options": {
+      "A": "Automatic discount",
+      "B": "Launch failure",
+      "C": "Free upgrade",
+      "D": "Spot pricing लागू"
+    },
+    "answer": "B",
+    "explanation": "Capacity नसेल तर instance launch fail होऊ शकतो."
+  },
+  {
+    "id": 27,
+    "question": "On-Demand Instances long-term वापरासाठी best practice काय आहे?",
+    "options": {
+      "A": "Always On-Demand वापरणे",
+      "B": "Reserved/Savings Plans consider करणे",
+      "C": "Spot avoid करणे",
+      "D": "Manual scaling"
+    },
+    "answer": "B",
+    "explanation": "Long-term साठी Savings Plans फायदेशीर असतात."
+  },
+  {
+    "id": 28,
+    "question": "On-Demand Instances मध्ये license cost कसा handle होतो?",
+    "options": {
+      "A": "Separately billed",
+      "B": "Included in price (AMI वर अवलंबून)",
+      "C": "Free",
+      "D": "Annual billing"
+    },
+    "answer": "B",
+    "explanation": "License cost AMI नुसार included असू शकतो."
+  },
+  {
+    "id": 29,
+    "question": "On-Demand Instances किती पटकन launch होतात?",
+    "options": {
+      "A": "Hours",
+      "B": "Days",
+      "C": "Minutes",
+      "D": "Weeks"
+    },
+    "answer": "C",
+    "explanation": "On-Demand instances लगेच launch होतात."
+  },
+  {
+    "id": 30,
+    "question": "On-Demand Instances चा वापर disaster recovery मध्ये का होतो?",
+    "options": {
+      "A": "Low cost",
+      "B": "Always running",
+      "C": "On-demand availability",
+      "D": "Free backup"
+    },
+    "answer": "C",
+    "explanation": "गरज पडल्यावर लगेच resources मिळतात."
+  },
+   {
+    "id": 31,
+    "question": "On-Demand Instances मध्ये कोणती payment flexibility मिळते?",
+    "options": {
+      "A": "Yearly payment only",
+      "B": "Monthly subscription",
+      "C": "Pay only for running time",
+      "D": "Advance deposit required"
+    },
+    "answer": "C",
+    "explanation": "Instance जितका वेळ चालू असेल तितक्याच वेळेचे पैसे द्यावे लागतात."
+  },
+  {
+    "id": 32,
+    "question": "On-Demand Instances production workload साठी कधी वापराव्यात?",
+    "options": {
+      "A": "Always-on workload",
+      "B": "Baseline capacity",
+      "C": "Spike किंवा sudden traffic साठी",
+      "D": "Archived systems"
+    },
+    "answer": "C",
+    "explanation": "Traffic spikes handle करण्यासाठी On-Demand योग्य असतात."
+  },
+  {
+    "id": 33,
+    "question": "On-Demand Instances मध्ये capacity reservation करता येते का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय",
+      "C": "फक्त Spot साठी",
+      "D": "फक्त Reserved साठी"
+    },
+    "answer": "B",
+    "explanation": "On-Demand Capacity Reservations वापरता येतात."
+  },
+  {
+    "id": 34,
+    "question": "On-Demand Capacity Reservation चा मुख्य फायदा काय आहे?",
+    "options": {
+      "A": "Lower price",
+      "B": "Guaranteed capacity",
+      "C": "Free storage",
+      "D": "Automatic discount"
+    },
+    "answer": "B",
+    "explanation": "Capacity Reservation मुळे capacity guaranteed मिळते."
+  },
+  {
+    "id": 35,
+    "question": "On-Demand Instances Savings Plans सोबत वापरता येतात का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय",
+      "C": "फक्त EC2 साठी नाही",
+      "D": "फक्त Spot साठी"
+    },
+    "answer": "B",
+    "explanation": "Savings Plans On-Demand usage वर apply होतात."
+  },
+  {
+    "id": 36,
+    "question": "On-Demand Instances मध्ये OS बदलल्यास billing कसे होते?",
+    "options": {
+      "A": "No change",
+      "B": "OS license नुसार बदलते",
+      "C": "Free होते",
+      "D": "Billing थांबते"
+    },
+    "answer": "B",
+    "explanation": "Windows/Linux license नुसार cost बदलते."
+  },
+  {
+    "id": 37,
+    "question": "On-Demand Instances कोणत्या region मध्ये जास्त महाग असू शकतात?",
+    "options": {
+      "A": "All regions same",
+      "B": "Low demand regions",
+      "C": "High demand regions",
+      "D": "Free tier regions"
+    },
+    "answer": "C",
+    "explanation": "High demand regions मध्ये cost जास्त असू शकते."
+  },
+  {
+    "id": 38,
+    "question": "On-Demand Instances compliance workloads साठी योग्य का आहेत?",
+    "options": {
+      "A": "Cheap",
+      "B": "Predictable interruption-free usage",
+      "C": "Free monitoring",
+      "D": "Automatic backup"
+    },
+    "answer": "B",
+    "explanation": "Interruption नसल्यामुळे compliance workloads साठी योग्य आहेत."
+  },
+  {
+    "id": 39,
+    "question": "On-Demand Instances मध्ये billing granularity काय आहे?",
+    "options": {
+      "A": "Per day",
+      "B": "Per minute",
+      "C": "Per second (minimum 60 sec)",
+      "D": "Per week"
+    },
+    "answer": "C",
+    "explanation": "Linux instances per second billed होतात (min 60 sec)."
+  },
+  {
+    "id": 40,
+    "question": "On-Demand Instances root volume delete कधी होते?",
+    "options": {
+      "A": "Stop केल्यावर",
+      "B": "Reboot केल्यावर",
+      "C": "Terminate केल्यावर",
+      "D": "Resize केल्यावर"
+    },
+    "answer": "C",
+    "explanation": "Terminate केल्यावर root volume delete होते (default)."
+  },
+  {
+    "id": 41,
+    "question": "On-Demand Instances मध्ये security updates कोण manage करतो?",
+    "options": {
+      "A": "AWS only",
+      "B": "Customer only",
+      "C": "Shared responsibility model",
+      "D": "No one"
+    },
+    "answer": "C",
+    "explanation": "AWS आणि customer दोघांची responsibility असते."
+  },
+  {
+    "id": 42,
+    "question": "On-Demand Instances load testing साठी का योग्य आहेत?",
+    "options": {
+      "A": "Low cost always",
+      "B": "Temporary high-scale usage",
+      "C": "Free tier",
+      "D": "Long-term commitment"
+    },
+    "answer": "B",
+    "explanation": "Load testing temporary असते म्हणून On-Demand योग्य."
+  },
+  {
+    "id": 43,
+    "question": "On-Demand Instances वापरताना monitoring साठी कोणती service वापरली जाते?",
+    "options": {
+      "A": "AWS CloudWatch",
+      "B": "AWS Config",
+      "C": "IAM",
+      "D": "S3"
+    },
+    "answer": "A",
+    "explanation": "CloudWatch monitoring साठी वापरले जाते."
+  },
+  {
+    "id": 44,
+    "question": "On-Demand Instances billing मध्ये कोणती गोष्ट include नसते?",
+    "options": {
+      "A": "Compute",
+      "B": "Attached EBS",
+      "C": "Data transfer",
+      "D": "Free backups"
+    },
+    "answer": "D",
+    "explanation": "Backups free नसतात."
+  },
+  {
+    "id": 45,
+    "question": "On-Demand Instances चा वापर PoC (Proof of Concept) साठी का करतात?",
+    "options": {
+      "A": "Long-term discount",
+      "B": "No commitment",
+      "C": "Free GPU",
+      "D": "Guaranteed savings"
+    },
+    "answer": "B",
+    "explanation": "PoC साठी commitment नको असते."
+  },
+  {
+    "id": 46,
+    "question": "On-Demand Instances मध्ये instance size बदलण्यासाठी काय करावे लागते?",
+    "options": {
+      "A": "Nothing",
+      "B": "Instance stop करून modify करणे",
+      "C": "Only reboot",
+      "D": "Contact AWS support"
+    },
+    "answer": "B",
+    "explanation": "Instance stop करून size बदलता येतो."
+  },
+  {
+    "id": 47,
+    "question": "On-Demand Instances मध्ये cost tracking साठी काय वापरावे?",
+    "options": {
+      "A": "AWS Budgets",
+      "B": "AWS Artifact",
+      "C": "AWS Shield",
+      "D": "AWS Inspector"
+    },
+    "answer": "A",
+    "explanation": "AWS Budgets cost tracking साठी वापरतात."
+  },
+  {
+    "id": 48,
+    "question": "On-Demand Instances Reserved Instances पेक्षा कमी कशात असतात?",
+    "options": {
+      "A": "Flexibility",
+      "B": "Availability",
+      "C": "Discount",
+      "D": "Scalability"
+    },
+    "answer": "C",
+    "explanation": "Reserved Instances मध्ये जास्त discount मिळतो."
+  },
+  {
+    "id": 49,
+    "question": "On-Demand Instances global applications साठी का वापरतात?",
+    "options": {
+      "A": "One region only",
+      "B": "Fast provisioning across regions",
+      "C": "Free bandwidth",
+      "D": "No monitoring needed"
+    },
+    "answer": "B",
+    "explanation": "Multiple regions मध्ये पटकन launch करता येतात."
+  },
+  {
+    "id": 50,
+    "question": "AWS pricing strategy मध्ये On-Demand Instances चे position काय आहे?",
+    "options": {
+      "A": "Cheapest option",
+      "B": "Most flexible option",
+      "C": "Least scalable",
+      "D": "Legacy option"
+    },
+    "answer": "B",
+    "explanation": "On-Demand ही सर्वात flexible pricing option आहे."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

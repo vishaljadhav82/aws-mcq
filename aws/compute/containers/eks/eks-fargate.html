@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Auto Scaling MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "Amazon EKS on Fargate म्हणजे काय?",
+    "options": {
+      "A": "EC2 instances वर Kubernetes nodes चालवण्याची service",
+      "B": "Serverless compute जे Kubernetes pods चालवते",
+      "C": "Virtual machine service",
+      "D": "Only Docker registry"
+    },
+    "answer": "B",
+    "explanation": "EKS on Fargate मध्ये pods run होतात serverless compute वर, user ला EC2 instances manage करावे लागत नाहीत."
+  },
+  {
+    "id": 2,
+    "question": "EKS Fargate मध्ये underlying infrastructure कोण manage करतो?",
+    "options": {
+      "A": "User",
+      "B": "AWS",
+      "C": "EC2 instances",
+      "D": "Load Balancer"
+    },
+    "answer": "B",
+    "explanation": "Fargate serverless compute AWS manage करतो, user ला infrastructure manage करण्याची गरज नाही."
+  },
+  {
+    "id": 3,
+    "question": "EKS Fargate profile म्हणजे काय?",
+    "options": {
+      "A": "EC2 instances group",
+      "B": "Rules defining which pods run on Fargate",
+      "C": "IAM group",
+      "D": "Security group"
+    },
+    "answer": "B",
+    "explanation": "Fargate profile pods select करण्यासाठी rules define करतो based on namespace आणि labels."
+  },
+  {
+    "id": 4,
+    "question": "EKS Fargate मध्ये pods कुठे चालतात?",
+    "options": {
+      "A": "User-managed EC2 nodes",
+      "B": "Serverless Fargate compute",
+      "C": "S3",
+      "D": "Control plane"
+    },
+    "answer": "B",
+    "explanation": "Pods Fargate-managed serverless compute वर चालतात."
+  },
+  {
+    "id": 5,
+    "question": "EKS Fargate मध्ये node management कसा केला जातो?",
+    "options": {
+      "A": "User-managed",
+      "B": "AWS-managed",
+      "C": "Manual EC2 scaling",
+      "D": "Through IAM roles"
+    },
+    "answer": "B",
+    "explanation": "Fargate nodes पूर्णपणे AWS-managed आहेत, scaling आणि patching automatic आहे."
+  },
+  {
+    "id": 6,
+    "question": "EKS Fargate profile मध्ये namespace का specify करतात?",
+    "options": {
+      "A": "Pods select करण्यासाठी जे Fargate वर चालतील",
+      "B": "Node group scaling",
+      "C": "IAM role assignment",
+      "D": "Logging setup"
+    },
+    "answer": "A",
+    "explanation": "Namespace वापरून फक्त त्या pods जे Fargate वर चालाव्यात ते select केले जातात."
+  },
+  {
+    "id": 7,
+    "question": "EKS Fargate profile मध्ये pod selectors कशासाठी वापरले जातात?",
+    "options": {
+      "A": "Pods select करण्यासाठी जे Fargate वर run होतील",
+      "B": "Node scaling",
+      "C": "IAM roles assign",
+      "D": "VPC setup"
+    },
+    "answer": "A",
+    "explanation": "Selectors labels आणि namespaces वापरून Fargate pods select करतात."
+  },
+  {
+    "id": 8,
+    "question": "EKS Fargate मध्ये IAM role कशासाठी लागतो?",
+    "options": {
+      "A": "Pods AWS resources access करण्यासाठी",
+      "B": "Node scaling",
+      "C": "Logging setup",
+      "D": "Cluster autoscaling"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods IAM role वापरून AWS services access करतात."
+  },
+  {
+    "id": 9,
+    "question": "EKS Fargate pods autoscaling कसे होते?",
+    "options": {
+      "A": "Through Node Group scaling",
+      "B": "Horizontal Pod Autoscaler",
+      "C": "Manual EC2 management",
+      "D": "Not possible"
+    },
+    "answer": "B",
+    "explanation": "Fargate pods autoscale Horizontal Pod Autoscaler वापरून based on CPU/memory."
+  },
+  {
+    "id": 10,
+    "question": "EKS Fargate मध्ये networking कसे handle होते?",
+    "options": {
+      "A": "Amazon VPC CNI plugin",
+      "B": "EC2 security groups only",
+      "C": "S3 networking",
+      "D": "IAM networking"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods direct VPC networking use करतात through Amazon VPC CNI plugin."
+  },
+  {
+    "id": 11,
+    "question": "EKS Fargate profile एकावेळी किती namespaces cover करू शकते?",
+    "options": {
+      "A": "एक namespace",
+      "B": "Multiple namespaces",
+      "C": "Entire VPC",
+      "D": "All EC2 instances"
+    },
+    "answer": "A",
+    "explanation": "Fargate profile एक namespace cover करते; multiple profiles create करून अन्य namespaces include करता येतात."
+  },
+  {
+    "id": 12,
+    "question": "EKS Fargate pods persistent storage कसे access करतात?",
+    "options": {
+      "A": "Direct EC2 instance volumes",
+      "B": "EFS किंवा other AWS managed storage",
+      "C": "Local ephemeral disk only",
+      "D": "S3 bucket only"
+    },
+    "answer": "B",
+    "explanation": "Fargate pods persistent storage access करतात using Amazon EFS किंवा AWS-managed storage solutions."
+  },
+  {
+    "id": 13,
+    "question": "EKS Fargate pods किती AZ मध्ये deploy होऊ शकतात?",
+    "options": {
+      "A": "Single AZ only",
+      "B": "Multiple AZs for high availability",
+      "C": "EC2 node selected AZ only",
+      "D": "None"
+    },
+    "answer": "B",
+    "explanation": "Fargate pods multiple AZs मध्ये deploy होऊ शकतात for fault tolerance."
+  },
+  {
+    "id": 14,
+    "question": "EKS Fargate profile मध्ये pod execution role काय करतो?",
+    "options": {
+      "A": "Defines which AWS services pod access करू शकतो",
+      "B": "Schedules pods",
+      "C": "Assigns EC2 instances",
+      "D": "Monitors cluster"
+    },
+    "answer": "A",
+    "explanation": "Pod execution role pods ला AWS resources access करण्याची परवानगी देतो."
+  },
+  {
+    "id": 15,
+    "question": "EKS Fargate pods कुठले compute resources वापरतात?",
+    "options": {
+      "A": "User-defined EC2 instances",
+      "B": "Serverless Fargate compute CPU आणि memory",
+      "C": "S3 storage",
+      "D": "IAM roles"
+    },
+    "answer": "B",
+    "explanation": "Pods serverless Fargate compute वापरतात ज्यात CPU आणि memory allocation define केला जातो."
+  },
+  {
+    "id": 16,
+    "question": "EKS Fargate profile मध्ये label selectors का वापरतात?",
+    "options": {
+      "A": "Pods select करण्यासाठी जे Fargate वर run होतील",
+      "B": "Node scaling",
+      "C": "IAM role assign",
+      "D": "VPC subnet selection"
+    },
+    "answer": "A",
+    "explanation": "Label selectors वापरून फक्त योग्य pods जे Fargate वर चालावीत ते select करतात."
+  },
+  {
+    "id": 17,
+    "question": "EKS Fargate pods ephemeral storage किती असते?",
+    "options": {
+      "A": "Defined per pod in profile",
+      "B": "Persistent by default",
+      "C": "S3 only",
+      "D": "Unlimited storage"
+    },
+    "answer": "A",
+    "explanation": "Ephemeral storage per pod define केला जातो; persistent storage साठी EFS किंवा S3 use करावे लागते."
+  },
+  {
+    "id": 18,
+    "question": "EKS Fargate pods maximum CPU आणि memory allocation कशी define करतात?",
+    "options": {
+      "A": "Pod spec resource requests and limits",
+      "B": "AWS Console only",
+      "C": "Node instance type",
+      "D": "Cluster autoscaler"
+    },
+    "answer": "A",
+    "explanation": "Pods resource requests आणि limits pod spec मध्ये define करून CPU/memory allocation control करतात."
+  },
+  {
+    "id": 19,
+    "question": "EKS Fargate pods service-to-service communication कशी होते?",
+    "options": {
+      "A": "VPC networking via CNI plugin",
+      "B": "Direct EC2 node communication",
+      "C": "S3 bucket endpoints",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods VPC networking use करतात, CNI plugin service-to-service communication enable करतो."
+  },
+  {
+    "id": 20,
+    "question": "EKS Fargate pods monitoring आणि logging कसे होते?",
+    "options": {
+      "A": "CloudWatch integration",
+      "B": "Direct EC2 logs only",
+      "C": "S3 access only",
+      "D": "Manual SSH access"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods logs आणि metrics CloudWatch वापरून collect करतात."
+  },
+  {
+    "id": 21,
+    "question": "EKS Fargate मध्ये cluster scaling कसा केला जातो?",
+    "options": {
+      "A": "Automatic, managed by AWS",
+      "B": "Manual EC2 node addition",
+      "C": "User-managed only",
+      "D": "Not possible"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods automatic scale होतात based on demand, nodes user-managed नाहीत."
+  },
+  {
+    "id": 22,
+    "question": "EKS Fargate pods security context कशासाठी वापरले जातात?",
+    "options": {
+      "A": "User and group permissions define करण्यासाठी",
+      "B": "IAM role assign",
+      "C": "Cluster autoscaling",
+      "D": "Logging setup"
+    },
+    "answer": "A",
+    "explanation": "Security context pods environment define करतो, user/group permissions आणि capabilities control करण्यासाठी."
+  },
+  {
+    "id": 23,
+    "question": "EKS Fargate profile किती pods cover करू शकतो?",
+    "options": {
+      "A": "Unlimited pods in namespace matching selectors",
+      "B": "Single pod only",
+      "C": "Entire cluster only",
+      "D": "EC2 nodes only"
+    },
+    "answer": "A",
+    "explanation": "Fargate profile unlimited pods run करू शकतो, जे namespace आणि label selectors satisfy करतात."
+  },
+  {
+    "id": 24,
+    "question": "EKS Fargate pods external connectivity कशी मिळवतात?",
+    "options": {
+      "A": "NAT gateway किंवा public IPs",
+      "B": "Direct EC2 node access",
+      "C": "S3 endpoints only",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods external connectivity साठी NAT gateway किंवा public IPs use करतात."
+  },
+  {
+    "id": 25,
+    "question": "EKS Fargate pods persistent data साठी काय वापरतात?",
+    "options": {
+      "A": "EFS volumes",
+      "B": "Ephemeral storage only",
+      "C": "Local disk of EC2 nodes",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Persistent storage साठी Fargate pods EFS किंवा AWS-managed storage use करतात."
+  },
+  {
+    "id": 26,
+    "question": "EKS Fargate pods cluster-autoscaler कशी use करतात?",
+    "options": {
+      "A": "Not needed, scaling managed automatically",
+      "B": "Manual scaling required",
+      "C": "Through EC2 node groups",
+      "D": "CloudWatch alarms only"
+    },
+    "answer": "A",
+    "explanation": "Fargate automatic scale होतो based on pod demand; cluster-autoscaler required नाही."
+  },
+  {
+    "id": 27,
+    "question": "EKS Fargate pods CPU/memory limit exceed झाल्यास काय होते?",
+    "options": {
+      "A": "Pod throttled or terminated",
+      "B": "AWS automatically adds more CPU",
+      "C": "Pod migrated to EC2",
+      "D": "Nothing happens"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods resource limits exceed झाल्यास pod throttled किंवा terminated केला जातो."
+  },
+  {
+    "id": 28,
+    "question": "EKS Fargate pods logging साठी कोणता integration use करतात?",
+    "options": {
+      "A": "CloudWatch Logs",
+      "B": "S3 only",
+      "C": "EC2 log files",
+      "D": "IAM logs"
+    },
+    "answer": "A",
+    "explanation": "Pods logs CloudWatch Logs मध्ये store केली जातात."
+  },
+  {
+    "id": 29,
+    "question": "EKS Fargate profile delete केल्यास काय होते?",
+    "options": {
+      "A": "Existing running pods continue to run",
+      "B": "All Fargate pods terminate immediately",
+      "C": "EC2 nodes affected",
+      "D": "Cluster deleted"
+    },
+    "answer": "B",
+    "explanation": "Fargate profile delete केल्यास संबंधित running pods terminate होतात."
+  },
+  {
+    "id": 30,
+    "question": "EKS Fargate pods traffic routing कसे होते?",
+    "options": {
+      "A": "Kubernetes services and VPC networking",
+      "B": "Direct EC2 node routing",
+      "C": "S3 bucket",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods traffic Kubernetes services वापरून route होते within VPC."
+  },
+  {
+    "id": 31,
+    "question": "EKS Fargate pods security groups कशी वापरतात?",
+    "options": {
+      "A": "Pods each attach security group for network isolation",
+      "B": "All pods share EC2 node security group",
+      "C": "S3 bucket only",
+      "D": "IAM managed"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods dedicated security groups use करतात network isolation साठी."
+  },
+  {
+    "id": 32,
+    "question": "EKS Fargate pods node affinity कशी implement केली जाते?",
+    "options": {
+      "A": "Not applicable, serverless compute आहे",
+      "B": "Manual EC2 nodes select",
+      "C": "Through labels only",
+      "D": "IAM roles assign"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods serverless आहेत, nodes user-managed नाहीत, त्यामुळे node affinity लागू नाही."
+  },
+  {
+    "id": 33,
+    "question": "EKS Fargate pods max simultaneous pods किती असतात?",
+    "options": {
+      "A": "Unlimited per profile",
+      "B": "Depends on profile resource allocation",
+      "C": "Only 1 pod per namespace",
+      "D": "EC2 node limit only"
+    },
+    "answer": "B",
+    "explanation": "Simultaneous pods count depends on CPU/memory limits defined in Fargate profile."
+  },
+  {
+    "id": 34,
+    "question": "EKS Fargate pods health checks कुठे define होतात?",
+    "options": {
+      "A": "Pod spec liveness and readiness probes",
+      "B": "EC2 instance only",
+      "C": "CloudWatch only",
+      "D": "IAM role"
+    },
+    "answer": "A",
+    "explanation": "Pods health checks liveness आणि readiness probes define करतात pod spec मध्ये."
+  },
+  {
+    "id": 35,
+    "question": "EKS Fargate pods lifecycle management कसे होते?",
+    "options": {
+      "A": "AWS-managed serverless lifecycle",
+      "B": "User-managed EC2 lifecycle",
+      "C": "Manual scaling only",
+      "D": "IAM role only"
+    },
+    "answer": "A",
+    "explanation": "Pods lifecycle fully AWS-managed आहे; provisioning, scaling, termination automatic आहे."
+  },
+  {
+    "id": 36,
+    "question": "EKS Fargate profile multiple pod selectors कसे handle करतो?",
+    "options": {
+      "A": "Multiple selectors allowed within a profile",
+      "B": "Only one selector allowed",
+      "C": "Selectors ignored",
+      "D": "EC2 nodes required"
+    },
+    "answer": "A",
+    "explanation": "Fargate profile multiple pod selectors define करू शकतो for flexibility."
+  },
+  {
+    "id": 37,
+    "question": "EKS Fargate pods service account कशासाठी लागतो?",
+    "options": {
+      "A": "AWS resources access करण्यासाठी",
+      "B": "Logging only",
+      "C": "Node scaling",
+      "D": "Cluster autoscaler"
+    },
+    "answer": "A",
+    "explanation": "Pods service account IAM role attach करून AWS services access करतात."
+  },
+    {
+    "id": 38,
+    "question": "EKS Fargate pods volume mounts कशासाठी वापरतात?",
+    "options": {
+      "A": "Temporary storage or persistent EFS access",
+      "B": "Direct EC2 disk access only",
+      "C": "IAM role assignment",
+      "D": "CloudWatch logging"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods volume mounts ephemeral storage किंवा Amazon EFS access साठी use करतात."
+  },
+  {
+    "id": 39,
+    "question": "EKS Fargate pods startup latency किती असते?",
+    "options": {
+      "A": "Few seconds to a minute",
+      "B": "Instant",
+      "C": "Multiple hours",
+      "D": "Depends on EC2 nodes"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods serverless असल्यामुळे startup latency काही seconds ते काही minute पर्यंत असू शकतो."
+  },
+  {
+    "id": 40,
+    "question": "EKS Fargate pods network isolation कशी मिळते?",
+    "options": {
+      "A": "Security groups per pod",
+      "B": "Shared EC2 security groups",
+      "C": "IAM roles only",
+      "D": "VPC subnets ignored"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods dedicated security groups use करतात network isolation साठी."
+  },
+  {
+    "id": 41,
+    "question": "EKS Fargate pods logging driver कोणता वापरतो?",
+    "options": {
+      "A": "AWS FireLens / CloudWatch Logs",
+      "B": "EC2 syslog only",
+      "C": "S3 only",
+      "D": "Direct stdout to terminal"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods logs AWS FireLens वापरून CloudWatch Logs मध्ये forward केल्या जातात."
+  },
+  {
+    "id": 42,
+    "question": "EKS Fargate pods update strategy कसे define करतात?",
+    "options": {
+      "A": "Kubernetes Deployment strategy",
+      "B": "Manual EC2 instance update",
+      "C": "CloudWatch alarms",
+      "D": "IAM role policy"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods updates Kubernetes Deployment strategy वापरून control केल्या जातात."
+  },
+  {
+    "id": 43,
+    "question": "EKS Fargate pod termination behavior कसे आहे?",
+    "options": {
+      "A": "AWS-managed cleanup automatic",
+      "B": "User must terminate manually",
+      "C": "EC2 node must be stopped",
+      "D": "IAM revoke required"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods terminate झाल्यावर resources AWS-managed cleanup automatically handle करतो."
+  },
+  {
+    "id": 44,
+    "question": "EKS Fargate pods scalability कशी आहे?",
+    "options": {
+      "A": "Horizontal Pod Autoscaler manages scaling",
+      "B": "Manual EC2 scaling required",
+      "C": "Scaling not supported",
+      "D": "Only single pod allowed"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods Horizontal Pod Autoscaler वापरून automatically scale होतात."
+  },
+  {
+    "id": 45,
+    "question": "EKS Fargate pods lifecycle hooks कशासाठी वापरतात?",
+    "options": {
+      "A": "Customize pod startup/shutdown behavior",
+      "B": "Assign EC2 nodes",
+      "C": "IAM role creation",
+      "D": "CloudWatch logging only"
+    },
+    "answer": "A",
+    "explanation": "Lifecycle hooks pods startup किंवा shutdown events customize करण्यासाठी वापरले जातात."
+  },
+  {
+    "id": 46,
+    "question": "EKS Fargate profile maximum किती profiles per cluster असू शकतात?",
+    "options": {
+      "A": "Up to 5 profiles",
+      "B": "Unlimited",
+      "C": "1 only",
+      "D": "Depends on EC2 nodes"
+    },
+    "answer": "B",
+    "explanation": "EKS cluster मध्ये multiple Fargate profiles create करू शकता for different namespaces and labels."
+  },
+  {
+    "id": 47,
+    "question": "EKS Fargate pods environment variables कशासाठी use करतात?",
+    "options": {
+      "A": "Application configuration inside pods",
+      "B": "Cluster scaling",
+      "C": "IAM role assign",
+      "D": "Logging setup"
+    },
+    "answer": "A",
+    "explanation": "Environment variables pods मध्ये application configuration provide करण्यासाठी use होतात."
+  },
+  {
+    "id": 48,
+    "question": "EKS Fargate profile subnet selection कशी होते?",
+    "options": {
+      "A": "User specifies private subnets for pods",
+      "B": "AWS automatically selects public subnets only",
+      "C": "Depends on IAM role",
+      "D": "Not required"
+    },
+    "answer": "A",
+    "explanation": "Fargate profile user-selected private subnets मध्ये pods deploy करतो."
+  },
+  {
+    "id": 49,
+    "question": "EKS Fargate pods AWS service access कशी करतात?",
+    "options": {
+      "A": "Via attached IAM pod execution role",
+      "B": "Direct EC2 node IAM role",
+      "C": "Manual credentials only",
+      "D": "Not possible"
+    },
+    "answer": "A",
+    "explanation": "Fargate pods AWS services access करतात via attached IAM pod execution role."
+  },
+  {
+    "id": 50,
+    "question": "EKS Fargate आणि EKS on EC2 मुख्य फरक काय आहे?",
+    "options": {
+      "A": "Fargate is serverless, EC2 requires node management",
+      "B": "EC2 is serverless, Fargate requires nodes",
+      "C": "No difference",
+      "D": "Fargate does not support Kubernetes"
+    },
+    "answer": "A",
+    "explanation": "Fargate serverless आहे आणि nodes AWS manage करतो; EC2 requires user-managed nodes."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

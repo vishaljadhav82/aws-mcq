@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Savings Plan MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "AWS Savings Plans म्हणजे काय?",
+    "options": {
+      "A": "Spot-based pricing model",
+      "B": "Long-term commitment for discounted pricing",
+      "C": "Free usage plan",
+      "D": "Short-term burst pricing"
+    },
+    "answer": "B",
+    "explanation": "Savings Plans long-term commitment बदल्यात discount देतात."
+  },
+  {
+    "id": 2,
+    "question": "Savings Plans कोणत्या commitment period साठी उपलब्ध आहेत?",
+    "options": {
+      "A": "6 months",
+      "B": "1 year किंवा 3 years",
+      "C": "5 years",
+      "D": "Monthly only"
+    },
+    "answer": "B",
+    "explanation": "Savings Plans 1 किंवा 3 वर्षांसाठी उपलब्ध असतात."
+  },
+  {
+    "id": 3,
+    "question": "Savings Plans मध्ये commitment कशावर आधारित असते?",
+    "options": {
+      "A": "Instance type",
+      "B": "Hourly spend ($/hour)",
+      "C": "Region",
+      "D": "Availability Zone"
+    },
+    "answer": "B",
+    "explanation": "Savings Plans hourly spend commitment वर आधारित असतात."
+  },
+  {
+    "id": 4,
+    "question": "Savings Plans चा मुख्य फायदा काय आहे?",
+    "options": {
+      "A": "Highest flexibility with discount",
+      "B": "Free instances",
+      "C": "Spot interruption protection",
+      "D": "Automatic scaling"
+    },
+    "answer": "A",
+    "explanation": "Savings Plans flexibility सोबत discount देतात."
+  },
+  {
+    "id": 5,
+    "question": "Savings Plans किती टक्क्यांपर्यंत discount देऊ शकतात?",
+    "options": {
+      "A": "Up to 30%",
+      "B": "Up to 50%",
+      "C": "Up to 72%",
+      "D": "Up to 90%"
+    },
+    "answer": "C",
+    "explanation": "Savings Plans On-Demand पेक्षा सुमारे 72% पर्यंत discount देऊ शकतात."
+  },
+  {
+    "id": 6,
+    "question": "Savings Plans किती प्रकारचे असतात?",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": "B",
+    "explanation": "Savings Plans दोन प्रकारचे असतात."
+  },
+  {
+    "id": 7,
+    "question": "Compute Savings Plans कोणत्या services साठी लागू होतात?",
+    "options": {
+      "A": "EC2 only",
+      "B": "EC2, Fargate, Lambda",
+      "C": "S3 only",
+      "D": "RDS only"
+    },
+    "answer": "B",
+    "explanation": "Compute Savings Plans EC2, Fargate आणि Lambda वर लागू होतात."
+  },
+  {
+    "id": 8,
+    "question": "EC2 Instance Savings Plans कशावर मर्यादित असतात?",
+    "options": {
+      "A": "Specific region आणि instance family",
+      "B": "All AWS services",
+      "C": "Lambda only",
+      "D": "Spot instances"
+    },
+    "answer": "A",
+    "explanation": "EC2 Instance Savings Plans region आणि instance family ला बांधलेले असतात."
+  },
+  {
+    "id": 9,
+    "question": "Savings Plans Reserved Instances पेक्षा कशात वेगळे आहेत?",
+    "options": {
+      "A": "Less discount",
+      "B": "More flexibility",
+      "C": "Short-term",
+      "D": "Spot-based"
+    },
+    "answer": "B",
+    "explanation": "Savings Plans RI पेक्षा जास्त flexible असतात."
+  },
+  {
+    "id": 10,
+    "question": "Savings Plans instance launch करतात का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही, billing discount देतात",
+      "C": "Only for EC2",
+      "D": "Only for Lambda"
+    },
+    "answer": "B",
+    "explanation": "Savings Plans instance launch करत नाहीत."
+  },
+  {
+    "id": 11,
+    "question": "Savings Plans billing कसे होते?",
+    "options": {
+      "A": "Per instance",
+      "B": "Per request",
+      "C": "Committed spend + On-Demand overage",
+      "D": "Free billing"
+    },
+    "answer": "C",
+    "explanation": "Committed usage discounted आणि overage On-Demand दराने bill होते."
+  },
+  {
+    "id": 12,
+    "question": "Savings Plans मध्ये upfront payment options कोणते आहेत?",
+    "options": {
+      "A": "Only All Upfront",
+      "B": "Only No Upfront",
+      "C": "No Upfront, Partial Upfront, All Upfront",
+      "D": "Monthly only"
+    },
+    "answer": "C",
+    "explanation": "Savings Plans मध्ये तीन upfront options असतात."
+  },
+  {
+    "id": 13,
+    "question": "All Upfront Savings Plan चा फायदा काय आहे?",
+    "options": {
+      "A": "Maximum flexibility",
+      "B": "Maximum discount",
+      "C": "Free compute",
+      "D": "No billing"
+    },
+    "answer": "B",
+    "explanation": "All Upfront मध्ये सर्वात जास्त discount मिळतो."
+  },
+  {
+    "id": 14,
+    "question": "Savings Plans Auto Scaling सोबत वापरता येतात का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय",
+      "C": "फक्त Spot साठी",
+      "D": "फक्त Reserved साठी"
+    },
+    "answer": "B",
+    "explanation": "Savings Plans Auto Scaling सोबत fully compatible आहेत."
+  },
+  {
+    "id": 15,
+    "question": "Savings Plans मध्ये capacity guarantee मिळते का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही",
+      "C": "फक्त EC2 Instance Savings Plan मध्ये",
+      "D": "फक्त 3-year plan मध्ये"
+    },
+    "answer": "B",
+    "explanation": "Savings Plans capacity guarantee देत नाहीत."
+  },
+  {
+    "id": 16,
+    "question": "Savings Plans कोणत्या workload साठी योग्य आहेत?",
+    "options": {
+      "A": "Unpredictable short workloads",
+      "B": "Long-term steady workloads",
+      "C": "Cold storage",
+      "D": "Backup only"
+    },
+    "answer": "B",
+    "explanation": "Long-term steady workloads साठी Savings Plans योग्य आहेत."
+  },
+  {
+    "id": 17,
+    "question": "Savings Plans मध्ये unused commitment चा refund मिळतो का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही",
+      "C": "फक्त 1-year मध्ये",
+      "D": "फक्त Partial Upfront मध्ये"
+    },
+    "answer": "B",
+    "explanation": "Unused commitment साठी refund मिळत नाही."
+  },
+  {
+    "id": 18,
+    "question": "Savings Plans आणि Reserved Instances एकत्र वापरता येतात का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय",
+      "C": "फक्त EC2 साठी नाही",
+      "D": "फक्त Lambda साठी"
+    },
+    "answer": "B",
+    "explanation": "दोन्ही pricing options एकत्र वापरता येतात."
+  },
+  {
+    "id": 19,
+    "question": "Savings Plans मध्ये discount कधी लागू होतो?",
+    "options": {
+      "A": "Instance launch वेळी",
+      "B": "Matching compute usage वर",
+      "C": "Month end ला",
+      "D": "Manual approval नंतर"
+    },
+    "answer": "B",
+    "explanation": "Matching compute usage वर discount लागू होतो."
+  },
+  {
+    "id": 20,
+    "question": "Savings Plans monitoring साठी कोणती service वापरतात?",
+    "options": {
+      "A": "CloudWatch",
+      "B": "AWS Budgets",
+      "C": "Cost Explorer",
+      "D": "CloudTrail"
+    },
+    "answer": "C",
+    "explanation": "Cost Explorer Savings Plans utilization दाखवतो."
+  },
+  {
+    "id": 21,
+    "question": "Savings Plans मध्ये region बदलता येतो का?",
+    "options": {
+      "A": "EC2 Instance Savings Plans मध्ये नाही",
+      "B": "Compute Savings Plans मध्ये होय",
+      "C": "दोन्हीमध्ये नाही",
+      "D": "दोन्हीमध्ये होय"
+    },
+    "answer": "B",
+    "explanation": "Compute Savings Plans region-agnostic असतात."
+  },
+  {
+    "id": 22,
+    "question": "Savings Plans मध्ये instance family बदलता येते का?",
+    "options": {
+      "A": "EC2 Instance Savings Plans मध्ये नाही",
+      "B": "Compute Savings Plans मध्ये होय",
+      "C": "दोन्हीमध्ये नाही",
+      "D": "दोन्हीमध्ये होय"
+    },
+    "answer": "B",
+    "explanation": "Compute Savings Plans instance-family independent असतात."
+  },
+  {
+    "id": 23,
+    "question": "Savings Plans Lambda pricing वर कसे लागू होतात?",
+    "options": {
+      "A": "Per request",
+      "B": "Per GB-second",
+      "C": "Hourly spend commitment",
+      "D": "Free tier"
+    },
+    "answer": "C",
+    "explanation": "Lambda usage hourly spend commitment मध्ये येते."
+  },
+  {
+    "id": 24,
+    "question": "Savings Plans मध्ये networking आणि storage cost समाविष्ट असते का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही, फक्त compute",
+      "C": "Only storage",
+      "D": "Only network"
+    },
+    "answer": "B",
+    "explanation": "Savings Plans discount फक्त compute वर लागू होतो."
+  },
+  {
+    "id": 25,
+    "question": "Savings Plans long-term production साठी का योग्य आहेत?",
+    "options": {
+      "A": "Free",
+      "B": "High flexibility with savings",
+      "C": "Spot-based",
+      "D": "Short-term"
+    },
+    "answer": "B",
+    "explanation": "Flexibility आणि savings मुळे production साठी योग्य."
+  },
+  {
+    "id": 26,
+    "question": "Savings Plans मध्ये billing visibility कशी मिळते?",
+    "options": {
+      "A": "IAM",
+      "B": "AWS Cost Explorer",
+      "C": "SNS",
+      "D": "CloudTrail"
+    },
+    "answer": "B",
+    "explanation": "Cost Explorer detailed Savings Plans data दाखवतो."
+  },
+  {
+    "id": 27,
+    "question": "Savings Plans enterprise workloads साठी का योग्य आहेत?",
+    "options": {
+      "A": "Interruption risk",
+      "B": "Predictable cost आणि flexibility",
+      "C": "Free compute",
+      "D": "Manual scaling"
+    },
+    "answer": "B",
+    "explanation": "Enterprise workloads साठी predictable cost महत्त्वाची असते."
+  },
+  {
+    "id": 28,
+    "question": "Savings Plans मध्ये underutilization चा धोका का असतो?",
+    "options": {
+      "A": "Spot interruption",
+      "B": "Unused committed spend",
+      "C": "High latency",
+      "D": "Low performance"
+    },
+    "answer": "B",
+    "explanation": "Committed spend वापरला नाही तर wastage होते."
+  },
+  {
+    "id": 29,
+    "question": "Savings Plans मध्ये commitment increase कसे करावे?",
+    "options": {
+      "A": "Existing plan modify करून",
+      "B": "Additional Savings Plan purchase करून",
+      "C": "Automatic upgrade",
+      "D": "Not possible"
+    },
+    "answer": "B",
+    "explanation": "नवीन Savings Plan खरेदी करावा लागतो."
+  },
+  {
+    "id": 30,
+    "question": "Savings Plans मध्ये commitment कमी करता येते का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही",
+      "C": "फक्त 1-year plan मध्ये",
+      "D": "फक्त AWS support द्वारे"
+    },
+    "answer": "B",
+    "explanation": "Savings Plans commitment कमी करता येत नाही."
+  },
+   {
+    "id": 31,
+    "question": "Savings Plans short-term workloads साठी का कमी उपयोगी आहेत?",
+    "options": {
+      "A": "High upfront payment",
+      "B": "Long-term commitment आवश्यक",
+      "C": "Spot-based pricing better",
+      "D": "All of the above"
+    },
+    "answer": "B",
+    "explanation": "Savings Plans long-term usage साठी design केलेले आहेत."
+  },
+  {
+    "id": 32,
+    "question": "Savings Plans चे main difference Reserved Instances पेक्षा काय आहे?",
+    "options": {
+      "A": "RI अधिक flexible आहेत",
+      "B": "Savings Plans region- आणि instance-family independent आहेत",
+      "C": "RI free आहेत",
+      "D": "Savings Plans short-term आहेत"
+    },
+    "answer": "B",
+    "explanation": "Savings Plans जास्त flexible आहेत आणि multiple instance families आणि regions मध्ये लागू होतात."
+  },
+  {
+    "id": 33,
+    "question": "Savings Plans compute options मध्ये AWS Fargate support आहे का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही",
+      "C": "फक्त EC2",
+      "D": "फक्त Lambda"
+    },
+    "answer": "A",
+    "explanation": "Compute Savings Plans Fargate आणि Lambda वर लागू होतात."
+  },
+  {
+    "id": 34,
+    "question": "Savings Plans usage threshold कसे मोजतात?",
+    "options": {
+      "A": "By instance type",
+      "B": "By hourly committed spend",
+      "C": "By region only",
+      "D": "By AZ"
+    },
+    "answer": "B",
+    "explanation": "Committed spend ($/hour) आधारित usage threshold मोजला जातो."
+  },
+  {
+    "id": 35,
+    "question": "Savings Plans EC2 instance type बदलता येतो का?",
+    "options": {
+      "A": "Compute Savings Plans मध्ये होय",
+      "B": "Instance Savings Plans मध्ये नाही",
+      "C": "दोन्हीमध्ये होय",
+      "D": "दोन्हीमध्ये नाही"
+    },
+    "answer": "A",
+    "explanation": "Compute Savings Plans flexible आहेत, instance type independent."
+  },
+  {
+    "id": 36,
+    "question": "Savings Plans मध्ये upfront payment न करण्याचा पर्याय काय आहे?",
+    "options": {
+      "A": "No Upfront",
+      "B": "Partial Upfront only",
+      "C": "All Upfront only",
+      "D": "No option"
+    },
+    "answer": "A",
+    "explanation": "No Upfront option मध्ये monthly billing चालू राहतो."
+  },
+  {
+    "id": 37,
+    "question": "Savings Plans billing breakdown कुठे पाहता येते?",
+    "options": {
+      "A": "CloudTrail",
+      "B": "Cost Explorer",
+      "C": "SNS",
+      "D": "EC2 Console नाही"
+    },
+    "answer": "B",
+    "explanation": "Cost Explorer मध्ये Savings Plans utilization आणि coverage पाहता येतात."
+  },
+  {
+    "id": 38,
+    "question": "Savings Plans flexibility कमी का महत्त्वाची आहे?",
+    "options": {
+      "A": "Workload predictable नाही तर wastage होऊ शकतो",
+      "B": "Short-term workloads साठी आवश्यक",
+      "C": "Spot instances ला लागतो",
+      "D": "EC2 launch साठी"
+    },
+    "answer": "A",
+    "explanation": "Flexible plans underutilization कमी करतात."
+  },
+  {
+    "id": 39,
+    "question": "Savings Plans मध्ये unused commitment कसा treat केला जातो?",
+    "options": {
+      "A": "Refunded",
+      "B": "Lost, no refund",
+      "C": "Converted to RI",
+      "D": "Transferred to other account automatically"
+    },
+    "answer": "B",
+    "explanation": "Unused committed spend wastage म्हणून treat होतो."
+  },
+  {
+    "id": 40,
+    "question": "Savings Plans coverage किस प्रकार मोजली जाते?",
+    "options": {
+      "A": "By region",
+      "B": "By instance usage",
+      "C": "By AZ only",
+      "D": "Free tier"
+    },
+    "answer": "B",
+    "explanation": "Coverage matching compute usage वर आधारित असते."
+  },
+  {
+    "id": 41,
+    "question": "Savings Plans मध्ये instance family flexibility कशी आहे?",
+    "options": {
+      "A": "Compute Savings Plans मध्ये full flexibility",
+      "B": "Instance Savings Plans मध्ये नाही",
+      "C": "दोन्हीमध्ये flexible",
+      "D": "दोन्हीमध्ये नाही"
+    },
+    "answer": "A",
+    "explanation": "Compute Savings Plans instance-family independent असतात."
+  },
+  {
+    "id": 42,
+    "question": "Savings Plans term संपल्यावर billing कसे होते?",
+    "options": {
+      "A": "RI rate लागू होते",
+      "B": "On-Demand rate लागू होते",
+      "C": "Free compute मिळते",
+      "D": "Automatic renewal"
+    },
+    "answer": "B",
+    "explanation": "Term संपल्यावर usage On-Demand दराने bill होते."
+  },
+  {
+    "id": 43,
+    "question": "Savings Plans marketplace मध्ये विकता येतात का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही",
+      "C": "फक्त 3-year plan",
+      "D": "फक्त Partial Upfront"
+    },
+    "answer": "B",
+    "explanation": "Savings Plans marketplace मध्ये tradeable नाहीत."
+  },
+  {
+    "id": 44,
+    "question": "Savings Plans मध्ये network आणि storage cost discount मिळतो का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही",
+      "C": "फक्त EC2 Instance Savings Plan मध्ये",
+      "D": "फक्त Lambda"
+    },
+    "answer": "B",
+    "explanation": "Discount फक्त compute usage वर लागू होतो."
+  },
+  {
+    "id": 45,
+    "question": "Savings Plans मध्ये underutilization टाळण्यासाठी काय करावे?",
+    "options": {
+      "A": "Right-size compute usage",
+      "B": "Buy more RI",
+      "C": "Spot usage वाढवणे",
+      "D": "Nothing needed"
+    },
+    "answer": "A",
+    "explanation": "Right-sizing आणि usage monitoring underutilization कमी करतात."
+  },
+  {
+    "id": 46,
+    "question": "Savings Plans enterprise production workloads साठी का योग्य आहेत?",
+    "options": {
+      "A": "Predictable cost and flexibility",
+      "B": "Free compute",
+      "C": "Spot-based savings",
+      "D": "Short-term only"
+    },
+    "answer": "A",
+    "explanation": "Enterprise workloads साठी predictable cost आणि flexibility आवश्यक आहे."
+  },
+  {
+    "id": 47,
+    "question": "Savings Plans hourly commitment बदलता येतो का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही, term मध्ये fix असतो",
+      "C": "फक्त EC2",
+      "D": "Automatic adjust होते"
+    },
+    "answer": "B",
+    "explanation": "Hourly commitment term दरम्यान fixed असतो."
+  },
+  {
+    "id": 48,
+    "question": "Compute Savings Plans फक्त EC2 साठी applicable आहेत का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही, Fargate आणि Lambda साठीही आहेत",
+      "C": "Only Spot",
+      "D": "Only Reserved Instances"
+    },
+    "answer": "B",
+    "explanation": "Compute Savings Plans EC2, Fargate, Lambda वर लागू होतात."
+  },
+  {
+    "id": 49,
+    "question": "Savings Plans monitoring साठी कोणती tool use होते?",
+    "options": {
+      "A": "CloudWatch",
+      "B": "AWS Cost Explorer",
+      "C": "IAM",
+      "D": "CloudTrail"
+    },
+    "answer": "B",
+    "explanation": "Cost Explorer utilization आणि coverage दाखवते."
+  },
+  {
+    "id": 50,
+    "question": "Savings Plans आणि Reserved Instances मध्ये मुख्य decision factor काय आहे?",
+    "options": {
+      "A": "Long-term predictable usage",
+      "B": "Short-term testing",
+      "C": "Spot interruption",
+      "D": "Free compute availability"
+    },
+    "answer": "A",
+    "explanation": "दोन्ही options long-term predictable workloads साठी design केलेले आहेत."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Auto Scaling MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "Amazon EKS Managed Node Group म्हणजे काय?",
+    "options": {
+      "A": "User-managed EC2 nodes group",
+      "B": "AWS-managed EC2 instances for Kubernetes nodes",
+      "C": "Serverless compute like Fargate",
+      "D": "Only a Kubernetes namespace"
+    },
+    "answer": "B",
+    "explanation": "Managed Node Group मध्ये AWS EC2 instances create आणि manage करतो Kubernetes nodes साठी."
+  },
+  {
+    "id": 2,
+    "question": "EKS Managed Node Group underlying infrastructure कोण manage करतो?",
+    "options": {
+      "A": "User",
+      "B": "AWS",
+      "C": "Pods themselves",
+      "D": "IAM roles only"
+    },
+    "answer": "B",
+    "explanation": "Node Group EC2 instances AWS manage करतो, patching आणि scaling automatic आहे."
+  },
+  {
+    "id": 3,
+    "question": "EKS Managed Node Group मध्ये nodes किती प्रकारचे असू शकतात?",
+    "options": {
+      "A": "Single instance type only",
+      "B": "Multiple instance types supported",
+      "C": "Serverless only",
+      "D": "Pods only"
+    },
+    "answer": "B",
+    "explanation": "Node Group multiple EC2 instance types support करतो for flexibility and cost optimization."
+  },
+  {
+    "id": 4,
+    "question": "EKS Managed Node Group मध्ये node scaling कशी होते?",
+    "options": {
+      "A": "Automatic AWS-managed scaling possible via Auto Scaling Group",
+      "B": "Manual only",
+      "C": "Pods scale automatically",
+      "D": "Fargate handles it"
+    },
+    "answer": "A",
+    "explanation": "Managed Node Groups Auto Scaling Group वापरून automatic node scaling support करतात."
+  },
+  {
+    "id": 5,
+    "question": "EKS Managed Node Group मध्ये AMI कोण update करतो?",
+    "options": {
+      "A": "AWS automatically updates Amazon EKS-optimized AMI",
+      "B": "User manually updates",
+      "C": "Pods update it",
+      "D": "IAM roles handle it"
+    },
+    "answer": "A",
+    "explanation": "AWS managed node group Amazon EKS optimized AMIs automatically update करतो."
+  },
+  {
+    "id": 6,
+    "question": "EKS Managed Node Group update strategy कशी आहे?",
+    "options": {
+      "A": "Rolling update supported by AWS",
+      "B": "Manual delete and recreate required",
+      "C": "Fargate manages update",
+      "D": "Pods update it"
+    },
+    "answer": "A",
+    "explanation": "AWS rolling update strategy use करून nodes update करतो without downtime."
+  },
+  {
+    "id": 7,
+    "question": "EKS Managed Node Group pods scheduling कसा करतो?",
+    "options": {
+      "A": "Kubernetes scheduler nodes वर pods place करतो",
+      "B": "User selects EC2 node manually",
+      "C": "Fargate manages scheduling",
+      "D": "IAM roles schedule pods"
+    },
+    "answer": "A",
+    "explanation": "Kubernetes scheduler nodes वर pods schedule करतो based on resources."
+  },
+  {
+    "id": 8,
+    "question": "EKS Managed Node Group pods persistent storage कशी access करतात?",
+    "options": {
+      "A": "EBS volumes attach करून",
+      "B": "Ephemeral storage only",
+      "C": "S3 only",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Pods managed node group मध्ये persistent storage EBS volumes attach करून access करतात."
+  },
+  {
+    "id": 9,
+    "question": "EKS Managed Node Group cluster autoscaling कसा support करतो?",
+    "options": {
+      "A": "Through Kubernetes Cluster Autoscaler using Auto Scaling Group",
+      "B": "Automatic by Fargate",
+      "C": "Manual scaling only",
+      "D": "Not supported"
+    },
+    "answer": "A",
+    "explanation": "Cluster Autoscaler Auto Scaling Group वापरून node count dynamically adjust करतो."
+  },
+  {
+    "id": 10,
+    "question": "EKS Managed Node Group IAM role का लागतो?",
+    "options": {
+      "A": "Nodes AWS resources access करण्यासाठी",
+      "B": "Pods scale करण्यासाठी",
+      "C": "Fargate profile manage करण्यासाठी",
+      "D": "CloudWatch logging"
+    },
+    "answer": "A",
+    "explanation": "Node IAM role nodes ला AWS services access करण्याची permission देतो."
+  },
+  {
+    "id": 11,
+    "question": "EKS Managed Node Group maximum nodes किती असू शकतात?",
+    "options": {
+      "A": "Depends on Auto Scaling Group limits",
+      "B": "Unlimited",
+      "C": "Single node only",
+      "D": "Pods count limit only"
+    },
+    "answer": "A",
+    "explanation": "Maximum nodes Auto Scaling Group configuration वर depend करतो."
+  },
+  {
+    "id": 12,
+    "question": "EKS Managed Node Group networking कशी handle होते?",
+    "options": {
+      "A": "VPC CNI plugin through node ENIs",
+      "B": "Direct EC2 communication only",
+      "C": "IAM role networking",
+      "D": "Fargate networking only"
+    },
+    "answer": "A",
+    "explanation": "Managed nodes VPC CNI plugin वापरून pods networking handle करतात."
+  },
+  {
+    "id": 13,
+    "question": "EKS Managed Node Group nodes कोणत्या AZs मध्ये deploy होऊ शकतात?",
+    "options": {
+      "A": "Multiple AZs for high availability",
+      "B": "Single AZ only",
+      "C": "Fargate AZ only",
+      "D": "IAM managed AZs"
+    },
+    "answer": "A",
+    "explanation": "Managed nodes multiple availability zones मध्ये deploy होऊ शकतात for fault tolerance."
+  },
+  {
+    "id": 14,
+    "question": "EKS Managed Node Group nodes patching कसा केला जातो?",
+    "options": {
+      "A": "AWS automatic managed updates",
+      "B": "User manually updates each node",
+      "C": "Pods patch themselves",
+      "D": "Fargate handles patching"
+    },
+    "answer": "A",
+    "explanation": "AWS managed nodes security and OS patches automatic apply करतो."
+  },
+  {
+    "id": 15,
+    "question": "EKS Managed Node Group node AMI selection कसा होतो?",
+    "options": {
+      "A": "AWS provides EKS optimized AMI by default",
+      "B": "User must provide custom AMI only",
+      "C": "Fargate AMI used",
+      "D": "IAM role selects AMI"
+    },
+    "answer": "A",
+    "explanation": "AWS default EKS optimized AMI provide करतो, user optional custom AMI select करू शकतो."
+  },
+  {
+    "id": 16,
+    "question": "EKS Managed Node Group lifecycle hooks कुठे वापरले जातात?",
+    "options": {
+      "A": "Customize node startup/shutdown events",
+      "B": "Pod scheduling",
+      "C": "IAM role assignment",
+      "D": "Logging only"
+    },
+    "answer": "A",
+    "explanation": "Node lifecycle hooks startup किंवा shutdown events customize करण्यासाठी वापरतात."
+  },
+  {
+    "id": 17,
+    "question": "EKS Managed Node Group nodes मध्ये logging कशी होते?",
+    "options": {
+      "A": "CloudWatch Logs integration",
+      "B": "Local node logs only",
+      "C": "Fargate logs only",
+      "D": "IAM managed logs"
+    },
+    "answer": "A",
+    "explanation": "Managed nodes logs CloudWatch Logs वापरून centralized collection करतात."
+  },
+  {
+    "id": 18,
+    "question": "EKS Managed Node Group nodes security groups कशासाठी लागतात?",
+    "options": {
+      "A": "Network isolation and pod security",
+      "B": "IAM role assignment only",
+      "C": "Fargate pods only",
+      "D": "Logging setup"
+    },
+    "answer": "A",
+    "explanation": "Nodes security groups network isolation आणि pod traffic control करण्यासाठी use होतात."
+  },
+  {
+    "id": 19,
+    "question": "EKS Managed Node Group nodes taints/labels का use करतात?",
+    "options": {
+      "A": "Control pod scheduling on nodes",
+      "B": "Node scaling",
+      "C": "IAM role assign",
+      "D": "CloudWatch metrics"
+    },
+    "answer": "A",
+    "explanation": "Taints and labels nodes वर specific pods schedule करण्यासाठी use होतात."
+  },
+  {
+    "id": 20,
+    "question": "EKS Managed Node Group update types कोणते आहेत?",
+    "options": {
+      "A": "Rolling update, surge update",
+      "B": "Manual only",
+      "C": "Fargate handles it",
+      "D": "Pods update nodes"
+    },
+    "answer": "A",
+    "explanation": "Managed nodes rolling किंवा surge update strategies वापरून upgrade होतात."
+  },
+  {
+    "id": 21,
+    "question": "EKS Managed Node Group nodes मध्ये automatic replacement कसा होतो?",
+    "options": {
+      "A": "AWS unhealthy node replacement",
+      "B": "Manual replacement required",
+      "C": "Fargate handles it",
+      "D": "Pods replace nodes"
+    },
+    "answer": "A",
+    "explanation": "AWS automatically unhealthy nodes replace करतो to maintain cluster health."
+  },
+  {
+    "id": 22,
+    "question": "EKS Managed Node Group nodes private subnets मध्ये deploy कसे होतात?",
+    "options": {
+      "A": "User-specified private subnets",
+      "B": "Automatic public subnet only",
+      "C": "Fargate subnet only",
+      "D": "IAM chooses subnet"
+    },
+    "answer": "A",
+    "explanation": "Managed nodes user-selected private subnets मध्ये deploy होतात for security."
+  },
+  {
+    "id": 23,
+    "question": "EKS Managed Node Group node labels का वापरतात?",
+    "options": {
+      "A": "Pod scheduling and node selection",
+      "B": "Security group assignment",
+      "C": "IAM role assignment",
+      "D": "CloudWatch logs grouping"
+    },
+    "answer": "A",
+    "explanation": "Node labels pods specific nodes वर schedule करण्यासाठी वापरले जातात."
+  },
+  {
+    "id": 24,
+    "question": "EKS Managed Node Group node taints का वापरतात?",
+    "options": {
+      "A": "Prevent specific pods from scheduling on nodes",
+      "B": "Increase node count",
+      "C": "IAM role assignment",
+      "D": "Logging setup"
+    },
+    "answer": "A",
+    "explanation": "Taints nodes specific pods scheduling प्रतिबंधित करण्यासाठी वापरतात."
+  },
+  {
+    "id": 25,
+    "question": "EKS Managed Node Group nodes auto-upgrade interval किती आहे?",
+    "options": {
+      "A": "User-configurable, usually weekly",
+      "B": "Daily only",
+      "C": "Monthly only",
+      "D": "Not supported"
+    },
+    "answer": "A",
+    "explanation": "AWS managed nodes auto-upgrade interval user-configurable असतो, default weekly."
+  },
+  {
+    "id": 26,
+    "question": "EKS Managed Node Group nodes health check कुठून चालतात?",
+    "options": {
+      "A": "EC2 health status and Kubernetes node status",
+      "B": "Pods only",
+      "C": "Fargate only",
+      "D": "IAM role monitoring"
+    },
+    "answer": "A",
+    "explanation": "Node health check EC2 health status आणि Kubernetes node condition वर आधारलेला असतो."
+  },
+  {
+    "id": 27,
+    "question": "EKS Managed Node Group nodes spot instances कशी support करतात?",
+    "options": {
+      "A": "Optional mixed node group with spot and on-demand instances",
+      "B": "Only on-demand",
+      "C": "Fargate handles spot",
+      "D": "Not supported"
+    },
+    "answer": "A",
+    "explanation": "AWS mixed managed node group spot आणि on-demand instances support करतो for cost optimization."
+  },
+  {
+    "id": 28,
+    "question": "EKS Managed Node Group nodes resource requests कसे manage करतात?",
+    "options": {
+      "A": "Kubernetes scheduler pod requests respect करतो",
+      "B": "Fargate handles resources",
+      "C": "AWS Auto Scaling handles only",
+      "D": "IAM roles manage resources"
+    },
+    "answer": "A",
+    "explanation": "Pods resource requests Kubernetes scheduler nodes वर enforce करतो."
+  },
+  {
+    "id": 29,
+    "question": "EKS Managed Node Group nodes encryption कशी support करतात?",
+    "options": {
+      "A": "EBS volumes encryption via KMS",
+      "B": "IAM only",
+      "C": "Fargate storage only",
+      "D": "Not supported"
+    },
+    "answer": "A",
+    "explanation": "Managed nodes EBS volumes encryption KMS keys वापरून support करतात."
+  },
+  {
+    "id": 30,
+    "question": "EKS Managed Node Group nodes termination protection का वापरतात?",
+    "options": {
+      "A": "Prevent accidental node deletion",
+      "B": "Enable auto scaling",
+      "C": "Fargate handles protection",
+      "D": "Pod lifecycle management"
+    },
+    "answer": "A",
+    "explanation": "Termination protection nodes delete होण्यापासून प्रतिबंधित करते."
+  },
+  {
+    "id": 31,
+    "question": "EKS Managed Node Group nodes autoscaling triggers कोणते आहेत?",
+    "options": {
+      "A": "CPU/memory utilization via Cluster Autoscaler",
+      "B": "IAM role triggers",
+      "C": "Pods scaling only",
+      "D": "Manual scaling only"
+    },
+    "answer": "A",
+    "explanation": "Cluster Autoscaler nodes CPU/memory utilization metrics वापरून scale करतो."
+  },
+  {
+    "id": 32,
+    "question": "EKS Managed Node Group nodes replacement strategy कोणती आहे?",
+    "options": {
+      "A": "AWS automatic unhealthy node replacement",
+      "B": "User manual replacement only",
+      "C": "Fargate manages replacement",
+      "D": "Pods replace nodes"
+    },
+    "answer": "A",
+    "explanation": "AWS unhealthy nodes automatically replace करतो to maintain cluster health."
+  },
+  {
+    "id": 33,
+    "question": "EKS Managed Node Group nodes maintenance window कसा configure करतात?",
+    "options": {
+      "A": "User-specified maintenance window for updates",
+      "B": "Automatic by AWS only",
+      "C": "Fargate manages maintenance",
+      "D": "Not configurable"
+    },
+    "answer": "A",
+    "explanation": "Managed nodes updates scheduled user-specified maintenance windows मध्ये होतात."
+  },
+  {
+    "id": 34,
+    "question": "EKS Managed Node Group nodes AMI customization कशी होते?",
+    "options": {
+      "A": "User can provide custom EKS optimized AMI",
+      "B": "Fargate handles AMI",
+      "C": "AWS does not allow custom AMI",
+      "D": "IAM manages AMI"
+    },
+    "answer": "A",
+    "explanation": "User custom EKS optimized AMI provide करू शकतो nodes साठी."
+  },
+  {
+    "id": 35,
+    "question": "EKS Managed Node Group nodes tags का वापरतात?",
+    "options": {
+      "A": "Resource management and cost allocation",
+      "B": "Pod scheduling only",
+      "C": "IAM role assignment",
+      "D": "Logging setup"
+    },
+    "answer": "A",
+    "explanation": "Tags nodes resource grouping, identification आणि cost allocation साठी वापरले जातात."
+  },
+  {
+    "id": 36,
+    "question": "EKS Managed Node Group nodes maximum AMIs किती support करतात?",
+    "options": {
+      "A": "One per node group",
+      "B": "Multiple per node group",
+      "C": "Fargate handles AMIs",
+      "D": "Unlimited"
+    },
+    "answer": "A",
+    "explanation": "Each managed node group एक AMI use करतो by default, optional custom AMI."
+  },
+  {
+    "id": 37,
+    "question": "EKS Managed Node Group nodes spot interruption behavior कसा handle करतो?",
+    "options": {
+      "A": "AWS drains node and reschedules pods",
+      "B": "Pods terminate immediately",
+      "C": "Fargate handles interruption",
+      "D": "IAM role protects node"
+    },
+    "answer": "A",
+    "explanation": "Spot node interruption event मध्ये AWS node drain करून pods reschedule करतो."
+  },
+  {
+    "id": 38,
+    "question": "EKS Managed Node Group nodes pod density कसा affect करतो?",
+    "options": {
+      "A": "Depends on instance type and ENI limits",
+      "B": "Unlimited pods per node",
+      "C": "Fargate handles density",
+      "D": "IAM roles define density"
+    },
+    "answer": "A",
+    "explanation": "Pods per node instance type आणि ENI/network limits वर depend करतात."
+  },
+    {
+    "id": 39,
+    "question": "EKS Managed Node Group nodes draining कधी होते?",
+    "options": {
+      "A": "Before node termination or replacement",
+      "B": "After node is deleted",
+      "C": "Only for Fargate nodes",
+      "D": "Automatic by pods"
+    },
+    "answer": "A",
+    "explanation": "Node draining occurs before termination to safely evict pods to other nodes."
+  },
+  {
+    "id": 40,
+    "question": "EKS Managed Node Group nodes metrics कुठे monitor होतात?",
+    "options": {
+      "A": "CloudWatch metrics and Kubernetes metrics server",
+      "B": "IAM dashboard",
+      "C": "Fargate console",
+      "D": "EC2 only"
+    },
+    "answer": "A",
+    "explanation": "Nodes performance metrics CloudWatch आणि Kubernetes metrics server मध्ये monitor होतात."
+  },
+  {
+    "id": 41,
+    "question": "EKS Managed Node Group nodes auto-replacement delay किती असतो?",
+    "options": {
+      "A": "A few minutes after unhealthy detected",
+      "B": "Manual replacement required",
+      "C": "Immediate",
+      "D": "Not supported"
+    },
+    "answer": "A",
+    "explanation": "AWS unhealthy node detection नंतर auto-replacement काही minutes मध्ये होते."
+  },
+  {
+    "id": 42,
+    "question": "EKS Managed Node Group nodes lifecycle customizations कोणत्या आहेत?",
+    "options": {
+      "A": "Startup scripts, lifecycle hooks, and labels",
+      "B": "Pods only",
+      "C": "IAM role assignment only",
+      "D": "Logging configuration only"
+    },
+    "answer": "A",
+    "explanation": "Nodes lifecycle hooks, user-data scripts आणि labels वापरून customization करता येतो."
+  },
+  {
+    "id": 43,
+    "question": "EKS Managed Node Group nodes draining strategy काय आहे?",
+    "options": {
+      "A": "Pods safely evicted to other nodes",
+      "B": "Pods terminated immediately",
+      "C": "Fargate manages draining",
+      "D": "IAM role handles it"
+    },
+    "answer": "A",
+    "explanation": "Node draining strategy मध्ये pods safe manner मध्ये migrate होतात before node termination."
+  },
+  {
+    "id": 44,
+    "question": "EKS Managed Node Group nodes auto-upgrade options कोणते आहेत?",
+    "options": {
+      "A": "Security updates, Kubernetes version updates",
+      "B": "IAM role updates only",
+      "C": "Fargate updates only",
+      "D": "Not supported"
+    },
+    "answer": "A",
+    "explanation": "Managed nodes security patches आणि Kubernetes version updates automatic receive करतात."
+  },
+  {
+    "id": 45,
+    "question": "EKS Managed Node Group nodes CloudWatch integration कशी होते?",
+    "options": {
+      "A": "Logs and metrics sent automatically to CloudWatch",
+      "B": "User manually configures logging only",
+      "C": "Fargate handles CloudWatch",
+      "D": "IAM role sends logs"
+    },
+    "answer": "A",
+    "explanation": "Managed nodes logs आणि metrics CloudWatch मध्ये automatic भेजले जातात."
+  },
+  {
+    "id": 46,
+    "question": "EKS Managed Node Group nodes node termination lifecycle कसा manage होतो?",
+    "options": {
+      "A": "AWS drains, replaces, and updates node",
+      "B": "User manually deletes and recreates",
+      "C": "Fargate handles termination",
+      "D": "Pods manage node lifecycle"
+    },
+    "answer": "A",
+    "explanation": "AWS node termination lifecycle मध्ये draining, replacement, आणि update handle करते."
+  },
+  {
+    "id": 47,
+    "question": "EKS Managed Node Group nodes tags का वापरतात?",
+    "options": {
+      "A": "Resource management, cost allocation, identification",
+      "B": "Pod scheduling only",
+      "C": "IAM role assignment",
+      "D": "Logging setup only"
+    },
+    "answer": "A",
+    "explanation": "Tags nodes management, cost allocation, आणि resource identification साठी वापरले जातात."
+  },
+  {
+    "id": 48,
+    "question": "EKS Managed Node Group nodes node drain timeout कसा configure करतात?",
+    "options": {
+      "A": "User-specified timeout during node replacement",
+      "B": "Automatic only",
+      "C": "Fargate handles timeout",
+      "D": "Not configurable"
+    },
+    "answer": "A",
+    "explanation": "Node drain timeout user-configurable आहे to ensure pods safely migrated."
+  },
+  {
+    "id": 49,
+    "question": "EKS Managed Node Group nodes mixed instance policy कशासाठी वापरतात?",
+    "options": {
+      "A": "Combine multiple instance types for cost optimization",
+      "B": "Pods only schedule",
+      "C": "IAM role assignment",
+      "D": "Fargate node replacement"
+    },
+    "answer": "A",
+    "explanation": "Mixed instance policy nodes multiple EC2 types combine करून cost optimization आणि availability improve करते."
+  },
+  {
+    "id": 50,
+    "question": "EKS Managed Node Group nodes remote access कसा enable होतो?",
+    "options": {
+      "A": "SSH access using EC2 key pairs and security groups",
+      "B": "IAM roles only",
+      "C": "Fargate handles remote access",
+      "D": "Pods manage access"
+    },
+    "answer": "A",
+    "explanation": "Managed nodes remote access SSH वापरून key pairs आणि security groups द्वारे enable होते."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

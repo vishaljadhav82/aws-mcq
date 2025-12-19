@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>VM Import/Export MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "AWS VM Import/Export service चे मुख्य use-case काय आहे?",
+    "options": {
+      "A": "Move on-premises virtual machines to AWS EC2",
+      "B": "Export S3 objects to Glacier",
+      "C": "Create EC2 snapshots automatically",
+      "D": "Monitor EC2 performance"
+    },
+    "answer": "A",
+    "explanation": "VM Import/Export on-premises virtual machines AWS EC2 मध्ये import करण्यासाठी design केलेले आहे."
+  },
+  {
+    "id": 2,
+    "question": "VM Import/Export कोणत्या virtualization formats support करते?",
+    "options": {
+      "A": "VMware VMDK, Microsoft Hyper-V VHD, Citrix Xen VHD",
+      "B": "Only VMware",
+      "C": "Only Hyper-V",
+      "D": "Only XenServer"
+    },
+    "answer": "A",
+    "explanation": "VM Import/Export VMware VMDK, Hyper-V VHD, आणि Citrix Xen VHD formats support करते."
+  },
+  {
+    "id": 3,
+    "question": "VM Import/Export वापरून imported VM ला काय बनवता येते?",
+    "options": {
+      "A": "EC2 instance",
+      "B": "S3 bucket",
+      "C": "Lambda function",
+      "D": "RDS instance"
+    },
+    "answer": "A",
+    "explanation": "Imported VM EC2 instance मध्ये convert केला जातो."
+  },
+  {
+    "id": 4,
+    "question": "VM Export करताना कोणता resource तयार होतो?",
+    "options": {
+      "A": "Virtual machine image (AMI) exported to supported format",
+      "B": "Direct EC2 instance snapshot",
+      "C": "S3 bucket automatically",
+      "D": "CloudFormation template"
+    },
+    "answer": "A",
+    "explanation": "VM Export process EC2 instance ला supported virtualization format मध्ये export करतो."
+  },
+  {
+    "id": 5,
+    "question": "VM Import/Export data store करण्यासाठी कोणत्या service वापरते?",
+    "options": {
+      "A": "Amazon S3",
+      "B": "EBS only",
+      "C": "Glacier only",
+      "D": "DynamoDB"
+    },
+    "answer": "A",
+    "explanation": "VM Import/Export imported/exported VM images S3 मध्ये store केले जातात."
+  },
+  {
+    "id": 6,
+    "question": "VM Import/Export API name काय आहे?",
+    "options": {
+      "A": "ec2-import-image, ec2-export-image",
+      "B": "s3-import-vm",
+      "C": "lambda-import-vm",
+      "D": "rds-import-vm"
+    },
+    "answer": "A",
+    "explanation": "VM Import/Export मुख्य EC2 CLI commands ec2-import-image आणि ec2-export-image आहेत."
+  },
+  {
+    "id": 7,
+    "question": "VM Import/Export supported guest OS ची example काय आहे?",
+    "options": {
+      "A": "Windows Server, Ubuntu, RHEL",
+      "B": "macOS only",
+      "C": "Android only",
+      "D": "iOS only"
+    },
+    "answer": "A",
+    "explanation": "VM Import/Export Windows Server, Linux distributions (Ubuntu, RHEL, CentOS) support करते."
+  },
+  {
+    "id": 8,
+    "question": "VM Import/Export process सुरुवात करण्यासाठी काय आवश्यक आहे?",
+    "options": {
+      "A": "VM image S3 bucket मध्ये upload",
+      "B": "Direct network transfer to EC2",
+      "C": "Only snapshot copy",
+      "D": "CloudFormation template"
+    },
+    "answer": "A",
+    "explanation": "Import/Export सुरू करण्यासाठी VM image S3 bucket मध्ये असणे आवश्यक आहे."
+  },
+  {
+    "id": 9,
+    "question": "VM Import/Export EC2 instance configuration import करते का?",
+    "options": {
+      "A": "Yes, CPU, RAM, disk size",
+      "B": "No, only OS",
+      "C": "Only network settings",
+      "D": "Only storage"
+    },
+    "answer": "A",
+    "explanation": "VM Import/Export imported instance मध्ये CPU, RAM, disk size configuration include होते."
+  },
+  {
+    "id": 10,
+    "question": "VM Import/Export export केलेला instance कुठे वापरता येतो?",
+    "options": {
+      "A": "On-premises virtualization environment",
+      "B": "Only EC2",
+      "C": "S3 only",
+      "D": "Lambda only"
+    },
+    "answer": "A",
+    "explanation": "VM Export on-premises virtualization environment मध्ये import करण्यासाठी supported formats मध्ये export करते."
+  },
+  {
+    "id": 11,
+    "question": "VM Import/Export disk size limit काय आहे?",
+    "options": {
+      "A": "Up to 1 TB per volume",
+      "B": "Up to 16 TB per volume",
+      "C": "No limit",
+      "D": "Only 100 GB"
+    },
+    "answer": "B",
+    "explanation": "VM Import/Export per volume up to 16 TB size support करते."
+  },
+  {
+    "id": 12,
+    "question": "VM Import/Export exported VM मध्ये encryption support आहे का?",
+    "options": {
+      "A": "होय, S3 encryption supported",
+      "B": "नाही",
+      "C": "Only client-side",
+      "D": "Only KMS disabled"
+    },
+    "answer": "A",
+    "explanation": "VM Import/Export S3 encryption (server-side or KMS) supported करते."
+  },
+  {
+    "id": 13,
+    "question": "VM Import/Export EC2 instance import करताना instance type कसे select करतात?",
+    "options": {
+      "A": "Manually select EC2 instance type",
+      "B": "Automatically detect from VM",
+      "C": "Always t2.micro",
+      "D": "Depends on subnet"
+    },
+    "answer": "A",
+    "explanation": "Import process मध्ये user manually EC2 instance type select करतो."
+  },
+  {
+    "id": 14,
+    "question": "VM Import/Export supported network configurations include काय आहेत?",
+    "options": {
+      "A": "Single NIC, multiple NICs",
+      "B": "Only single NIC",
+      "C": "Only DHCP required",
+      "D": "Static IP only"
+    },
+    "answer": "A",
+    "explanation": "VM Import/Export single किंवा multiple NIC configurations support करते."
+  },
+  {
+    "id": 15,
+    "question": "VM Import/Export importing VM after failure retry कसा करतात?",
+    "options": {
+      "A": "Resume from last checkpoint",
+      "B": "Must restart import from scratch",
+      "C": "Automatic resume",
+      "D": "Not allowed"
+    },
+    "answer": "B",
+    "explanation": "Import failed तर process restart from scratch करावा लागतो."
+  },
+  {
+    "id": 16,
+    "question": "VM Import/Export exporting running instance possible आहे का?",
+    "options": {
+      "A": "होय, but instance should be stopped for consistent export",
+      "B": "No, only running allowed",
+      "C": "Automatic snapshot export",
+      "D": "Only Lambda trigger"
+    },
+    "answer": "A",
+    "explanation": "Export करताना instance stopped असणे आवश्यक आहे for consistent disk state."
+  },
+  {
+    "id": 17,
+    "question": "VM Import/Export supported virtualization types include काय आहेत?",
+    "options": {
+      "A": "HVM, PV",
+      "B": "Only HVM",
+      "C": "Only PV",
+      "D": "Only containerized"
+    },
+    "answer": "A",
+    "explanation": "VM Import/Export HVM आणि PV virtualization types support करते."
+  },
+  {
+    "id": 18,
+    "question": "VM Import/Export exported VM S3 location बदलता येतो का?",
+    "options": {
+      "A": "होय, specify bucket during export",
+      "B": "नाही, default only",
+      "C": "Automatic region only",
+      "D": "Depends on instance type"
+    },
+    "answer": "A",
+    "explanation": "Export command मध्ये S3 bucket location specify करता येतो."
+  },
+  {
+    "id": 19,
+    "question": "VM Import/Export process CLI command कोणता आहे?",
+    "options": {
+      "A": "aws ec2 import-image / export-image",
+      "B": "aws s3 import-vm",
+      "C": "aws rds import-vm",
+      "D": "aws lambda import-vm"
+    },
+    "answer": "A",
+    "explanation": "CLI commands: aws ec2 import-image आणि aws ec2 export-image."
+  },
+  {
+    "id": 20,
+    "question": "VM Import/Export imported VM मध्ये AWS tags assign करता येतात का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही",
+      "C": "Only after first boot",
+      "D": "Only S3 tags"
+    },
+    "answer": "A",
+    "explanation": "Imported EC2 instance launched नंतर AWS tags assign करता येतात."
+  },
+    {
+    "id": 21,
+    "question": "VM Import/Export importing VM साठी required IAM permission काय आहे?",
+    "options": {
+      "A": "ec2:ImportImage, s3:GetObject, s3:PutObject",
+      "B": "ec2:RunInstances only",
+      "C": "s3:ListBucket only",
+      "D": "lambda:InvokeFunction"
+    },
+    "answer": "A",
+    "explanation": "VM Import requires ec2:ImportImage permission आणि S3 access permissions."
+  },
+  {
+    "id": 22,
+    "question": "VM Import/Export import process मध्ये instance launch कधी होते?",
+    "options": {
+      "A": "After import task completes",
+      "B": "Immediately at start",
+      "C": "During upload to S3",
+      "D": "Only manually triggered"
+    },
+    "answer": "A",
+    "explanation": "EC2 instance launch import task पूर्ण झाल्यावरच होते."
+  },
+  {
+    "id": 23,
+    "question": "VM Export करताना supported EC2 instance types कोणते आहेत?",
+    "options": {
+      "A": "t2, t3, m4, m5, c4, c5",
+      "B": "All instances supported",
+      "C": "Only t2.micro",
+      "D": "Only GPU instances"
+    },
+    "answer": "A",
+    "explanation": "VM Export supported instance types include standard EC2 types like t2, t3, m4, m5, c4, c5."
+  },
+  {
+    "id": 24,
+    "question": "VM Import/Export exporting VM S3 bucket encryption options कोणते आहेत?",
+    "options": {
+      "A": "Server-side encryption (SSE-S3 or SSE-KMS)",
+      "B": "No encryption supported",
+      "C": "Client-side only",
+      "D": "Only temporary keys"
+    },
+    "answer": "A",
+    "explanation": "Exported VM images S3 server-side encryption (SSE-S3 or SSE-KMS) support करतात."
+  },
+  {
+    "id": 25,
+    "question": "VM Import/Export imported VM launch region कसे select करतात?",
+    "options": {
+      "A": "Specify region during import task",
+      "B": "Always same as S3 bucket",
+      "C": "Auto-detect region",
+      "D": "Only us-east-1 supported"
+    },
+    "answer": "A",
+    "explanation": "User import task चालवताना desired region select करतो."
+  },
+  {
+    "id": 26,
+    "question": "VM Import/Export importing VM process मध्ये OS modifications आवश्यक आहेत का?",
+    "options": {
+      "A": "Sometimes drivers or network configuration changes required",
+      "B": "Never required",
+      "C": "Only for Linux",
+      "D": "Only for Windows Server"
+    },
+    "answer": "A",
+    "explanation": "Imported VM मध्ये AWS EC2 drivers किंवा network configuration modification आवश्यक असू शकते."
+  },
+  {
+    "id": 27,
+    "question": "VM Import/Export failure status check कसे करतात?",
+    "options": {
+      "A": "DescribeImportImageTasks CLI/API",
+      "B": "CloudWatch logs only",
+      "C": "SNS notifications only",
+      "D": "Cannot check"
+    },
+    "answer": "A",
+    "explanation": "Import task status DescribeImportImageTasks command/API वापरून पाहता येतो."
+  },
+  {
+    "id": 28,
+    "question": "VM Import/Export import progress किती वेळात update होते?",
+    "options": {
+      "A": "Every few minutes via CLI/API",
+      "B": "Hourly",
+      "C": "Daily",
+      "D": "Not updated"
+    },
+    "answer": "A",
+    "explanation": "CLI/API वापरून import progress every few minutes update होते."
+  },
+  {
+    "id": 29,
+    "question": "VM Import/Export exported VM local environment मध्ये वापरता येतो का?",
+    "options": {
+      "A": "होय, supported virtualization format मध्ये",
+      "B": "नाही",
+      "C": "Only EC2",
+      "D": "Only containerized"
+    },
+    "answer": "A",
+    "explanation": "Exported VM supported virtualization format मध्ये on-premises वापरता येतो."
+  },
+  {
+    "id": 30,
+    "question": "VM Import/Export imported VM instance root volume किती size define करतो?",
+    "options": {
+      "A": "Define during import task, matches or exceeds VM disk size",
+      "B": "Always 8 GB",
+      "C": "Automatic only",
+      "D": "Cannot define"
+    },
+    "answer": "A",
+    "explanation": "Root volume size import task दरम्यान define करता येतो."
+  },
+  {
+    "id": 31,
+    "question": "VM Import/Export exported VM template कोणत्या format मध्ये दिला जातो?",
+    "options": {
+      "A": "VMDK, VHD, or OVA",
+      "B": "Only VMDK",
+      "C": "Only VHD",
+      "D": "Only raw disk"
+    },
+    "answer": "A",
+    "explanation": "Exported VM supported formats: VMware VMDK, Hyper-V VHD, or OVA."
+  },
+  {
+    "id": 32,
+    "question": "VM Import/Export importing Windows VM मध्ये AWS drivers कशासाठी लागतात?",
+    "options": {
+      "A": "EC2 compatibility (network, storage drivers)",
+      "B": "OS upgrade",
+      "C": "Backup only",
+      "D": "Monitoring only"
+    },
+    "answer": "A",
+    "explanation": "Windows VM imported EC2 मध्ये AWS network आणि storage drivers required असतात."
+  },
+  {
+    "id": 33,
+    "question": "VM Import/Export exporting EC2 instance requires stopping instance का?",
+    "options": {
+      "A": "होय, consistent disk snapshot आवश्यक",
+      "B": "नाही, running allowed",
+      "C": "Only for Linux",
+      "D": "Only for Windows"
+    },
+    "answer": "A",
+    "explanation": "Export process consistent disk image तयार करण्यासाठी instance stop करणे आवश्यक आहे."
+  },
+  {
+    "id": 34,
+    "question": "VM Import/Export importing Linux VM supported distributions कोणते आहेत?",
+    "options": {
+      "A": "Ubuntu, RHEL, CentOS, SUSE",
+      "B": "Only Ubuntu",
+      "C": "Only RHEL",
+      "D": "Only Debian"
+    },
+    "answer": "A",
+    "explanation": "Linux distributions like Ubuntu, RHEL, CentOS, SUSE support import."
+  },
+  {
+    "id": 35,
+    "question": "VM Import/Export network bandwidth limitations आहेत का?",
+    "options": {
+      "A": "Depends on S3 upload/download speeds",
+      "B": "No limit",
+      "C": "Fixed at 100 Mbps",
+      "D": "Depends on EC2 instance type only"
+    },
+    "answer": "A",
+    "explanation": "Import/export bandwidth depends on S3 transfer speed and network connectivity."
+  },
+  {
+    "id": 36,
+    "question": "VM Import/Export import/export logs access कसे मिळवतात?",
+    "options": {
+      "A": "DescribeImport/ExportTasks API",
+      "B": "CloudWatch only",
+      "C": "SNS notifications only",
+      "D": "Not available"
+    },
+    "answer": "A",
+    "explanation": "CLI/API वापरून import/export logs आणि status access करता येतात."
+  },
+  {
+    "id": 37,
+    "question": "VM Import/Export imported instance public IP assign होते का?",
+    "options": {
+      "A": "Yes, as per EC2 launch settings",
+      "B": "No, only private IP",
+      "C": "Only static IP",
+      "D": "Depends on S3 bucket"
+    },
+    "answer": "A",
+    "explanation": "Imported EC2 instance launch करताना public IP assign होते as per launch configuration."
+  },
+  {
+    "id": 38,
+    "question": "VM Import/Export failure troubleshoot करण्यासाठी कुठल्या resources पाहतात?",
+    "options": {
+      "A": "S3 bucket permissions, IAM permissions, import logs",
+      "B": "Only CloudWatch",
+      "C": "Only EC2 monitoring",
+      "D": "Cannot troubleshoot"
+    },
+    "answer": "A",
+    "explanation": "Troubleshooting includes checking S3 permissions, IAM roles, and import/export logs."
+  },
+  {
+    "id": 39,
+    "question": "VM Import/Export importing VM instances OS activation requirement काय आहे?",
+    "options": {
+      "A": "Windows OS may require activation after import",
+      "B": "Linux always requires license activation",
+      "C": "No activation needed",
+      "D": "Depends on instance type"
+    },
+    "answer": "A",
+    "explanation": "Imported Windows VMs may require re-activation on AWS EC2."
+  },
+  {
+    "id": 40,
+    "question": "VM Import/Export import tasks किती वेळात complete होतात?",
+    "options": {
+      "A": "Depends on image size and S3 transfer speed",
+      "B": "Always within 1 hour",
+      "C": "Always 24 hours",
+      "D": "Only during business hours"
+    },
+    "answer": "A",
+    "explanation": "Task duration depends on VM image size and network/S3 transfer speeds."
+  },
+  {
+    "id": 41,
+    "question": "VM Import/Export exporting encrypted EC2 instance requires?",
+    "options": {
+      "A": "S3 bucket with encryption enabled",
+      "B": "No encryption allowed",
+      "C": "Only client-side encryption",
+      "D": "Only unencrypted export supported"
+    },
+    "answer": "A",
+    "explanation": "Exporting encrypted EC2 instance requires S3 bucket with server-side encryption."
+  },
+  {
+    "id": 42,
+    "question": "VM Import/Export imported instance root device type काय असतो?",
+    "options": {
+      "A": "EBS-backed",
+      "B": "Instance store only",
+      "C": "Glacier-backed",
+      "D": "Lambda ephemeral"
+    },
+    "answer": "A",
+    "explanation": "Imported VM root device type EC2 मध्ये EBS-backed असतो."
+  },
+  {
+    "id": 43,
+    "question": "VM Import/Export exporting instance automated snapshots करते का?",
+    "options": {
+      "A": "No, user must export manually",
+      "B": "Yes, automatically",
+      "C": "Only for Linux",
+      "D": "Only for Windows"
+    },
+    "answer": "A",
+    "explanation": "Export process user-initiated; automated snapshot export नाही."
+  },
+  {
+    "id": 44,
+    "question": "VM Import/Export imported Linux VM boot configuration बदलता येतो का?",
+    "options": {
+      "A": "होय, cloud-init or user-data scripts वापरून",
+      "B": "नाही",
+      "C": "Only after snapshot",
+      "D": "Only on Windows"
+    },
+    "answer": "A",
+    "explanation": "Imported Linux VM cloud-init किंवा user-data scripts वापरून boot configuration modify करता येतो."
+  },
+  {
+    "id": 45,
+    "question": "VM Import/Export import/export task logs किती detail देते?",
+    "options": {
+      "A": "Progress status, errors, warnings",
+      "B": "Only success/failure",
+      "C": "Only timestamps",
+      "D": "Not logged"
+    },
+    "answer": "A",
+    "explanation": "Task logs detailed progress, errors, and warnings provide करतात."
+  },
+  {
+    "id": 46,
+    "question": "VM Import/Export exported VM compression support करते का?",
+    "options": {
+      "A": "Yes, can compress VMDK/VHD/OVA before upload",
+      "B": "No compression supported",
+      "C": "Only server-side compression",
+      "D": "Only during import"
+    },
+    "answer": "A",
+    "explanation": "Exported VM image optional compression enabled केली जाऊ शकते."
+  },
+  {
+    "id": 47,
+    "question": "VM Import/Export imported Windows VM administrators credentials कसे handle होतात?",
+    "options": {
+      "A": "Set during import or use existing credentials",
+      "B": "Always default EC2",
+      "C": "Not accessible",
+      "D": "Only after snapshot"
+    },
+    "answer": "A",
+    "explanation": "Imported Windows VM admin credentials import task दरम्यान configure केले जाऊ शकतात."
+  },
+  {
+    "id": 48,
+    "question": "VM Import/Export importing large VM (>16TB) possible आहे का?",
+    "options": {
+      "A": "Not directly; must split into smaller volumes",
+      "B": "Yes, supported",
+      "C": "Only export allowed",
+      "D": "Depends on instance type"
+    },
+    "answer": "A",
+    "explanation": "VM Import/Export per volume limit 16 TB आहे; larger VM split करणे आवश्यक."
+  },
+  {
+    "id": 49,
+    "question": "VM Import/Export exporting EC2 instance network configuration retain होते का?",
+    "options": {
+      "A": "No, only disk and OS retained",
+      "B": "Yes, full network config",
+      "C": "Only public IP retained",
+      "D": "Only private IP retained"
+    },
+    "answer": "A",
+    "explanation": "Exported VM only disk and OS retained; network configuration EC2-specific."
+  },
+  {
+    "id": 50,
+    "question": "VM Import/Export imported VM instance lifecycle management कसे करते?",
+    "options": {
+      "A": "Same as regular EC2 instances",
+      "B": "Different, special lifecycle",
+      "C": "Cannot stop/start",
+      "D": "Only snapshot management"
+    },
+    "answer": "A",
+    "explanation": "Imported VM launch EC2 instance म्हणून treated होते; regular lifecycle management available."
+  }
+
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Auto Scaling MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+     {
+    "id": 1,
+    "question": "Amazon EKS on EC2 म्हणजे काय?",
+    "options": {
+      "A": "Serverless Kubernetes service",
+      "B": "EC2 instances वर Kubernetes nodes चालवण्याची service",
+      "C": "Virtual machine service",
+      "D": "Only Docker registry"
+    },
+    "answer": "B",
+    "explanation": "EKS on EC2 मध्ये Kubernetes nodes हे EC2 instances वर चालतात."
+  },
+  {
+    "id": 2,
+    "question": "EKS Cluster मध्ये underlying infrastructure कोण manage करतो?",
+    "options": {
+      "A": "AWS पूर्णपणे",
+      "B": "User (EC2 instances)",
+      "C": "EKS agent",
+      "D": "Load Balancer"
+    },
+    "answer": "B",
+    "explanation": "EKS on EC2 मध्ये EC2 instances आणि worker nodes user manage करतो."
+  },
+  {
+    "id": 3,
+    "question": "EKS Cluster म्हणजे काय?",
+    "options": {
+      "A": "Single container",
+      "B": "Group of EC2 instances किंवा worker nodes",
+      "C": "IAM group",
+      "D": "Security group"
+    },
+    "answer": "B",
+    "explanation": "EKS Cluster म्हणजे EC2 nodes चा logical group जे Kubernetes pods चालवतात."
+  },
+  {
+    "id": 4,
+    "question": "EKS मध्ये Kubernetes control plane कोण manage करतो?",
+    "options": {
+      "A": "User",
+      "B": "AWS",
+      "C": "EC2 instances",
+      "D": "S3"
+    },
+    "answer": "B",
+    "explanation": "EKS मध्ये Kubernetes control plane पूर्णपणे AWS manage करतो."
+  },
+  {
+    "id": 5,
+    "question": "EKS Worker nodes म्हणजे काय?",
+    "options": {
+      "A": "EC2 instances जे Kubernetes pods चालवतात",
+      "B": "AWS-managed servers",
+      "C": "IAM roles",
+      "D": "S3 Buckets"
+    },
+    "answer": "A",
+    "explanation": "Worker nodes हे EC2 instances आहेत जे user-managed आहेत आणि pods चालवतात."
+  },
+  {
+    "id": 6,
+    "question": "EKS Node Group म्हणजे काय?",
+    "options": {
+      "A": "EC2 instances चा logical group",
+      "B": "Single container",
+      "C": "IAM policy",
+      "D": "Security group"
+    },
+    "answer": "A",
+    "explanation": "Node Group म्हणजे EC2 instances चा logical group जे cluster मध्ये काम करतात."
+  },
+  {
+    "id": 7,
+    "question": "EKS मध्ये Kubernetes pods कुठे चालतात?",
+    "options": {
+      "A": "Control plane",
+      "B": "Worker nodes (EC2 instances)",
+      "C": "S3",
+      "D": "CloudWatch"
+    },
+    "answer": "B",
+    "explanation": "Pods हे user-managed EC2 worker nodes वर चालतात."
+  },
+  {
+    "id": 8,
+    "question": "EKS Node Group autoscaling कशासाठी वापरला जातो?",
+    "options": {
+      "A": "Load balancing",
+      "B": "EC2 instances वाढवणे किंवा कमी करणे based on demand",
+      "C": "IAM roles assign करण्यासाठी",
+      "D": "VPC setup करण्यासाठी"
+    },
+    "answer": "B",
+    "explanation": "Node Group autoscaling EC2 instances increase किंवा decrease करण्यासाठी वापरला जातो based on pod demand."
+  },
+  {
+    "id": 9,
+    "question": "EKS Cluster मध्ये Kubernetes version update कसा होतो?",
+    "options": {
+      "A": "Automatically by user",
+      "B": "Managed by AWS",
+      "C": "Manually by EC2 instances",
+      "D": "Not possible"
+    },
+    "answer": "B",
+    "explanation": "Control plane update AWS manage करतो, worker nodes update user करतो."
+  },
+  {
+    "id": 10,
+    "question": "EKS मध्ये IAM roles वापरले जातात कशासाठी?",
+    "options": {
+      "A": "EC2 instance access control",
+      "B": "Pods access AWS services",
+      "C": "Security group management",
+      "D": "Cluster autoscaling"
+    },
+    "answer": "B",
+    "explanation": "IAM roles वापरून pods AWS services access करू शकतात securely."
+  }
+  ,{
+    "id": 11,
+    "question": "EKS Cluster मध्ये Kubernetes API server कुणी host करतो?",
+    "options": {
+      "A": "User EC2 instances",
+      "B": "AWS-managed control plane",
+      "C": "S3",
+      "D": "CloudWatch"
+    },
+    "answer": "B",
+    "explanation": "Kubernetes API server हे AWS-managed control plane host करतो."
+  },
+  {
+    "id": 12,
+    "question": "EKS मध्ये kubelet कोणावर चालतो?",
+    "options": {
+      "A": "Control plane",
+      "B": "Worker nodes (EC2 instances)",
+      "C": "S3",
+      "D": "IAM"
+    },
+    "answer": "B",
+    "explanation": "kubelet worker nodes वर चालतो आणि pods manage करतो."
+  },
+  {
+    "id": 13,
+    "question": "EKS Node Group मध्ये default instance type कोणते असते?",
+    "options": {
+      "A": "t2.micro",
+      "B": "User-defined EC2 instance type",
+      "C": "m5.large only",
+      "D": "No instance required"
+    },
+    "answer": "B",
+    "explanation": "Node Group मध्ये user EC2 instance type define करतो."
+  },
+  {
+    "id": 14,
+    "question": "EKS Worker nodes ला cluster शी connect करण्यासाठी काय आवश्यक आहे?",
+    "options": {
+      "A": "IAM role and security group",
+      "B": "S3 bucket",
+      "C": "CloudWatch logs",
+      "D": "Only VPC"
+    },
+    "answer": "A",
+    "explanation": "Worker nodes cluster शी connect करण्यासाठी IAM role आणि security group आवश्यक आहे."
+  },
+  {
+    "id": 15,
+    "question": "EKS Cluster मध्ये pod scheduling कोण करते?",
+    "options": {
+      "A": "AWS",
+      "B": "kube-scheduler",
+      "C": "CloudFormation",
+      "D": "EC2 instances"
+    },
+    "answer": "B",
+    "explanation": "kube-scheduler pods cluster nodes वर schedule करतो."
+  },
+  {
+    "id": 16,
+    "question": "EKS मध्ये Amazon VPC CNI plugin कशासाठी वापरला जातो?",
+    "options": {
+      "A": "Logging",
+      "B": "Pod networking",
+      "C": "IAM roles",
+      "D": "Cluster autoscaling"
+    },
+    "answer": "B",
+    "explanation": "Amazon VPC CNI plugin pods ला VPC IP address assign करतो."
+  },
+  {
+    "id": 17,
+    "question": "EKS Node Group autoscaling policy कुठे define केली जाते?",
+    "options": {
+      "A": "AWS Console or eksctl",
+      "B": "CloudWatch only",
+      "C": "IAM roles",
+      "D": "Security groups"
+    },
+    "answer": "A",
+    "explanation": "Node Group autoscaling policy AWS Console किंवा eksctl वापरून define केली जाते."
+  },
+  {
+    "id": 18,
+    "question": "EKS Cluster API server public आणि private endpoints कसे define करतो?",
+    "options": {
+      "A": "VPC subnets",
+      "B": "During cluster creation",
+      "C": "After cluster scaling",
+      "D": "Using CloudWatch"
+    },
+    "answer": "B",
+    "explanation": "Cluster creation दरम्यान API server endpoints public/private define केली जातात."
+  },
+  {
+    "id": 19,
+    "question": "EKS Cluster मध्ये logging कुठे configure केला जातो?",
+    "options": {
+      "A": "CloudWatch",
+      "B": "S3",
+      "C": "EC2 instances",
+      "D": "VPC Flow logs"
+    },
+    "answer": "A",
+    "explanation": "EKS Cluster logging CloudWatch मध्ये configure केली जाते."
+  },
+  {
+    "id": 20,
+    "question": "EKS Cluster update करताना worker nodes update कसा केला जातो?",
+    "options": {
+      "A": "AWS automatically",
+      "B": "User-managed rolling update",
+      "C": "Through S3",
+      "D": "Through CloudWatch"
+    },
+    "answer": "B",
+    "explanation": "Worker nodes update user-managed rolling update करून केला जातो."
+  },
+  {
+    "id": 21,
+    "question": "EKS Cluster मध्ये secrets कुठे store होतात?",
+    "options": {
+      "A": "S3",
+      "B": "Kubernetes secrets",
+      "C": "EC2 metadata",
+      "D": "CloudWatch"
+    },
+    "answer": "B",
+    "explanation": "Kubernetes secrets pods ला sensitive data provide करतात."
+  },
+  {
+    "id": 22,
+    "question": "EKS Cluster मध्ये Service Account role वापरले जातात कशासाठी?",
+    "options": {
+      "A": "Pods AWS services access करण्यासाठी",
+      "B": "Cluster autoscaling",
+      "C": "Load balancing",
+      "D": "Node scaling"
+    },
+    "answer": "A",
+    "explanation": "Service Account IAM role pods AWS resources access करण्यासाठी वापरले जातात."
+  },
+  {
+    "id": 23,
+    "question": "EKS Cluster मध्ये Fargate nodes काय आहेत?",
+    "options": {
+      "A": "Serverless compute for pods",
+      "B": "EC2 instances",
+      "C": "S3 storage",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Fargate nodes serverless compute provide करतात ज्यावर pods चालतात without managing EC2."
+  },
+  {
+    "id": 24,
+    "question": "EKS Cluster Pod Security Policy कशासाठी वापरली जाते?",
+    "options": {
+      "A": "IAM roles assign करण्यासाठी",
+      "B": "Pods security define करण्यासाठी",
+      "C": "VPC subnet management",
+      "D": "Node scaling"
+    },
+    "answer": "B",
+    "explanation": "Pod Security Policy pods behavior आणि permissions control करण्यासाठी वापरली जाते."
+  },
+  {
+    "id": 25,
+    "question": "EKS Cluster मध्ये ConfigMap कशासाठी वापरली जाते?",
+    "options": {
+      "A": "Secrets store करण्यासाठी",
+      "B": "Non-sensitive configuration store करण्यासाठी",
+      "C": "Node scaling",
+      "D": "IAM role assign"
+    },
+    "answer": "B",
+    "explanation": "ConfigMap non-sensitive configuration data pods मध्ये provide करतो."
+  },
+  {
+    "id": 26,
+    "question": "EKS Cluster मध्ये Horizontal Pod Autoscaler कशासाठी वापरला जातो?",
+    "options": {
+      "A": "Node scaling",
+      "B": "Pod replica count adjust based on CPU/memory",
+      "C": "IAM roles assign",
+      "D": "VPC setup"
+    },
+    "answer": "B",
+    "explanation": "Horizontal Pod Autoscaler pods replica count adjust करतो based on resource utilization."
+  },
+  {
+    "id": 27,
+    "question": "EKS Cluster मध्ये Cluster Autoscaler कशासाठी वापरला जातो?",
+    "options": {
+      "A": "Pods scaling",
+      "B": "Worker nodes (EC2) scaling based on demand",
+      "C": "IAM roles assign",
+      "D": "Logging"
+    },
+    "answer": "B",
+    "explanation": "Cluster Autoscaler EC2 nodes automatically scale करतो based on pod demand."
+  },
+  {
+    "id": 28,
+    "question": "EKS Cluster मध्ये AWS App Mesh कशासाठी वापरला जातो?",
+    "options": {
+      "A": "Networking traffic management between services",
+      "B": "Node scaling",
+      "C": "IAM management",
+      "D": "CloudWatch logs"
+    },
+    "answer": "A",
+    "explanation": "App Mesh service-to-service communication control करण्यासाठी वापरला जातो."
+  },
+  {
+    "id": 29,
+    "question": "EKS Cluster मध्ये ingress controller कोण manage करतो?",
+    "options": {
+      "A": "AWS",
+      "B": "User",
+      "C": "S3",
+      "D": "CloudWatch"
+    },
+    "answer": "B",
+    "explanation": "Ingress controller user-managed component आहे जे traffic cluster मध्ये route करतो."
+  },
+  {
+    "id": 30,
+    "question": "EKS Cluster मध्ये metrics collection कशासाठी वापरली जाते?",
+    "options": {
+      "A": "Logging only",
+      "B": "Autoscaling and monitoring",
+      "C": "Node scaling",
+      "D": "IAM roles assign"
+    },
+    "answer": "B",
+    "explanation": "Metrics collection pods आणि nodes performance monitor करण्यासाठी आणि autoscaling enable करण्यासाठी वापरली जाते."
+  },
+  {
+    "id": 31,
+    "question": "EKS Cluster मध्ये Service Discovery कशासाठी वापरली जाते?",
+    "options": {
+      "A": "Pod-to-pod communication",
+      "B": "IAM roles assign",
+      "C": "Node scaling",
+      "D": "S3 access"
+    },
+    "answer": "A",
+    "explanation": "Service discovery pods आणि services बीच communication enable करते."
+  },
+  {
+    "id": 32,
+    "question": "EKS Cluster मध्ये network policies कशासाठी वापरल्या जातात?",
+    "options": {
+      "A": "IAM management",
+      "B": "Pod communication control",
+      "C": "Node scaling",
+      "D": "Logging"
+    },
+    "answer": "B",
+    "explanation": "Network policies pods communication control करतात based on rules."
+  },
+  {
+    "id": 33,
+    "question": "EKS Cluster मध्ये kube-proxy काय करते?",
+    "options": {
+      "A": "Pod scheduling",
+      "B": "Service networking traffic manage",
+      "C": "IAM roles assign",
+      "D": "Cluster autoscaling"
+    },
+    "answer": "B",
+    "explanation": "kube-proxy pods आणि services traffic handle करतो."
+  },
+  {
+    "id": 34,
+    "question": "EKS Cluster मध्ये pod disruption budget कशासाठी वापरला जातो?",
+    "options": {
+      "A": "Cluster autoscaling",
+      "B": "Pods high availability during maintenance",
+      "C": "Node scaling",
+      "D": "IAM management"
+    },
+    "answer": "B",
+    "explanation": "Pod Disruption Budget pods high availability maintain करते during voluntary disruptions."
+  },
+  {
+    "id": 35,
+    "question": "EKS Cluster मध्ये control plane किती zones मध्ये deploy होतो?",
+    "options": {
+      "A": "Single AZ",
+      "B": "Multiple AZs for high availability",
+      "C": "User EC2 nodes",
+      "D": "None"
+    },
+    "answer": "B",
+    "explanation": "EKS control plane multiple AZs मध्ये deploy होतो for fault tolerance."
+  },
+  {
+    "id": 36,
+    "question": "EKS Cluster मध्ये cluster endpoint access restriction कशासाठी वापरली जाते?",
+    "options": {
+      "A": "Public network only",
+      "B": "Private IP or security group access control",
+      "C": "Node scaling",
+      "D": "Logging"
+    },
+    "answer": "B",
+    "explanation": "Cluster endpoint access restriction security reasons साठी private/public IP restrict करते."
+  },
+  {
+    "id": 37,
+    "question": "EKS Cluster मध्ये CloudWatch Container Insights काय करते?",
+    "options": {
+      "A": "Pods metrics और logs provide",
+      "B": "Node scaling",
+      "C": "IAM roles assign",
+      "D": "VPC setup"
+    },
+    "answer": "A",
+    "explanation": "CloudWatch Container Insights pods आणि nodes metrics collect करते for monitoring."
+  },
+  {
+    "id": 38,
+    "question": "EKS Cluster मध्ये cluster endpoint logging काय provide करतो?",
+    "options": {
+      "A": "API calls auditing",
+      "B": "Node scaling",
+      "C": "Pod autoscaling",
+      "D": "IAM management"
+    },
+    "answer": "A",
+    "explanation": "Cluster endpoint logging API calls auditing आणि troubleshooting साठी वापरले जाते."
+  },
+  {
+    "id": 39,
+    "question": "EKS Cluster मध्ये node taints कशासाठी वापरल्या जातात?",
+    "options": {
+      "A": "Pods schedule restriction",
+      "B": "IAM roles",
+      "C": "Cluster autoscaling",
+      "D": "Logging"
+    },
+    "answer": "A",
+    "explanation": "Node taints pods scheduling restricted करण्यासाठी वापरल्या जातात."
+  },
+  {
+    "id": 40,
+    "question": "EKS Cluster मध्ये node labels कशासाठी वापरल्या जातात?",
+    "options": {
+      "A": "Pod scheduling and selection",
+      "B": "IAM roles",
+      "C": "Logging",
+      "D": "Autoscaling"
+    },
+    "answer": "A",
+    "explanation": "Node labels pods select करण्यासाठी आणि scheduling criteria provide करतात."
+  },
+  {
+    "id": 41,
+    "question": "EKS Cluster मध्ये pod affinity किंवा anti-affinity कशासाठी वापरली जाते?",
+    "options": {
+      "A": "Pods scheduling rules define करण्यासाठी",
+      "B": "IAM roles assign",
+      "C": "Node scaling",
+      "D": "Logging"
+    },
+    "answer": "A",
+    "explanation": "Pod affinity/anti-affinity pods cluster मध्ये co-locate किंवा separate करण्यासाठी scheduling rules define करतात."
+  },
+  {
+    "id": 42,
+    "question": "EKS Cluster मध्ये pod resource requests आणि limits का define करतो?",
+    "options": {
+      "A": "Cluster autoscaling",
+      "B": "Pod CPU/memory allocation control",
+      "C": "IAM roles",
+      "D": "Logging"
+    },
+    "answer": "B",
+    "explanation": "Resource requests आणि limits pods proper CPU/memory allocation control करतात."
+  },
+  {
+    "id": 43,
+    "question": "EKS Cluster मध्ये node group health check कशासाठी वापरला जातो?",
+    "options": {
+      "A": "Node status monitoring and replacement",
+      "B": "IAM management",
+      "C": "Logging",
+      "D": "Pod scheduling"
+    },
+    "answer": "A",
+    "explanation": "Node health check node availability आणि replacement ensure करते."
+  },
+  {
+    "id": 44,
+    "question": "EKS Cluster मध्ये cluster endpoint TLS certificates कशासाठी वापरले जातात?",
+    "options": {
+      "A": "Secure API server communication",
+      "B": "IAM roles",
+      "C": "Node scaling",
+      "D": "Logging"
+    },
+    "answer": "A",
+    "explanation": "TLS certificates cluster endpoint secure communication साठी वापरले जातात."
+  },
+  {
+    "id": 45,
+    "question": "EKS Cluster मध्ये control plane monitoring कुठे केली जाते?",
+    "options": {
+      "A": "CloudWatch",
+      "B": "S3",
+      "C": "EC2 instances",
+      "D": "VPC"
+    },
+    "answer": "A",
+    "explanation": "Control plane monitoring CloudWatch metrics आणि logs वापरून केली जाते."
+  },
+  {
+    "id": 46,
+    "question": "EKS Cluster मध्ये pod logs collection कशासाठी वापरली जाते?",
+    "options": {
+      "A": "Troubleshooting and monitoring",
+      "B": "Node scaling",
+      "C": "IAM roles",
+      "D": "VPC setup"
+    },
+    "answer": "A",
+    "explanation": "Pod logs collection application troubleshooting आणि monitoring साठी होते."
+  },
+  {
+    "id": 47,
+    "question": "EKS Cluster मध्ये kube-proxy mode options कोणते आहेत?",
+    "options": {
+      "A": "iptables and IPVS",
+      "B": "Fargate only",
+      "C": "CloudWatch",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "kube-proxy iptables किंवा IPVS mode मध्ये network traffic handle करतो."
+  },
+  {
+    "id": 48,
+    "question": "EKS Cluster मध्ये managed node group म्हणजे काय?",
+    "options": {
+      "A": "AWS-managed EC2 instances for cluster",
+      "B": "User-managed containers",
+      "C": "IAM group",
+      "D": "Security group"
+    },
+    "answer": "A",
+    "explanation": "Managed Node Group AWS द्वारा manage केलेल्या EC2 instances आहेत जे worker nodes म्हणून काम करतात."
+  },
+  {
+    "id": 49,
+    "question": "EKS Cluster मध्ये self-managed node group म्हणजे काय?",
+    "options": {
+      "A": "User-managed EC2 instances for cluster",
+      "B": "AWS-managed nodes",
+      "C": "IAM group",
+      "D": "S3 bucket"
+    },
+    "answer": "A",
+    "explanation": "Self-managed node group user-managed EC2 instances आहेत जे cluster मध्ये worker nodes म्हणून काम करतात."
+  },
+  {
+    "id": 50,
+    "question": "EKS Cluster मध्ये node group draining कधी वापरतात?",
+    "options": {
+      "A": "Node maintenance किंवा replacement दरम्यान pods migrate करण्यासाठी",
+      "B": "Cluster creation",
+      "C": "IAM roles assign",
+      "D": "Logging"
+    },
+    "answer": "A",
+    "explanation": "Node draining node maintenance किंवा replacement दरम्यान active pods migrate करण्यासाठी वापरला जातो."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

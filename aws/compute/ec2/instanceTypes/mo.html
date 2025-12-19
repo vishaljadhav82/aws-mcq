@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Memory Optimized Instance MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "AWS मध्ये Memory Optimized EC2 instance चा मुख्य use काय आहे?",
+    "options": {
+      "A": "High CPU workloads",
+      "B": "Large datasets in memory process करणे",
+      "C": "Low-cost general purpose tasks",
+      "D": "GPU-based workloads"
+    },
+    "answer": "B",
+    "explanation": "Memory Optimized instances हे मोठ्या प्रमाणात data RAM मध्ये process करण्यासाठी design केलेले असतात."
+  },
+  {
+    "id": 2,
+    "question": "खालील पैकी कोणती EC2 Memory Optimized family आहे?",
+    "options": {
+      "A": "C6i",
+      "B": "M5",
+      "C": "R6g",
+      "D": "T3"
+    },
+    "answer": "C",
+    "explanation": "R family (R5, R6g) ही Memory Optimized instances साठी वापरली जाते."
+  },
+  {
+    "id": 3,
+    "question": "Memory Optimized instances कोणत्या workload साठी योग्य आहेत?",
+    "options": {
+      "A": "Video rendering",
+      "B": "In-memory databases",
+      "C": "Simple web hosting",
+      "D": "File storage"
+    },
+    "answer": "B",
+    "explanation": "In-memory databases साठी मोठ्या RAM ची गरज असते."
+  },
+  {
+    "id": 4,
+    "question": "Memory Optimized instances मध्ये कोणता resource जास्त असतो?",
+    "options": {
+      "A": "CPU",
+      "B": "GPU",
+      "C": "RAM",
+      "D": "Disk"
+    },
+    "answer": "C",
+    "explanation": "या instances मध्ये RAM capacity खूप जास्त असते."
+  },
+  {
+    "id": 5,
+    "question": "SAP HANA workload साठी कोणती EC2 instance type योग्य आहे?",
+    "options": {
+      "A": "Compute Optimized",
+      "B": "General Purpose",
+      "C": "Memory Optimized",
+      "D": "Storage Optimized"
+    },
+    "answer": "C",
+    "explanation": "SAP HANA हे memory-intensive application आहे."
+  },
+  {
+    "id": 6,
+    "question": "खालील पैकी कोणती Memory Optimized family नाही?",
+    "options": {
+      "A": "R5",
+      "B": "X2idn",
+      "C": "M6i",
+      "D": "R6i"
+    },
+    "answer": "C",
+    "explanation": "M6i ही General Purpose family आहे."
+  },
+  {
+    "id": 7,
+    "question": "Memory Optimized instances चा CPU-to-memory ratio कसा असतो?",
+    "options": {
+      "A": "High CPU, low memory",
+      "B": "Balanced",
+      "C": "Low CPU, high memory",
+      "D": "Only memory"
+    },
+    "answer": "C",
+    "explanation": "या instances मध्ये CPU पेक्षा memory जास्त असते."
+  },
+  {
+    "id": 8,
+    "question": "Real-time analytics workload साठी कोणती EC2 type योग्य आहे?",
+    "options": {
+      "A": "Compute Optimized",
+      "B": "Memory Optimized",
+      "C": "Burstable",
+      "D": "Spot"
+    },
+    "answer": "B",
+    "explanation": "Real-time analytics साठी मोठी RAM आवश्यक असते."
+  },
+  {
+    "id": 9,
+    "question": "R family EC2 instances प्रामुख्याने कशासाठी वापरतात?",
+    "options": {
+      "A": "Gaming",
+      "B": "Memory-intensive workloads",
+      "C": "Web hosting",
+      "D": "Cold storage"
+    },
+    "answer": "B",
+    "explanation": "R family memory-heavy workloads साठी design केलेली आहे."
+  },
+  {
+    "id": 10,
+    "question": "Caching solutions साठी कोणती EC2 type योग्य आहे?",
+    "options": {
+      "A": "Storage Optimized",
+      "B": "Compute Optimized",
+      "C": "Memory Optimized",
+      "D": "GPU Optimized"
+    },
+    "answer": "C",
+    "explanation": "Caching ला जास्त memory लागते."
+  },
+  {
+    "id": 11,
+    "question": "Memory Optimized instances मध्ये large RAM चा फायदा काय?",
+    "options": {
+      "A": "Lower latency",
+      "B": "Cheaper cost",
+      "C": "More GPUs",
+      "D": "Less networking"
+    },
+    "answer": "A",
+    "explanation": "Data memory मध्ये असल्यामुळे latency कमी होते."
+  },
+  {
+    "id": 12,
+    "question": "Which EC2 family supports extremely large memory sizes?",
+    "options": {
+      "A": "C family",
+      "B": "M family",
+      "C": "X family",
+      "D": "T family"
+    },
+    "answer": "C",
+    "explanation": "X family instances अतिशय मोठ्या memory workloads साठी वापरले जातात."
+  },
+  {
+    "id": 13,
+    "question": "Memory Optimized instances चा एक तोटा काय असू शकतो?",
+    "options": {
+      "A": "Lower performance",
+      "B": "Higher cost",
+      "C": "Limited OS support",
+      "D": "No networking"
+    },
+    "answer": "B",
+    "explanation": "High RAM मुळे cost जास्त असतो."
+  },
+  {
+    "id": 14,
+    "question": "खालील पैकी कोणते in-memory database आहे?",
+    "options": {
+      "A": "Redis",
+      "B": "MySQL",
+      "C": "DynamoDB",
+      "D": "Aurora"
+    },
+    "answer": "A",
+    "explanation": "Redis हे popular in-memory database आहे."
+  },
+  {
+    "id": 15,
+    "question": "Memory Optimized instances सर्वात जास्त कोणत्या workload ला फायदा देतात?",
+    "options": {
+      "A": "CPU simulations",
+      "B": "Memory-heavy analytics",
+      "C": "Low traffic apps",
+      "D": "Archival storage"
+    },
+    "answer": "B",
+    "explanation": "Memory-heavy analytics workloads साठी हे instances योग्य आहेत."
+  },
+  {
+    "id": 16,
+    "question": "Memory Optimized instances मध्ये कोणता resource critical आहे?",
+    "options": {
+      "A": "Disk",
+      "B": "GPU",
+      "C": "RAM",
+      "D": "Bandwidth"
+    },
+    "answer": "C",
+    "explanation": "RAM हा मुख्य resource आहे."
+  },
+  {
+    "id": 17,
+    "question": "Large in-memory caching system साठी कोणती EC2 type योग्य आहे?",
+    "options": {
+      "A": "Burstable",
+      "B": "General Purpose",
+      "C": "Memory Optimized",
+      "D": "Compute Optimized"
+    },
+    "answer": "C",
+    "explanation": "Caching systems memory वर अवलंबून असतात."
+  },
+  {
+    "id": 18,
+    "question": "Memory Optimized instances सामान्यतः कशासाठी वापरत नाहीत?",
+    "options": {
+      "A": "SAP HANA",
+      "B": "Redis",
+      "C": "CPU stress testing",
+      "D": "In-memory analytics"
+    },
+    "answer": "C",
+    "explanation": "CPU stress testing साठी Compute Optimized instances योग्य असतात."
+  },
+  {
+    "id": 19,
+    "question": "Which AWS service memory-intensive workloads साठी वापरले जाते?",
+    "options": {
+      "A": "ElastiCache",
+      "B": "S3",
+      "C": "CloudFront",
+      "D": "IAM"
+    },
+    "answer": "A",
+    "explanation": "ElastiCache हे memory-based caching service आहे."
+  },
+  {
+    "id": 20,
+    "question": "Memory Optimized instances निवडताना मुख्य factor कोणता?",
+    "options": {
+      "A": "GPU count",
+      "B": "RAM requirement",
+      "C": "AMI type",
+      "D": "Boot time"
+    },
+    "answer": "B",
+    "explanation": "Application ला किती RAM लागते हे सर्वात महत्वाचे आहे."
+  },
+  {
+    "id": 21,
+    "question": "Which EC2 instance is best for in-memory OLAP workloads?",
+    "options": {
+      "A": "Memory Optimized",
+      "B": "Compute Optimized",
+      "C": "Storage Optimized",
+      "D": "Burstable"
+    },
+    "answer": "A",
+    "explanation": "OLAP workloads memory-intensive असतात."
+  },
+  {
+    "id": 22,
+    "question": "Memory Optimized instances कोणत्या database साठी योग्य आहेत?",
+    "options": {
+      "A": "Oracle In-Memory",
+      "B": "MongoDB",
+      "C": "Redis",
+      "D": "All of the above"
+    },
+    "answer": "D",
+    "explanation": "हे सर्व memory-intensive databases आहेत."
+  },
+  {
+    "id": 23,
+    "question": "R6g instances कोणत्या processor वर आधारित आहेत?",
+    "options": {
+      "A": "Intel",
+      "B": "AMD",
+      "C": "AWS Graviton",
+      "D": "ARM v7"
+    },
+    "answer": "C",
+    "explanation": "R6g instances AWS Graviton processors वापरतात."
+  },
+  {
+    "id": 24,
+    "question": "Memory Optimized instances मध्ये performance कशामुळे improve होते?",
+    "options": {
+      "A": "High GPU",
+      "B": "High RAM",
+      "C": "Low disk",
+      "D": "Spot pricing"
+    },
+    "answer": "B",
+    "explanation": "High RAM मुळे disk access कमी होते."
+  },
+  {
+    "id": 25,
+    "question": "Which workload needs fast access to large datasets?",
+    "options": {
+      "A": "Cold backups",
+      "B": "In-memory analytics",
+      "C": "Static websites",
+      "D": "Archival storage"
+    },
+    "answer": "B",
+    "explanation": "In-memory analytics ला fast RAM access लागतो."
+  },
+  {
+    "id": 26,
+    "question": "Memory Optimized instances सहसा कशासाठी वापरतात?",
+    "options": {
+      "A": "Caching",
+      "B": "In-memory DB",
+      "C": "Analytics",
+      "D": "All of the above"
+    },
+    "answer": "D",
+    "explanation": "हे सर्व memory-intensive use cases आहेत."
+  },
+  {
+    "id": 27,
+    "question": "Which EC2 instance type supports SAP certified workloads?",
+    "options": {
+      "A": "T3",
+      "B": "R5",
+      "C": "C5",
+      "D": "I3"
+    },
+    "answer": "B",
+    "explanation": "R5 instances SAP workloads साठी certified आहेत."
+  },
+  {
+    "id": 28,
+    "question": "Memory Optimized instances मध्ये latency कमी का असते?",
+    "options": {
+      "A": "High disk speed",
+      "B": "Data RAM मध्ये असतो",
+      "C": "Low CPU usage",
+      "D": "Dedicated GPU"
+    },
+    "answer": "B",
+    "explanation": "RAM access disk पेक्षा खूप fast असतो."
+  },
+  {
+    "id": 29,
+    "question": "Which application benefits from keeping entire dataset in RAM?",
+    "options": {
+      "A": "Email server",
+      "B": "In-memory DB",
+      "C": "File server",
+      "D": "Backup system"
+    },
+    "answer": "B",
+    "explanation": "In-memory DB पूर्ण dataset RAM मध्ये ठेवतो."
+  },
+  {
+    "id": 30,
+    "question": "Memory Optimized instances कधी avoid कराव्यात?",
+    "options": {
+      "A": "When RAM usage is high",
+      "B": "When workload is CPU-bound",
+      "C": "When latency is critical",
+      "D": "When caching is needed"
+    },
+    "answer": "B",
+    "explanation": "CPU-bound workloads साठी Compute Optimized योग्य असतात."
+  },
+  {
+    "id": 31,
+    "question": "Which EC2 instance type is best for Redis cluster?",
+    "options": {
+      "A": "Memory Optimized",
+      "B": "Compute Optimized",
+      "C": "Storage Optimized",
+      "D": "Burstable"
+    },
+    "answer": "A",
+    "explanation": "Redis हे memory-intensive आहे."
+  },
+  {
+    "id": 32,
+    "question": "Memory Optimized instances मध्ये scaling कशावर आधारित असते?",
+    "options": {
+      "A": "Disk size",
+      "B": "RAM requirement",
+      "C": "GPU count",
+      "D": "AMI size"
+    },
+    "answer": "B",
+    "explanation": "Scaling मुख्यतः RAM गरजेनुसार होते."
+  },
+  {
+    "id": 33,
+    "question": "Which instance family is ideal for in-memory BI tools?",
+    "options": {
+      "A": "R family",
+      "B": "C family",
+      "C": "T family",
+      "D": "I family"
+    },
+    "answer": "A",
+    "explanation": "R family BI tools साठी योग्य आहे."
+  },
+  {
+    "id": 34,
+    "question": "Memory Optimized instances मध्ये data loss कधी होऊ शकतो?",
+    "options": {
+      "A": "RAM clear झाल्यावर",
+      "B": "Disk failure",
+      "C": "Network issue",
+      "D": "AMI update"
+    },
+    "answer": "A",
+    "explanation": "RAM volatile असल्यामुळे data persist करत नाही."
+  },
+  {
+    "id": 35,
+    "question": "Which EC2 instance supports up to several TB of RAM?",
+    "options": {
+      "A": "X2 family",
+      "B": "M family",
+      "C": "T family",
+      "D": "C family"
+    },
+    "answer": "A",
+    "explanation": "X2 family extremely large memory support करते."
+  },
+  {
+    "id": 36,
+    "question": "Memory Optimized instances चा मुख्य use कोणत्या sector मध्ये आहे?",
+    "options": {
+      "A": "Finance",
+      "B": "Gaming",
+      "C": "Media streaming",
+      "D": "Backup"
+    },
+    "answer": "A",
+    "explanation": "Finance मध्ये real-time, in-memory processing लागते."
+  },
+  {
+    "id": 37,
+    "question": "Which EC2 instance type is suitable for real-time fraud detection?",
+    "options": {
+      "A": "Compute Optimized",
+      "B": "Memory Optimized",
+      "C": "Storage Optimized",
+      "D": "Burstable"
+    },
+    "answer": "B",
+    "explanation": "Fraud detection साठी in-memory analytics आवश्यक असते."
+  },
+  {
+    "id": 38,
+    "question": "Memory Optimized instances मध्ये persistence साठी काय वापरतात?",
+    "options": {
+      "A": "RAM only",
+      "B": "EBS/S3",
+      "C": "Cache only",
+      "D": "GPU memory"
+    },
+    "answer": "B",
+    "explanation": "RAM volatile असल्यामुळे persistence साठी storage वापरतात."
+  },
+  {
+    "id": 39,
+    "question": "Which workload is NOT memory intensive?",
+    "options": {
+      "A": "In-memory DB",
+      "B": "Caching",
+      "C": "Video transcoding",
+      "D": "Analytics"
+    },
+    "answer": "C",
+    "explanation": "Video transcoding जास्त CPU वापरते."
+  },
+  {
+    "id": 40,
+    "question": "Memory Optimized instances मध्ये throughput improve कशामुळे होते?",
+    "options": {
+      "A": "High RAM bandwidth",
+      "B": "Low cost",
+      "C": "High GPU",
+      "D": "Spot pricing"
+    },
+    "answer": "A",
+    "explanation": "High RAM bandwidth मुळे throughput वाढतो."
+  },
+  {
+    "id": 41,
+    "question": "Which EC2 instance family is best for in-memory search engines?",
+    "options": {
+      "A": "R family",
+      "B": "C family",
+      "C": "T family",
+      "D": "I family"
+    },
+    "answer": "A",
+    "explanation": "In-memory search engines ला जास्त RAM लागते."
+  },
+  {
+    "id": 42,
+    "question": "Memory Optimized instances मध्ये cost optimization कसे करता येईल?",
+    "options": {
+      "A": "Right sizing",
+      "B": "More RAM",
+      "C": "Always On",
+      "D": "GPU enable"
+    },
+    "answer": "A",
+    "explanation": "योग्य size निवडल्याने cost कमी होतो."
+  },
+  {
+    "id": 43,
+    "question": "Which application needs entire working set in RAM?",
+    "options": {
+      "A": "Backup app",
+      "B": "In-memory analytics",
+      "C": "Email server",
+      "D": "FTP server"
+    },
+    "answer": "B",
+    "explanation": "In-memory analytics पूर्ण working set RAM मध्ये ठेवते."
+  },
+  {
+    "id": 44,
+    "question": "Memory Optimized instances कोणत्या OS सोबत वापरता येतात?",
+    "options": {
+      "A": "Linux only",
+      "B": "Windows only",
+      "C": "Linux आणि Windows",
+      "D": "Bare metal only"
+    },
+    "answer": "C",
+    "explanation": "दोन्ही OS supported आहेत."
+  },
+  {
+    "id": 45,
+    "question": "Which EC2 instance is ideal for high-speed in-memory joins?",
+    "options": {
+      "A": "Memory Optimized",
+      "B": "Compute Optimized",
+      "C": "Storage Optimized",
+      "D": "Burstable"
+    },
+    "answer": "A",
+    "explanation": "In-memory joins साठी high RAM आवश्यक असते."
+  },
+  {
+    "id": 46,
+    "question": "Memory Optimized instances मध्ये data access speed कसा असतो?",
+    "options": {
+      "A": "Slow",
+      "B": "Moderate",
+      "C": "Very fast",
+      "D": "Disk dependent"
+    },
+    "answer": "C",
+    "explanation": "RAM access खूप fast असतो."
+  },
+  {
+    "id": 47,
+    "question": "Which EC2 instance family is suitable for genome analysis?",
+    "options": {
+      "A": "R family",
+      "B": "T family",
+      "C": "C family",
+      "D": "D family"
+    },
+    "answer": "A",
+    "explanation": "Genome analysis memory-intensive असते."
+  },
+  {
+    "id": 48,
+    "question": "Memory Optimized instances मध्ये failover planning का महत्वाचे आहे?",
+    "options": {
+      "A": "RAM volatile आहे",
+      "B": "CPU slow आहे",
+      "C": "Disk small आहे",
+      "D": "Network limited आहे"
+    },
+    "answer": "A",
+    "explanation": "RAM volatile असल्यामुळे failover आवश्यक आहे."
+  },
+  {
+    "id": 49,
+    "question": "Which workload benefits from keeping hot data in RAM?",
+    "options": {
+      "A": "Cold archive",
+      "B": "Caching layer",
+      "C": "Backup",
+      "D": "Log storage"
+    },
+    "answer": "B",
+    "explanation": "Caching layer hot data RAM मध्ये ठेवते."
+  },
+  {
+    "id": 50,
+    "question": "Memory Optimized EC2 instances वापरण्याचा मुख्य उद्देश काय?",
+    "options": {
+      "A": "Reduce storage",
+      "B": "Handle memory-intensive workloads efficiently",
+      "C": "Increase GPU power",
+      "D": "Lower CPU usage"
+    },
+    "answer": "B",
+    "explanation": "Memory-intensive workloads efficiently handle करणे हाच मुख्य उद्देश आहे."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

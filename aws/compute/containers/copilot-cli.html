@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Auto Scaling MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+    {
+    "id": 1,
+    "question": "AWS Copilot CLI म्हणजे काय?",
+    "options": {
+      "A": "CLI tool to build, release, and manage containerized applications on ECS/Fargate",
+      "B": "Serverless function service",
+      "C": "EC2 instance management tool",
+      "D": "Container registry only"
+    },
+    "answer": "A",
+    "explanation": "AWS Copilot CLI helps developers deploy and operate containerized apps on ECS and Fargate."
+  },
+  {
+    "id": 2,
+    "question": "Copilot CLI मुख्यतः कोणत्या services साठी optimized आहे?",
+    "options": {
+      "A": "ECS and Fargate",
+      "B": "Lambda only",
+      "C": "EC2 classic only",
+      "D": "S3 buckets only"
+    },
+    "answer": "A",
+    "explanation": "Copilot CLI is designed for ECS services and Fargate container workloads."
+  },
+  {
+    "id": 3,
+    "question": "Copilot CLI मध्ये ‘app’ म्हणजे काय?",
+    "options": {
+      "A": "Logical grouping of services and environments",
+      "B": "Single container image",
+      "C": "EC2 instance type",
+      "D": "Serverless function"
+    },
+    "answer": "A",
+    "explanation": "In Copilot, an 'app' is a logical grouping of related services and environments."
+  },
+  {
+    "id": 4,
+    "question": "Copilot CLI मध्ये environment म्हणजे काय?",
+    "options": {
+      "A": "A deployment target like dev, test, or prod",
+      "B": "Single container instance",
+      "C": "EC2 security group",
+      "D": "Lambda function environment variable"
+    },
+    "answer": "A",
+    "explanation": "Environments in Copilot represent deployment targets such as dev, test, or prod."
+  },
+  {
+    "id": 5,
+    "question": "Copilot CLI मध्ये service प्रकार कोणते आहेत?",
+    "options": {
+      "A": "Load Balanced Web Service, Backend Service, Worker Service",
+      "B": "EC2 only",
+      "C": "S3 static site only",
+      "D": "Lambda functions only"
+    },
+    "answer": "A",
+    "explanation": "Copilot supports Load Balanced Web Service, Backend Service, and Worker Service types."
+  },
+  {
+    "id": 6,
+    "question": "Copilot CLI commands initialize project कसे करतात?",
+    "options": {
+      "A": "`copilot init` command वापरून",
+      "B": "`aws ecs create-cluster` only",
+      "C": "`docker run` only",
+      "D": "Manual setup only"
+    },
+    "answer": "A",
+    "explanation": "The `copilot init` command bootstraps a new Copilot application."
+  },
+  {
+    "id": 7,
+    "question": "Copilot CLI मध्ये service deploy कशी करतात?",
+    "options": {
+      "A": "`copilot deploy` command वापरून",
+      "B": "Manual ECS task creation only",
+      "C": "EC2 launch wizard only",
+      "D": "Fargate console only"
+    },
+    "answer": "A",
+    "explanation": "`copilot deploy` automates deployment of services to specified environments."
+  },
+  {
+    "id": 8,
+    "question": "Copilot CLI manifests कशासाठी वापरतात?",
+    "options": {
+      "A": "Service configuration like CPU, memory, and networking",
+      "B": "Docker build only",
+      "C": "EC2 instance setup",
+      "D": "Fargate task scheduling only"
+    },
+    "answer": "A",
+    "explanation": "Copilot uses YAML manifest files to configure service properties like CPU, memory, and ports."
+  },
+  {
+    "id": 9,
+    "question": "Copilot CLI application logs कशासाठी वापरतात?",
+    "options": {
+      "A": "Monitor service behavior and troubleshoot",
+      "B": "EC2 system logs only",
+      "C": "Fargate internal logs only",
+      "D": "S3 bucket logs only"
+    },
+    "answer": "A",
+    "explanation": "Copilot helps aggregate and view logs for deployed services to monitor behavior and troubleshoot."
+  },
+  {
+    "id": 10,
+    "question": "Copilot CLI environment bootstrapping कशी होते?",
+    "options": {
+      "A": "`copilot env init` command वापरून AWS resources तयार होतात",
+      "B": "Manual CloudFormation only",
+      "C": "EC2 wizard only",
+      "D": "Fargate console only"
+    },
+    "answer": "A",
+    "explanation": "Copilot initializes environment resources like VPCs, subnets, and IAM roles via `copilot env init`."
+  },
+  {
+    "id": 11,
+    "question": "Copilot CLI मध्ये ‘pipeline’ feature कशासाठी आहे?",
+    "options": {
+      "A": "CI/CD automation for deploying services",
+      "B": "Container image building only",
+      "C": "EC2 instance deployment only",
+      "D": "Manual scaling only"
+    },
+    "answer": "A",
+    "explanation": "Pipelines automate build, test, and deploy stages for Copilot services."
+  },
+  {
+    "id": 12,
+    "question": "Copilot CLI service scaling कशी manage करते?",
+    "options": {
+      "A": "Service manifest मध्ये desired/maximum tasks configure करून",
+      "B": "Manual EC2 resizing only",
+      "C": "Fargate scaling only",
+      "D": "Auto-scaling unsupported"
+    },
+    "answer": "A",
+    "explanation": "Scaling is defined in the manifest using desired and maximum tasks."
+  },
+  {
+    "id": 13,
+    "question": "Copilot CLI networking कशी manage करते?",
+    "options": {
+      "A": "VPC, subnets, security groups managed automatically",
+      "B": "Manual only",
+      "C": "EC2 handles networking only",
+      "D": "Fargate handles networking only"
+    },
+    "answer": "A",
+    "explanation": "Copilot automatically creates VPC, subnets, and security groups for environments."
+  },
+  {
+    "id": 14,
+    "question": "Copilot CLI secrets management कशी support करते?",
+    "options": {
+      "A": "AWS Secrets Manager integration via manifest",
+      "B": "Manual environment variables only",
+      "C": "EC2 IAM only",
+      "D": "Fargate secrets only"
+    },
+    "answer": "A",
+    "explanation": "Copilot integrates with Secrets Manager to store and inject secrets securely."
+  },
+  {
+    "id": 15,
+    "question": "Copilot CLI environment deletion कशी करते?",
+    "options": {
+      "A": "`copilot env delete` command वापरून",
+      "B": "Manual EC2 deletion only",
+      "C": "Manual CloudFormation deletion only",
+      "D": "Fargate console only"
+    },
+    "answer": "A",
+    "explanation": "`copilot env delete` safely deletes all associated resources in the environment."
+  },
+  {
+    "id": 16,
+    "question": "Copilot CLI environment listing command कोणता आहे?",
+    "options": {
+      "A": "`copilot env ls`",
+      "B": "`aws ecs list-environments`",
+      "C": "`docker env ls`",
+      "D": "`copilot list`"
+    },
+    "answer": "A",
+    "explanation": "`copilot env ls` lists all environments within an application."
+  },
+  {
+    "id": 17,
+    "question": "Copilot CLI service logs command कोणता आहे?",
+    "options": {
+      "A": "`copilot svc logs`",
+      "B": "`aws logs get-log-events`",
+      "C": "`docker logs`",
+      "D": "`copilot logs svc`"
+    },
+    "answer": "A",
+    "explanation": "`copilot svc logs` retrieves logs for a specific deployed service."
+  },
+  {
+    "id": 18,
+    "question": "Copilot CLI manifest override कशी करतात?",
+    "options": {
+      "A": "Use `manifest.yml` and environment-specific overrides",
+      "B": "Manual ECS config only",
+      "C": "Fargate console only",
+      "D": "Cannot override"
+    },
+    "answer": "A",
+    "explanation": "Manifest files allow environment-specific overrides for CPU, memory, and environment variables."
+  },
+  {
+    "id": 19,
+    "question": "Copilot CLI service secrets inject कशी करते?",
+    "options": {
+      "A": "Secrets stored in AWS Secrets Manager and referenced in manifest",
+      "B": "Manual environment variable injection only",
+      "C": "EC2 instance only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "Copilot can inject secrets into services via Secrets Manager references."
+  },
+  {
+    "id": 20,
+    "question": "Copilot CLI service rollback supported आहे का?",
+    "options": {
+      "A": "Yes, previous service versions can be redeployed",
+      "B": "No rollback support",
+      "C": "Manual ECS rollback only",
+      "D": "Fargate rollback only"
+    },
+    "answer": "A",
+    "explanation": "Copilot allows redeploying previous versions if a deployment fails."
+  }
+    ,
+  {
+    "id": 21,
+    "question": "Copilot CLI service type ‘Worker Service’ म्हणजे काय?",
+    "options": {
+      "A": "Background or asynchronous processing service",
+      "B": "Load-balanced web app",
+      "C": "Database service",
+      "D": "Serverless function"
+    },
+    "answer": "A",
+    "explanation": "Worker Service runs background tasks such as queue processing or cron jobs."
+  },
+  {
+    "id": 22,
+    "question": "Copilot CLI service type ‘Load Balanced Web Service’ कशासाठी आहे?",
+    "options": {
+      "A": "HTTP/HTTPS traffic handling with automatic load balancing",
+      "B": "Database optimization",
+      "C": "Background job processing",
+      "D": "Serverless Lambda only"
+    },
+    "answer": "A",
+    "explanation": "Load Balanced Web Service manages HTTP/HTTPS requests and includes a load balancer."
+  },
+  {
+    "id": 23,
+    "question": "Copilot CLI service type ‘Backend Service’ म्हणजे काय?",
+    "options": {
+      "A": "Internal service without public load balancer",
+      "B": "Public-facing web app",
+      "C": "EC2 instance manager",
+      "D": "Fargate task only"
+    },
+    "answer": "A",
+    "explanation": "Backend Services are internal, handling API calls or internal logic without a public LB."
+  },
+  {
+    "id": 24,
+    "question": "Copilot CLI pipeline initialization कसे करतात?",
+    "options": {
+      "A": "`copilot pipeline init` command वापरून",
+      "B": "Manual CodePipeline setup only",
+      "C": "EC2 console only",
+      "D": "Fargate console only"
+    },
+    "answer": "A",
+    "explanation": "The command sets up CI/CD pipelines for the application."
+  },
+  {
+    "id": 25,
+    "question": "Copilot CLI pipeline deploy कसे करतात?",
+    "options": {
+      "A": "`copilot pipeline update` command वापरून",
+      "B": "Manual CodePipeline deploy only",
+      "C": "EC2 wizard only",
+      "D": "Fargate console only"
+    },
+    "answer": "A",
+    "explanation": "Updates and deploys the pipeline using `copilot pipeline update`."
+  },
+  {
+    "id": 26,
+    "question": "Copilot CLI manifest मध्ये CPU आणि memory configure कशी करतात?",
+    "options": {
+      "A": "Service manifest YAML मध्ये resource limits define करून",
+      "B": "Dockerfile only",
+      "C": "EC2 instance type only",
+      "D": "Fargate console only"
+    },
+    "answer": "A",
+    "explanation": "Resource allocation for each service is defined in the manifest YAML."
+  },
+  {
+    "id": 27,
+    "question": "Copilot CLI service environment variables कशी set करतात?",
+    "options": {
+      "A": "Manifest YAML किंवा `copilot svc deploy` command वापरून",
+      "B": "Dockerfile only",
+      "C": "EC2 only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "Environment variables can be defined in manifest YAML and applied during deployment."
+  },
+  {
+    "id": 28,
+    "question": "Copilot CLI auto scaling कशी configure करतात?",
+    "options": {
+      "A": "Manifest YAML मध्ये min/max/target tasks define करून",
+      "B": "Manual ECS scaling only",
+      "C": "Fargate console only",
+      "D": "EC2 only"
+    },
+    "answer": "A",
+    "explanation": "Auto scaling is configured in the manifest with min, max, and target task counts."
+  },
+  {
+    "id": 29,
+    "question": "Copilot CLI environment secrets कशी inject करतात?",
+    "options": {
+      "A": "Secrets Manager ARN manifest मध्ये reference करून",
+      "B": "Plaintext variables only",
+      "C": "EC2 only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "Secrets stored in AWS Secrets Manager are referenced in the manifest for injection."
+  },
+  {
+    "id": 30,
+    "question": "Copilot CLI service rollback supported आहे का?",
+    "options": {
+      "A": "Yes, previous versions can redeploy",
+      "B": "No rollback support",
+      "C": "Manual ECS rollback only",
+      "D": "Fargate rollback only"
+    },
+    "answer": "A",
+    "explanation": "Copilot allows redeploying prior service versions for rollback purposes."
+  },
+  {
+    "id": 31,
+    "question": "Copilot CLI `svc show` command कशासाठी वापरतात?",
+    "options": {
+      "A": "Deployed service details display करण्यासाठी",
+      "B": "Service creation only",
+      "C": "Pipeline setup only",
+      "D": "Logs retrieval only"
+    },
+    "answer": "A",
+    "explanation": "`copilot svc show` displays details of the deployed service including endpoints and resources."
+  },
+  {
+    "id": 32,
+    "question": "Copilot CLI `env show` command कशासाठी वापरतात?",
+    "options": {
+      "A": "Environment resources and configuration display करण्यासाठी",
+      "B": "Service deployment only",
+      "C": "Pipeline logs only",
+      "D": "Secrets management only"
+    },
+    "answer": "A",
+    "explanation": "`copilot env show` shows VPC, subnets, and other environment configurations."
+  },
+  {
+    "id": 33,
+    "question": "Copilot CLI default deployment environment कोणते असते?",
+    "options": {
+      "A": "dev",
+      "B": "test",
+      "C": "prod",
+      "D": "staging"
+    },
+    "answer": "A",
+    "explanation": "Copilot sets the default deployment environment as 'dev' if not specified."
+  },
+  {
+    "id": 34,
+    "question": "Copilot CLI custom domain support कशी आहे?",
+    "options": {
+      "A": "Route 53 integration for HTTPS endpoints",
+      "B": "Manual DNS only",
+      "C": "EC2 console only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "Custom domains can be added via Route 53 integration in Copilot."
+  },
+  {
+    "id": 35,
+    "question": "Copilot CLI service health checks कशी configure करतात?",
+    "options": {
+      "A": "Manifest YAML मध्ये endpoint path आणि interval define करून",
+      "B": "Manual ECS console only",
+      "C": "Dockerfile only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "Health check path, interval, and protocol are defined in the manifest YAML."
+  },
+  {
+    "id": 36,
+    "question": "Copilot CLI service deployment strategy कोणते support करते?",
+    "options": {
+      "A": "Rolling updates with rollback",
+      "B": "Manual redeploy only",
+      "C": "EC2 launch only",
+      "D": "Fargate console only"
+    },
+    "answer": "A",
+    "explanation": "Copilot supports rolling deployments with the ability to rollback if failures occur."
+  },
+  {
+    "id": 37,
+    "question": "Copilot CLI logs aggregation कशी करते?",
+    "options": {
+      "A": "CloudWatch Logs integration",
+      "B": "Local instance logs only",
+      "C": "EC2 console only",
+      "D": "Fargate console only"
+    },
+    "answer": "A",
+    "explanation": "Deployed services send logs to CloudWatch, viewable via `copilot svc logs`."
+  },
+  {
+    "id": 38,
+    "question": "Copilot CLI service deletion कशी करतात?",
+    "options": {
+      "A": "`copilot svc delete` command वापरून",
+      "B": "Manual ECS task deletion only",
+      "C": "EC2 instance deletion only",
+      "D": "Fargate console only"
+    },
+    "answer": "A",
+    "explanation": "`copilot svc delete` removes the service and associated resources."
+  },
+  {
+    "id": 39,
+    "question": "Copilot CLI application version tracking कशी करते?",
+    "options": {
+      "A": "Stores deployment versions and timestamps in environment metadata",
+      "B": "No tracking",
+      "C": "Manual only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "Copilot tracks versions and deployments for each service in the environment metadata."
+  },
+  {
+    "id": 40,
+    "question": "Copilot CLI container image building कशी करता येते?",
+    "options": {
+      "A": "Dockerfile वापरून local या build pipeline मध्ये",
+      "B": "Manual S3 upload only",
+      "C": "EC2 AMI only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "Copilot uses Dockerfile to build images locally or in the CI/CD pipeline."
+  },
+  {
+    "id": 41,
+    "question": "Copilot CLI service port mapping कशी configure करतात?",
+    "options": {
+      "A": "Manifest YAML मध्ये containerPort define करून",
+      "B": "Dockerfile only",
+      "C": "EC2 only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "Container ports and host ports are defined in the service manifest."
+  },
+  {
+    "id": 42,
+    "question": "Copilot CLI environment variables override कुठे करता येतात?",
+    "options": {
+      "A": "Environment-specific manifest overrides",
+      "B": "Global only",
+      "C": "EC2 only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "Different environments can override manifest settings for variables and resources."
+  },
+  {
+    "id": 43,
+    "question": "Copilot CLI service endpoint display कशी करतात?",
+    "options": {
+      "A": "`copilot svc show` command वापरून",
+      "B": "EC2 console only",
+      "C": "Fargate console only",
+      "D": "Manual lookup only"
+    },
+    "answer": "A",
+    "explanation": "The command displays public endpoints for the deployed service."
+  },
+  {
+    "id": 44,
+    "question": "Copilot CLI pipeline secret storage कुठे करते?",
+    "options": {
+      "A": "AWS Secrets Manager",
+      "B": "Plaintext in pipeline YAML",
+      "C": "EC2 instance only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "Pipeline secrets are securely stored in AWS Secrets Manager."
+  },
+  {
+    "id": 45,
+    "question": "Copilot CLI deployment status check कशी करतात?",
+    "options": {
+      "A": "`copilot svc status` command वापरून",
+      "B": "EC2 console only",
+      "C": "Fargate console only",
+      "D": "Manual only"
+    },
+    "answer": "A",
+    "explanation": "`copilot svc status` shows current deployment status of a service."
+  },
+  {
+    "id": 46,
+    "question": "Copilot CLI rollback कशी trigger करतात?",
+    "options": {
+      "A": "Redeploy previous service version using `copilot deploy`",
+      "B": "Manual ECS task stop only",
+      "C": "Fargate console only",
+      "D": "EC2 only"
+    },
+    "answer": "A",
+    "explanation": "Previous deployments can be redeployed to rollback a failing service."
+  },
+  {
+    "id": 47,
+    "question": "Copilot CLI service observability कशी achieve होते?",
+    "options": {
+      "A": "CloudWatch metrics, logs, and alarms integration",
+      "B": "Local container logs only",
+      "C": "EC2 only",
+      "D": "Fargate only"
+    },
+    "answer": "A",
+    "explanation": "Copilot integrates CloudWatch for observability of deployed services."
+  },
+  {
+    "id": 48,
+    "question": "Copilot CLI `app delete` command काय करते?",
+    "options": {
+      "A": "Deletes the entire application including all services and environments",
+      "B": "Deletes single service only",
+      "C": "Deletes pipeline only",
+      "D": "Deletes ECS cluster only"
+    },
+    "answer": "A",
+    "explanation": "`copilot app delete` removes the application and all its associated resources."
+  },
+  {
+    "id": 49,
+    "question": "Copilot CLI monitoring alarms कशी configure करतात?",
+    "options": {
+      "A": "Manifest YAML and CloudWatch integration",
+      "B": "Manual EC2 setup only",
+      "C": "Fargate console only",
+      "D": "No alarm support"
+    },
+    "answer": "A",
+    "explanation": "Alarms for services can be set up in manifest and integrate with CloudWatch metrics."
+  },
+  {
+    "id": 50,
+    "question": "Copilot CLI मुख्य advantage over manual ECS deployment काय आहे?",
+    "options": {
+      "A": "Simplifies deployment, CI/CD, environment setup, and scaling with best practices",
+      "B": "Requires manual CloudFormation scripts",
+      "C": "EC2 only automation",
+      "D": "Fargate console only"
+    },
+    "answer": "A",
+    "explanation": "Copilot simplifies the entire ECS/Fargate deployment process with recommended practices."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

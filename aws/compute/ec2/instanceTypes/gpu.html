@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>GPU Optimized & Accelerated Instance MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "AWS मध्ये GPU instances चा मुख्य उपयोग काय आहे?",
+    "options": {
+      "A": "Low-cost storage",
+      "B": "Parallel processing workloads",
+      "C": "Simple web hosting",
+      "D": "Backup services"
+    },
+    "answer": "B",
+    "explanation": "GPU instances parallel processing साठी वापरले जातात."
+  },
+  {
+    "id": 2,
+    "question": "खालील पैकी कोणती AWS GPU instance family आहे?",
+    "options": {
+      "A": "T3",
+      "B": "P4",
+      "C": "M5",
+      "D": "R6g"
+    },
+    "answer": "B",
+    "explanation": "P family ही GPU-based instances साठी आहे."
+  },
+  {
+    "id": 3,
+    "question": "Machine Learning training साठी कोणती instance योग्य आहे?",
+    "options": {
+      "A": "C6i",
+      "B": "P3",
+      "C": "T2",
+      "D": "M4"
+    },
+    "answer": "B",
+    "explanation": "P3 instances deep learning training साठी वापरल्या जातात."
+  },
+  {
+    "id": 4,
+    "question": "AWS Accelerated Computing instances मध्ये काय समाविष्ट असते?",
+    "options": {
+      "A": "Only CPU",
+      "B": "GPU, FPGA, Inferentia",
+      "C": "Only RAM",
+      "D": "Only storage"
+    },
+    "answer": "B",
+    "explanation": "Accelerated instances मध्ये GPU, FPGA, Inferentia chips असतात."
+  },
+  {
+    "id": 5,
+    "question": "Graphics rendering साठी कोणती instance family योग्य आहे?",
+    "options": {
+      "A": "G5",
+      "B": "R5",
+      "C": "C5",
+      "D": "T3"
+    },
+    "answer": "A",
+    "explanation": "G family graphics-intensive workloads साठी वापरली जाते."
+  },
+  {
+    "id": 6,
+    "question": "AWS मध्ये FPGA-based instances कोणत्या family मध्ये येतात?",
+    "options": {
+      "A": "P",
+      "B": "G",
+      "C": "F1",
+      "D": "M"
+    },
+    "answer": "C",
+    "explanation": "F1 instances FPGA वापरतात."
+  },
+  {
+    "id": 7,
+    "question": "Deep Learning inference साठी कोणती AWS chip वापरली जाते?",
+    "options": {
+      "A": "Graviton",
+      "B": "Inferentia",
+      "C": "Nitro",
+      "D": "Xeon"
+    },
+    "answer": "B",
+    "explanation": "Inferentia chip inference workloads साठी design केली आहे."
+  },
+  {
+    "id": 8,
+    "question": "AWS Inferentia instances कोणत्या family मध्ये येतात?",
+    "options": {
+      "A": "Inf1",
+      "B": "P4",
+      "C": "G3",
+      "D": "C6g"
+    },
+    "answer": "A",
+    "explanation": "Inf1 instances Inferentia chip वापरतात."
+  },
+  {
+    "id": 9,
+    "question": "GPU instances चा उपयोग कोणत्या workload साठी होत नाही?",
+    "options": {
+      "A": "AI training",
+      "B": "3D rendering",
+      "C": "Video transcoding",
+      "D": "Simple file storage"
+    },
+    "answer": "D",
+    "explanation": "Simple file storage साठी GPU लागत नाही."
+  },
+  {
+    "id": 10,
+    "question": "NVIDIA GPUs AWS मध्ये मुख्यतः कशासाठी वापरले जातात?",
+    "options": {
+      "A": "Encryption",
+      "B": "Graphics & ML",
+      "C": "Database storage",
+      "D": "Networking"
+    },
+    "answer": "B",
+    "explanation": "NVIDIA GPUs graphics आणि ML workloads साठी वापरले जातात."
+  },
+  {
+    "id": 11,
+    "question": "AWS G instances कोणत्या workload साठी योग्य आहेत?",
+    "options": {
+      "A": "Web servers",
+      "B": "Game streaming",
+      "C": "Backup",
+      "D": "Email services"
+    },
+    "answer": "B",
+    "explanation": "G instances graphics आणि game streaming साठी वापरतात."
+  },
+  {
+    "id": 12,
+    "question": "CUDA support कोणत्या instances मध्ये असतो?",
+    "options": {
+      "A": "GPU instances",
+      "B": "General purpose",
+      "C": "Memory optimized",
+      "D": "Storage optimized"
+    },
+    "answer": "A",
+    "explanation": "CUDA support GPU instances मध्ये असतो."
+  },
+  {
+    "id": 13,
+    "question": "AWS मध्ये ML training साठी सर्वात powerful GPU family कोणती आहे?",
+    "options": {
+      "A": "P4",
+      "B": "G3",
+      "C": "Inf1",
+      "D": "T4g"
+    },
+    "answer": "A",
+    "explanation": "P4 instances high-performance ML training साठी आहेत."
+  },
+  {
+    "id": 14,
+    "question": "FPGA instances चा मुख्य फायदा काय आहे?",
+    "options": {
+      "A": "Low memory",
+      "B": "Custom hardware acceleration",
+      "C": "Cheap storage",
+      "D": "High latency"
+    },
+    "answer": "B",
+    "explanation": "FPGA custom hardware acceleration देतात."
+  },
+  {
+    "id": 15,
+    "question": "Video encoding workloads साठी कोणती instance योग्य आहे?",
+    "options": {
+      "A": "G4",
+      "B": "R6g",
+      "C": "T3",
+      "D": "M1"
+    },
+    "answer": "A",
+    "explanation": "G4 instances video encoding साठी योग्य आहेत."
+  },
+
+  {
+    "id": 16,
+    "question": "AWS Accelerated instances मुख्यतः कशासाठी वापरले जातात?",
+    "options": {
+      "A": "Compute-intensive tasks",
+      "B": "Specialized hardware workloads",
+      "C": "Low traffic apps",
+      "D": "Archival storage"
+    },
+    "answer": "B",
+    "explanation": "Accelerated instances specialized hardware वापरतात."
+  },
+
+  {
+    "id": 17,
+    "question": "Inferentia instances कोणत्या प्रकारच्या ML workload साठी आहेत?",
+    "options": {
+      "A": "Training",
+      "B": "Inference",
+      "C": "Data storage",
+      "D": "Monitoring"
+    },
+    "answer": "B",
+    "explanation": "Inferentia inference साठी design केली आहे."
+  },
+
+  {
+    "id": 18,
+    "question": "AWS मध्ये GPU instances महाग का असतात?",
+    "options": {
+      "A": "High network usage",
+      "B": "Specialized hardware cost",
+      "C": "Extra storage",
+      "D": "Free licenses"
+    },
+    "answer": "B",
+    "explanation": "GPU hardware महाग असल्यामुळे cost जास्त असते."
+  },
+
+  {
+    "id": 19,
+    "question": "AWS मध्ये कोणती service GPU instances सोबत commonly वापरली जाते?",
+    "options": {
+      "A": "SageMaker",
+      "B": "S3 Glacier",
+      "C": "Route 53",
+      "D": "CloudFront"
+    },
+    "answer": "A",
+    "explanation": "SageMaker ML workloads साठी GPU वापरते."
+  },
+
+  {
+    "id": 20,
+    "question": "GPU instances मध्ये primary bottleneck कोणता असतो?",
+    "options": {
+      "A": "Storage",
+      "B": "Memory bandwidth",
+      "C": "Network DNS",
+      "D": "IAM"
+    },
+    "answer": "B",
+    "explanation": "GPU workloads मध्ये memory bandwidth महत्त्वाची असते."
+  },
+
+  {
+    "id": 21,
+    "question": "AWS मध्ये G5 instances कोणत्या GPU वर आधारित आहेत?",
+    "options": {
+      "A": "AMD",
+      "B": "Intel",
+      "C": "NVIDIA",
+      "D": "ARM"
+    },
+    "answer": "C",
+    "explanation": "G5 instances NVIDIA GPUs वापरतात."
+  },
+
+  {
+    "id": 22,
+    "question": "Real-time inference साठी सर्वोत्तम instance कोणती?",
+    "options": {
+      "A": "Inf1",
+      "B": "P2",
+      "C": "R5",
+      "D": "T2"
+    },
+    "answer": "A",
+    "explanation": "Inf1 instances real-time inference साठी optimized आहेत."
+  },
+
+  {
+    "id": 23,
+    "question": "AWS मध्ये GPU instances scale कसे केले जातात?",
+    "options": {
+      "A": "Manually only",
+      "B": "Auto Scaling groups",
+      "C": "S3 replication",
+      "D": "CloudTrail"
+    },
+    "answer": "B",
+    "explanation": "GPU instances Auto Scaling मध्ये वापरता येतात."
+  },
+
+  {
+    "id": 24,
+    "question": "Which workload benefits most from GPU acceleration?",
+    "options": {
+      "A": "Batch text processing",
+      "B": "Matrix computations",
+      "C": "Log storage",
+      "D": "Email sending"
+    },
+    "answer": "B",
+    "explanation": "Matrix computations GPU वर fast होतात."
+  },
+
+  {
+    "id": 25,
+    "question": "AWS मध्ये G instances चा उपयोग काय नाही?",
+    "options": {
+      "A": "3D visualization",
+      "B": "Game streaming",
+      "C": "AI inference",
+      "D": "Cold storage"
+    },
+    "answer": "D",
+    "explanation": "Cold storage साठी GPU लागत नाही."
+  },
+
+  {
+    "id": 26,
+    "question": "FPGA instances कशासाठी वापरले जातात?",
+    "options": {
+      "A": "Fixed workloads",
+      "B": "Custom logic acceleration",
+      "C": "Email servers",
+      "D": "Simple websites"
+    },
+    "answer": "B",
+    "explanation": "FPGA custom logic acceleration साठी वापरले जातात."
+  },
+
+  {
+    "id": 27,
+    "question": "AWS मध्ये GPU instances ला कोणता driver लागतो?",
+    "options": {
+      "A": "S3 driver",
+      "B": "NVIDIA driver",
+      "C": "IAM driver",
+      "D": "CloudWatch agent"
+    },
+    "answer": "B",
+    "explanation": "GPU वापरण्यासाठी NVIDIA drivers लागतात."
+  },
+
+  {
+    "id": 28,
+    "question": "Deep learning frameworks कोणत्या instances वर best चालतात?",
+    "options": {
+      "A": "GPU instances",
+      "B": "T instances",
+      "C": "Storage optimized",
+      "D": "Bare metal only"
+    },
+    "answer": "A",
+    "explanation": "Deep learning frameworks GPU वर optimized असतात."
+  },
+
+  {
+    "id": 29,
+    "question": "AWS मध्ये GPU instances spot pricing मध्ये वापरता येतात का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय",
+      "C": "फक्त training साठी",
+      "D": "फक्त inference साठी"
+    },
+    "answer": "B",
+    "explanation": "GPU instances spot pricing मध्ये वापरता येतात."
+  },
+
+  {
+    "id": 30,
+    "question": "Accelerated instances मध्ये latency कमी कशी होते?",
+    "options": {
+      "A": "Extra storage",
+      "B": "Hardware acceleration",
+      "C": "More users",
+      "D": "DNS caching"
+    },
+    "answer": "B",
+    "explanation": "Hardware acceleration मुळे latency कमी होते."
+  },
+
+  {
+    "id": 31,
+    "question": "AWS मध्ये कोणती instance AR/VR workloads साठी योग्य आहे?",
+    "options": {
+      "A": "G5",
+      "B": "C5",
+      "C": "R5",
+      "D": "T3"
+    },
+    "answer": "A",
+    "explanation": "G5 instances AR/VR workloads साठी योग्य आहेत."
+  },
+
+  {
+    "id": 32,
+    "question": "GPU instances चा वापर scientific simulations मध्ये का होतो?",
+    "options": {
+      "A": "Low power",
+      "B": "Massive parallelism",
+      "C": "Cheap storage",
+      "D": "Simple networking"
+    },
+    "answer": "B",
+    "explanation": "Scientific simulations parallel computations वापरतात."
+  },
+
+  {
+    "id": 33,
+    "question": "AWS मध्ये P2 instances कोणत्या GPU वर आधारित आहेत?",
+    "options": {
+      "A": "Tesla K80",
+      "B": "RTX 4090",
+      "C": "AMD Radeon",
+      "D": "Intel ARC"
+    },
+    "answer": "A",
+    "explanation": "P2 instances Tesla K80 GPU वापरतात."
+  },
+
+  {
+    "id": 34,
+    "question": "GPU instances मध्ये CPU चा role काय असतो?",
+    "options": {
+      "A": "No role",
+      "B": "Support tasks & orchestration",
+      "C": "Only storage",
+      "D": "Only networking"
+    },
+    "answer": "B",
+    "explanation": "CPU orchestration आणि support tasks साठी वापरला जातो."
+  },
+
+  {
+    "id": 35,
+    "question": "AWS मध्ये Accelerated instances चा उपयोग finance sector मध्ये कशासाठी होतो?",
+    "options": {
+      "A": "Payroll",
+      "B": "Risk modeling",
+      "C": "Email alerts",
+      "D": "File backup"
+    },
+    "answer": "B",
+    "explanation": "Risk modeling साठी heavy computation लागते."
+  },
+
+  {
+    "id": 36,
+    "question": "Which AWS instance is best for ML inference at scale?",
+    "options": {
+      "A": "Inf1",
+      "B": "P4",
+      "C": "R6g",
+      "D": "T2"
+    },
+    "answer": "A",
+    "explanation": "Inf1 large-scale inference साठी optimized आहे."
+  },
+
+  {
+    "id": 37,
+    "question": "GPU instances चा वापर cryptocurrency mining साठी recommended आहे का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही",
+      "C": "फक्त free tier मध्ये",
+      "D": "फक्त spot मध्ये"
+    },
+    "answer": "B",
+    "explanation": "AWS policies नुसार mining recommended नाही."
+  },
+
+  {
+    "id": 38,
+    "question": "AWS मध्ये GPU instances bare metal स्वरूपात उपलब्ध आहेत का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही",
+      "C": "फक्त FPGA साठी",
+      "D": "फक्त inference साठी"
+    },
+    "answer": "A",
+    "explanation": "AWS bare metal GPU instances देतो."
+  },
+
+  {
+    "id": 39,
+    "question": "AWS GPU instances मध्ये virtualization कोण वापरते?",
+    "options": {
+      "A": "Xen",
+      "B": "Nitro",
+      "C": "VMware",
+      "D": "Hyper-V"
+    },
+    "answer": "B",
+    "explanation": "AWS Nitro system वापरतो."
+  },
+
+  {
+    "id": 40,
+    "question": "Accelerated instances चा वापर genomics मध्ये कशासाठी होतो?",
+    "options": {
+      "A": "Email processing",
+      "B": "Sequence analysis",
+      "C": "File sharing",
+      "D": "Monitoring"
+    },
+    "answer": "B",
+    "explanation": "Genomics मध्ये sequence analysis heavy compute असते."
+  },
+
+  {
+    "id": 41,
+    "question": "GPU instances मध्ये ECC memory चा फायदा काय?",
+    "options": {
+      "A": "Speed increase",
+      "B": "Error reduction",
+      "C": "Low cost",
+      "D": "More storage"
+    },
+    "answer": "B",
+    "explanation": "ECC memory errors कमी करते."
+  },
+
+  {
+    "id": 42,
+    "question": "AWS मध्ये GPU instances चा billing कसा होतो?",
+    "options": {
+      "A": "Per request",
+      "B": "Per hour/second",
+      "C": "Per GB",
+      "D": "Per user"
+    },
+    "answer": "B",
+    "explanation": "EC2 instances per second/hour billed होतात."
+  },
+
+  {
+    "id": 43,
+    "question": "Which AWS service simplifies GPU-based ML training?",
+    "options": {
+      "A": "AWS Batch",
+      "B": "Amazon SageMaker",
+      "C": "AWS Config",
+      "D": "CloudTrail"
+    },
+    "answer": "B",
+    "explanation": "SageMaker GPU-based ML training simplify करते."
+  },
+
+  {
+    "id": 44,
+    "question": "GPU instances मध्ये AMI निवडताना काय महत्त्वाचे?",
+    "options": {
+      "A": "Wallpaper",
+      "B": "Pre-installed GPU drivers",
+      "C": "Time zone",
+      "D": "Region name"
+    },
+    "answer": "B",
+    "explanation": "GPU drivers pre-installed असणे महत्त्वाचे."
+  },
+
+  {
+    "id": 45,
+    "question": "AWS मध्ये G4dn instances कोणत्या GPU वर आधारित आहेत?",
+    "options": {
+      "A": "NVIDIA T4",
+      "B": "Tesla V100",
+      "C": "A100",
+      "D": "RTX 3090"
+    },
+    "answer": "A",
+    "explanation": "G4dn instances NVIDIA T4 GPU वापरतात."
+  },
+
+  {
+    "id": 46,
+    "question": "Accelerated instances चा वापर image recognition मध्ये का होतो?",
+    "options": {
+      "A": "Low memory",
+      "B": "Fast parallel computation",
+      "C": "Cheap networking",
+      "D": "Simple code"
+    },
+    "answer": "B",
+    "explanation": "Image recognition parallel compute वर आधारित आहे."
+  },
+
+  {
+    "id": 47,
+    "question": "AWS मध्ये GPU instances किती scalable आहेत?",
+    "options": {
+      "A": "Not scalable",
+      "B": "Manually scalable",
+      "C": "Highly scalable",
+      "D": "Fixed size"
+    },
+    "answer": "C",
+    "explanation": "GPU instances Auto Scaling सह highly scalable आहेत."
+  },
+
+  {
+    "id": 48,
+    "question": "FPGA instances मध्ये programming कोणत्या language मध्ये होते?",
+    "options": {
+      "A": "Python only",
+      "B": "HDL (Verilog/VHDL)",
+      "C": "HTML",
+      "D": "SQL"
+    },
+    "answer": "B",
+    "explanation": "FPGA programming HDL वापरून होते."
+  },
+
+  {
+    "id": 49,
+    "question": "AWS Accelerated instances चा वापर autonomous vehicles research मध्ये का होतो?",
+    "options": {
+      "A": "Backup",
+      "B": "Sensor data processing",
+      "C": "Email",
+      "D": "Billing"
+    },
+    "answer": "B",
+    "explanation": "Autonomous vehicles मध्ये heavy sensor data processing लागते."
+  },
+
+  {
+    "id": 50,
+    "question": "GPU instances वापरताना मुख्य disadvantage काय आहे?",
+    "options": {
+      "A": "Low performance",
+      "B": "High cost",
+      "C": "No scalability",
+      "D": "Limited OS support"
+    },
+    "answer": "B",
+    "explanation": "GPU instances expensive असतात."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

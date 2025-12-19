@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>EC2 MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "AWS EC2 म्हणजे काय?",
+    "options": {
+      "A": "Serverless database service",
+      "B": "Virtual server in the cloud",
+      "C": "Object storage service",
+      "D": "Monitoring service"
+    },
+    "answer": "B",
+    "explanation": "EC2 (Elastic Compute Cloud) हे cloud मध्ये virtual servers provide करते."
+  },
+  {
+    "id": 2,
+    "question": "EC2 instance launch करताना कोणती गोष्ट mandatory आहे?",
+    "options": {
+      "A": "IAM Role",
+      "B": "Key Pair",
+      "C": "Load Balancer",
+      "D": "Auto Scaling Group"
+    },
+    "answer": "B",
+    "explanation": "Linux/Windows EC2 instance access साठी Key Pair आवश्यक असते."
+  },
+  {
+    "id": 3,
+    "question": "EC2 मध्ये AMI म्हणजे काय?",
+    "options": {
+      "A": "Auto Monitoring Instance",
+      "B": "Amazon Machine Image",
+      "C": "Application Migration Interface",
+      "D": "Advanced Machine Instance"
+    },
+    "answer": "B",
+    "explanation": "AMI म्हणजे EC2 instance launch करण्यासाठी template."
+  },
+  {
+    "id": 4,
+    "question": "EC2 pricing model कोणता आहे?",
+    "options": {
+      "A": "Pay per request",
+      "B": "Pay per user",
+      "C": "Pay as you go",
+      "D": "Fixed monthly only"
+    },
+    "answer": "C",
+    "explanation": "EC2 मध्ये वापरलेल्या resources प्रमाणे पैसे द्यावे लागतात."
+  },
+  {
+    "id": 5,
+    "question": "Which EC2 instance type is best for compute-intensive workloads?",
+    "options": {
+      "A": "T series",
+      "B": "M series",
+      "C": "C series",
+      "D": "R series"
+    },
+    "answer": "C",
+    "explanation": "C series instances compute-optimized असतात."
+  },
+  {
+    "id": 6,
+    "question": "EC2 मध्ये Security Group म्हणजे काय?",
+    "options": {
+      "A": "Virtual firewall",
+      "B": "Physical firewall",
+      "C": "User group",
+      "D": "Storage group"
+    },
+    "answer": "A",
+    "explanation": "Security Group हे EC2 साठी virtual firewall आहे."
+  },
+  {
+    "id": 7,
+    "question": "EC2 instance कोणत्या network मध्ये launch केली जाते?",
+    "options": {
+      "A": "CloudFront",
+      "B": "VPC",
+      "C": "Route 53",
+      "D": "S3"
+    },
+    "answer": "B",
+    "explanation": "EC2 instance VPC (Virtual Private Cloud) मध्ये असते."
+  },
+  {
+    "id": 8,
+    "question": "Which storage is used as root volume for EC2?",
+    "options": {
+      "A": "S3",
+      "B": "EFS",
+      "C": "EBS",
+      "D": "Glacier"
+    },
+    "answer": "C",
+    "explanation": "EC2 root volume साठी EBS वापरले जाते."
+  },
+  {
+    "id": 9,
+    "question": "EC2 Auto Scaling चा मुख्य फायदा काय आहे?",
+    "options": {
+      "A": "Manual scaling",
+      "B": "Automatic increase/decrease instances",
+      "C": "Free instances",
+      "D": "Unlimited storage"
+    },
+    "answer": "B",
+    "explanation": "Auto Scaling workload नुसार instances adjust करते."
+  },
+  {
+    "id": 10,
+    "question": "Which EC2 pricing option is cheapest for fault-tolerant workloads?",
+    "options": {
+      "A": "On-Demand",
+      "B": "Reserved",
+      "C": "Spot",
+      "D": "Dedicated"
+    },
+    "answer": "C",
+    "explanation": "Spot instances खूप स्वस्त असतात पण interrupt होऊ शकतात."
+  },
+  {
+    "id": 11,
+    "question": "EC2 instance stop केल्यावर काय होते?",
+    "options": {
+      "A": "Data delete होते",
+      "B": "Instance terminate होते",
+      "C": "Instance बंद होते पण data safe राहते",
+      "D": "AMI delete होते"
+    },
+    "answer": "C",
+    "explanation": "Stop केल्यावर instance बंद होते पण EBS data सुरक्षित राहतो."
+  },
+  {
+    "id": 12,
+    "question": "Which EC2 instance family is memory optimized?",
+    "options": {
+      "A": "C",
+      "B": "R",
+      "C": "T",
+      "D": "I"
+    },
+    "answer": "B",
+    "explanation": "R series instances memory-intensive workloads साठी असतात."
+  },
+  {
+    "id": 13,
+    "question": "EC2 instance ला static public IP देण्यासाठी काय वापरतात?",
+    "options": {
+      "A": "Elastic IP",
+      "B": "Private IP",
+      "C": "NAT Gateway",
+      "D": "Route Table"
+    },
+    "answer": "A",
+    "explanation": "Elastic IP static public IP provide करते."
+  },
+  {
+    "id": 14,
+    "question": "Which OS can be used with EC2?",
+    "options": {
+      "A": "Linux",
+      "B": "Windows",
+      "C": "Both Linux and Windows",
+      "D": "macOS only"
+    },
+    "answer": "C",
+    "explanation": "EC2 Linux आणि Windows दोन्ही support करते."
+  },
+  {
+    "id": 15,
+    "question": "EC2 monitoring साठी कोणती AWS service वापरतात?",
+    "options": {
+      "A": "CloudTrail",
+      "B": "CloudWatch",
+      "C": "Config",
+      "D": "Inspector"
+    },
+    "answer": "B",
+    "explanation": "CloudWatch EC2 metrics आणि logs monitor करते."
+  },
+  {
+    "id": 16,
+    "question": "EC2 instance terminate केल्यावर काय होते?",
+    "options": {
+      "A": "Restart होते",
+      "B": "Temporarily stop होते",
+      "C": "Permanently delete होते",
+      "D": "Snapshot create होते"
+    },
+    "answer": "C",
+    "explanation": "Terminate केल्यावर instance permanently delete होते."
+  },
+  {
+    "id": 17,
+    "question": "Which EC2 feature improves availability?",
+    "options": {
+      "A": "Single AZ",
+      "B": "Multiple Availability Zones",
+      "C": "Single Region",
+      "D": "Single Instance"
+    },
+    "answer": "B",
+    "explanation": "Multiple AZ वापरल्याने high availability मिळते."
+  },
+  {
+    "id": 18,
+    "question": "EC2 Dedicated Host कशासाठी वापरतात?",
+    "options": {
+      "A": "Free tier",
+      "B": "Shared hardware",
+      "C": "Bring your own license",
+      "D": "Temporary workloads"
+    },
+    "answer": "C",
+    "explanation": "Dedicated Host license compliance साठी वापरतात."
+  },
+  {
+    "id": 19,
+    "question": "Which protocol is used to connect to Linux EC2?",
+    "options": {
+      "A": "RDP",
+      "B": "FTP",
+      "C": "SSH",
+      "D": "HTTP"
+    },
+    "answer": "C",
+    "explanation": "Linux EC2 साठी SSH वापरतात."
+  },
+  {
+    "id": 20,
+    "question": "Which protocol is used to connect to Windows EC2?",
+    "options": {
+      "A": "SSH",
+      "B": "RDP",
+      "C": "HTTPS",
+      "D": "SFTP"
+    },
+    "answer": "B",
+    "explanation": "Windows EC2 साठी RDP वापरले जाते."
+  },
+  {
+    "id": 21,
+    "question": "EC2 instance ला access control कोण manage करते?",
+    "options": {
+      "A": "IAM",
+      "B": "S3",
+      "C": "Route 53",
+      "D": "CloudFront"
+    },
+    "answer": "A",
+    "explanation": "IAM users, roles आणि permissions manage करते."
+  },
+  {
+    "id": 22,
+    "question": "EC2 burstable performance instances कोणते?",
+    "options": {
+      "A": "C series",
+      "B": "R series",
+      "C": "T series",
+      "D": "P series"
+    },
+    "answer": "C",
+    "explanation": "T series burstable performance provide करते."
+  },
+  {
+    "id": 23,
+    "question": "EC2 Snapshot कुठे store होतो?",
+    "options": {
+      "A": "EBS",
+      "B": "S3",
+      "C": "EFS",
+      "D": "Instance store"
+    },
+    "answer": "B",
+    "explanation": "EBS snapshots internally S3 मध्ये store होतात."
+  },
+  {
+    "id": 24,
+    "question": "EC2 instance store volume कसा असतो?",
+    "options": {
+      "A": "Persistent",
+      "B": "Temporary",
+      "C": "Encrypted by default",
+      "D": "Unlimited"
+    },
+    "answer": "B",
+    "explanation": "Instance store volume temporary असतो."
+  },
+  {
+    "id": 25,
+    "question": "Which AWS service helps distribute traffic to EC2?",
+    "options": {
+      "A": "Auto Scaling",
+      "B": "Elastic Load Balancer",
+      "C": "CloudWatch",
+      "D": "IAM"
+    },
+    "answer": "B",
+    "explanation": "Elastic Load Balancer EC2 instances मध्ये traffic distribute करते."
+  },
+   {
+    "id": 26,
+    "question": "EC2 मध्ये Placement Group कशासाठी वापरतात?",
+    "options": {
+      "A": "High latency workloads",
+      "B": "Low latency आणि high performance",
+      "C": "Low cost storage",
+      "D": "Backup management"
+    },
+    "answer": "B",
+    "explanation": "Placement Groups instances एकमेकांच्या जवळ ठेवून low latency देतात."
+  },
+  {
+    "id": 27,
+    "question": "Which EC2 instance type is best for storage-intensive workloads?",
+    "options": {
+      "A": "C series",
+      "B": "R series",
+      "C": "I series",
+      "D": "T series"
+    },
+    "answer": "C",
+    "explanation": "I series instances storage-optimized असतात."
+  },
+  {
+    "id": 28,
+    "question": "EC2 मध्ये User Data script कधी execute होते?",
+    "options": {
+      "A": "Every reboot",
+      "B": "Only first launch",
+      "C": "On shutdown",
+      "D": "Manually"
+    },
+    "answer": "B",
+    "explanation": "User Data script instance च्या पहिल्या launch वेळी execute होते."
+  },
+  {
+    "id": 29,
+    "question": "EC2 मध्ये IPv6 support आहे का?",
+    "options": {
+      "A": "नाही",
+      "B": "फक्त Windows साठी",
+      "C": "होय",
+      "D": "फक्त Linux साठी"
+    },
+    "answer": "C",
+    "explanation": "EC2 IPv4 आणि IPv6 दोन्ही support करते."
+  },
+  {
+    "id": 30,
+    "question": "EC2 मध्ये Elastic Network Interface (ENI) म्हणजे काय?",
+    "options": {
+      "A": "Storage device",
+      "B": "Virtual network card",
+      "C": "Load balancer",
+      "D": "Firewall"
+    },
+    "answer": "B",
+    "explanation": "ENI हे EC2 साठी virtual network interface आहे."
+  },
+  {
+    "id": 31,
+    "question": "EC2 मध्ये instance reboot केल्यावर काय बदलत नाही?",
+    "options": {
+      "A": "Private IP",
+      "B": "Instance ID",
+      "C": "Public IP",
+      "D": "Operating System"
+    },
+    "answer": "A",
+    "explanation": "Reboot केल्यावर private IP बदलत नाही."
+  },
+  {
+    "id": 32,
+    "question": "Which EC2 pricing option is best for long-term predictable workloads?",
+    "options": {
+      "A": "On-Demand",
+      "B": "Spot",
+      "C": "Reserved Instances",
+      "D": "Dedicated Hosts"
+    },
+    "answer": "C",
+    "explanation": "Reserved Instances long-term वापरासाठी स्वस्त पडतात."
+  },
+  {
+    "id": 33,
+    "question": "EC2 मध्ये capacity reserve कशासाठी वापरतात?",
+    "options": {
+      "A": "Storage reservation",
+      "B": "Guaranteed compute capacity",
+      "C": "Free instances",
+      "D": "Backup purpose"
+    },
+    "answer": "B",
+    "explanation": "Capacity Reservation compute capacity reserve करून ठेवते."
+  },
+  {
+    "id": 34,
+    "question": "Which EC2 feature helps with fault tolerance?",
+    "options": {
+      "A": "Single instance",
+      "B": "Elastic IP",
+      "C": "Auto Scaling",
+      "D": "Key Pair"
+    },
+    "answer": "C",
+    "explanation": "Auto Scaling failure झाल्यास नवीन instances launch करते."
+  },
+  {
+    "id": 35,
+    "question": "EC2 instance metadata कशासाठी वापरतात?",
+    "options": {
+      "A": "Billing",
+      "B": "Instance information access",
+      "C": "Monitoring",
+      "D": "Backup"
+    },
+    "answer": "B",
+    "explanation": "Metadata मधून instance related माहिती मिळते."
+  },
+  {
+    "id": 36,
+    "question": "Which EC2 instance family is GPU-based?",
+    "options": {
+      "A": "P series",
+      "B": "T series",
+      "C": "M series",
+      "D": "R series"
+    },
+    "answer": "A",
+    "explanation": "P series GPU workloads साठी वापरतात."
+  },
+  {
+    "id": 37,
+    "question": "EC2 मध्ये Hibernation feature कशासाठी आहे?",
+    "options": {
+      "A": "Terminate instance",
+      "B": "Save RAM state to disk",
+      "C": "Restart instance",
+      "D": "Backup AMI"
+    },
+    "answer": "B",
+    "explanation": "Hibernation RAM state save करून instance पुन्हा resume करते."
+  },
+  {
+    "id": 38,
+    "question": "Which EC2 service provides DNS-based traffic routing?",
+    "options": {
+      "A": "CloudFront",
+      "B": "Route 53",
+      "C": "ELB",
+      "D": "VPC"
+    },
+    "answer": "B",
+    "explanation": "Route 53 DNS-based routing provide करते."
+  },
+  {
+    "id": 39,
+    "question": "EC2 मध्ये launch template कशासाठी वापरतात?",
+    "options": {
+      "A": "Backup",
+      "B": "Instance configuration reuse",
+      "C": "Monitoring",
+      "D": "Billing"
+    },
+    "answer": "B",
+    "explanation": "Launch Template वापरून instance configuration reuse करता येते."
+  },
+  {
+    "id": 40,
+    "question": "EC2 मध्ये which storage is shared across instances?",
+    "options": {
+      "A": "EBS",
+      "B": "Instance Store",
+      "C": "EFS",
+      "D": "Local disk"
+    },
+    "answer": "C",
+    "explanation": "EFS multiple EC2 instances मध्ये shared असते."
+  },
+  {
+    "id": 41,
+    "question": "EC2 मध्ये enhanced networking कशासाठी वापरतात?",
+    "options": {
+      "A": "High latency",
+      "B": "High network performance",
+      "C": "Low storage cost",
+      "D": "Security"
+    },
+    "answer": "B",
+    "explanation": "Enhanced networking high throughput आणि low latency देते."
+  },
+  {
+    "id": 42,
+    "question": "EC2 मध्ये which component controls inbound and outbound traffic?",
+    "options": {
+      "A": "IAM",
+      "B": "Security Group",
+      "C": "AMI",
+      "D": "Snapshot"
+    },
+    "answer": "B",
+    "explanation": "Security Group traffic control करते."
+  },
+  {
+    "id": 43,
+    "question": "EC2 मध्ये Network ACL कसे काम करते?",
+    "options": {
+      "A": "Instance level",
+      "B": "Subnet level",
+      "C": "User level",
+      "D": "Region level"
+    },
+    "answer": "B",
+    "explanation": "Network ACL subnet level वर काम करते."
+  },
+  {
+    "id": 44,
+    "question": "Which EC2 feature allows horizontal scaling?",
+    "options": {
+      "A": "Vertical scaling",
+      "B": "Auto Scaling Group",
+      "C": "Snapshot",
+      "D": "Dedicated Host"
+    },
+    "answer": "B",
+    "explanation": "Auto Scaling Group horizontal scaling provide करते."
+  },
+  {
+    "id": 45,
+    "question": "EC2 मध्ये which log helps track API calls?",
+    "options": {
+      "A": "CloudWatch Logs",
+      "B": "VPC Flow Logs",
+      "C": "CloudTrail",
+      "D": "Config"
+    },
+    "answer": "C",
+    "explanation": "CloudTrail API calls track करते."
+  },
+  {
+    "id": 46,
+    "question": "EC2 instance ला multiple security groups attach करता येतात का?",
+    "options": {
+      "A": "नाही",
+      "B": "फक्त एक",
+      "C": "होय",
+      "D": "फक्त default"
+    },
+    "answer": "C",
+    "explanation": "EC2 instance ला multiple security groups attach करता येतात."
+  },
+  {
+    "id": 47,
+    "question": "EC2 मध्ये which feature helps save cost by stopping unused instances?",
+    "options": {
+      "A": "Auto Scaling",
+      "B": "Scheduled actions",
+      "C": "Elastic IP",
+      "D": "Placement Group"
+    },
+    "answer": "B",
+    "explanation": "Scheduled actions वापरून instances ठराविक वेळेला stop/start करता येतात."
+  },
+  {
+    "id": 48,
+    "question": "EC2 मध्ये which instance type is general purpose?",
+    "options": {
+      "A": "M series",
+      "B": "C series",
+      "C": "R series",
+      "D": "P series"
+    },
+    "answer": "A",
+    "explanation": "M series instances general purpose workloads साठी वापरतात."
+  },
+  {
+    "id": 49,
+    "question": "EC2 मध्ये which feature helps with disaster recovery?",
+    "options": {
+      "A": "Snapshots",
+      "B": "Key Pair",
+      "C": "Security Group",
+      "D": "ENI"
+    },
+    "answer": "A",
+    "explanation": "Snapshots वापरून data recover करता येतो."
+  },
+  {
+    "id": 50,
+    "question": "EC2 मध्ये which service encrypts data at rest for EBS by default?",
+    "options": {
+      "A": "IAM",
+      "B": "KMS",
+      "C": "CloudTrail",
+      "D": "Inspector"
+    },
+    "answer": "B",
+    "explanation": "EBS encryption साठी AWS KMS वापरले जाते."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

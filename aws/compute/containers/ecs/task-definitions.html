@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>ECS Task Defifinions MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "ECS Task Definition म्हणजे काय?",
+    "options": {
+      "A": "A template that describes how Docker containers should run in ECS",
+      "B": "A running container instance",
+      "C": "A type of EC2 instance",
+      "D": "A load balancer configuration"
+    },
+    "answer": "A",
+    "explanation": "Task Definition मध्ये container image, CPU, memory, networking, environment variables define केलेले असतात."
+  },
+  {
+    "id": 2,
+    "question": "ECS Task Definition मध्ये किती प्रकारचे container definitions असू शकतात?",
+    "options": {
+      "A": "1",
+      "B": "1 to 10",
+      "C": "1 to 100",
+      "D": "Unlimited"
+    },
+    "answer": "D",
+    "explanation": "ECS allows multiple container definitions per task; practically unlimited subject to AWS limits."
+  },
+  {
+    "id": 3,
+    "question": "ECS Task Definition मध्ये CPU आणि memory कसे define करतात?",
+    "options": {
+      "A": "As container-level or task-level requirements",
+      "B": "Only for EC2 instances",
+      "C": "Using IAM roles",
+      "D": "Automatically detected"
+    },
+    "answer": "A",
+    "explanation": "CPU आणि memory container-specific किंवा task-wide define करता येतात."
+  },
+  {
+    "id": 4,
+    "question": "ECS Task Definition मध्ये environment variables कशासाठी वापरतात?",
+    "options": {
+      "A": "Container configuration dynamically provide करण्यासाठी",
+      "B": "Billing purposes",
+      "C": "VPC routing",
+      "D": "CloudWatch alarms"
+    },
+    "answer": "A",
+    "explanation": "Environment variables container runtime behavior control करण्यासाठी वापरतात."
+  },
+  {
+    "id": 5,
+    "question": "ECS Task Definition मध्ये image कशी specify करतात?",
+    "options": {
+      "A": "Docker image URI वापरून",
+      "B": "Only EC2 AMI",
+      "C": "Manual copy",
+      "D": "CloudWatch metrics"
+    },
+    "answer": "A",
+    "explanation": "Docker image URI (ECR या public Docker Hub) define करून container run करतात."
+  },
+  {
+    "id": 6,
+    "question": "ECS Task Definition मध्ये port mappings का वापरतात?",
+    "options": {
+      "A": "Container port आणि host port connect करण्यासाठी",
+      "B": "Billing reports",
+      "C": "VPC peering",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Port mapping container traffic host किंवा ENI वर route करण्यासाठी वापरतात."
+  },
+  {
+    "id": 7,
+    "question": "ECS Task Definition मध्ये volumes कशासाठी define करतात?",
+    "options": {
+      "A": "Container persistent storage provide करण्यासाठी",
+      "B": "Only temporary cache",
+      "C": "IAM roles",
+      "D": "CloudWatch metrics"
+    },
+    "answer": "A",
+    "explanation": "Volumes container मध्ये data persist ठेवण्यासाठी configure केले जातात."
+  },
+  {
+    "id": 8,
+    "question": "ECS Task Definition revision म्हणजे काय?",
+    "options": {
+      "A": "Each update/version of a task definition",
+      "B": "EC2 instance type",
+      "C": "Service discovery record",
+      "D": "Load balancer config"
+    },
+    "answer": "A",
+    "explanation": "Task Definition update केल्यावर AWS automatically revision create करते."
+  },
+  {
+    "id": 9,
+    "question": "ECS Task Definition मध्ये IAM roles का assign करतात?",
+    "options": {
+      "A": "Container AWS resources access control करण्यासाठी",
+      "B": "Billing tracking",
+      "C": "DNS resolution",
+      "D": "VPC routing"
+    },
+    "answer": "A",
+    "explanation": "Task role containers AWS API access करण्यासाठी necessary आहे."
+  },
+  {
+    "id": 10,
+    "question": "ECS Task Definition मध्ये logging configuration का आवश्यक आहे?",
+    "options": {
+      "A": "Container logs centrally capture करण्यासाठी",
+      "B": "Billing purposes",
+      "C": "DNS resolution",
+      "D": "IAM authentication"
+    },
+    "answer": "A",
+    "explanation": "CloudWatch Logs किंवा FireLens logging configure करून logs capture करता येतात."
+  },
+  {
+    "id": 11,
+    "question": "ECS Task Definition मध्ये network mode कोणते types आहेत?",
+    "options": {
+      "A": "bridge, host, awsvpc, none",
+      "B": "public, private only",
+      "C": "VPC, subnet",
+      "D": "Static, dynamic"
+    },
+    "answer": "A",
+    "explanation": "ECS bridge, host, awsvpc, none network modes support करते."
+  },
+  {
+    "id": 12,
+    "question": "ECS Task Definition मध्ये GPU support कसा enable करतात?",
+    "options": {
+      "A": "Using resourceRequirements in container definition",
+      "B": "Only EC2 instance selection",
+      "C": "Environment variable only",
+      "D": "Not supported"
+    },
+    "answer": "A",
+    "explanation": "GPU resource container definition मध्ये specify करता येतो."
+  },
+  {
+    "id": 13,
+    "question": "ECS Task Definition मध्ये entryPoint आणि command का define करतात?",
+    "options": {
+      "A": "Container startup behavior customize करण्यासाठी",
+      "B": "Billing tracking",
+      "C": "VPC routing",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "EntryPoint आणि command container run time customization control करतात."
+  },
+  {
+    "id": 14,
+    "question": "ECS Task Definition मध्ये secrets कशासाठी वापरतात?",
+    "options": {
+      "A": "Sensitive data like DB credentials securely inject करण्यासाठी",
+      "B": "Logging only",
+      "C": "Port mapping",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Secrets Manager किंवा SSM Parameter Store वापरून sensitive values inject करतात."
+  },
+  {
+    "id": 15,
+    "question": "ECS Task Definition मध्ये health check का configure करतात?",
+    "options": {
+      "A": "Container liveness आणि readiness monitor करण्यासाठी",
+      "B": "Billing purposes",
+      "C": "VPC routing",
+      "D": "IAM permissions"
+    },
+    "answer": "A",
+    "explanation": "Health checks containers properly running आहेत की नाही monitor करतात."
+  },
+  {
+    "id": 16,
+    "question": "ECS Task Definition update केल्यास?",
+    "options": {
+      "A": "New revision create होते",
+      "B": "Existing tasks automatically update होतात",
+      "C": "ALB fail होतो",
+      "D": "Nothing changes"
+    },
+    "answer": "A",
+    "explanation": "Existing tasks run old revision; only new tasks use updated revision."
+  },
+  {
+    "id": 17,
+    "question": "ECS Task Definition मध्ये ephemeral storage कशासाठी configure करतात?",
+    "options": {
+      "A": "Temporary container storage provide करण्यासाठी",
+      "B": "Billing",
+      "C": "DNS",
+      "D": "VPC route table"
+    },
+    "answer": "A",
+    "explanation": "Ephemeral storage short-lived container data साठी configure करता येतो."
+  },
+  {
+    "id": 18,
+    "question": "ECS Task Definition मध्ये logging driver कोणते असू शकतात?",
+    "options": {
+      "A": "awslogs, fluentd, json-file, syslog, journald",
+      "B": "Only awslogs",
+      "C": "Only CloudWatch",
+      "D": "S3 only"
+    },
+    "answer": "A",
+    "explanation": "AWS ECS अनेक प्रकारचे logging drivers support करते."
+  },
+  {
+    "id": 19,
+    "question": "ECS Task Definition मध्ये placement constraints का specify करतात?",
+    "options": {
+      "A": "Tasks specific instances किंवा availability zones वर restrict करण्यासाठी",
+      "B": "Billing purposes",
+      "C": "IAM roles",
+      "D": "CloudWatch"
+    },
+    "answer": "A",
+    "explanation": "Placement constraints tasks placement flexible किंवा restrictive बनवतात."
+  },
+  {
+    "id": 20,
+    "question": "ECS Task Definition मध्ये task-level CPU आणि memory required का असते?",
+    "options": {
+      "A": "Task scheduler resource allocation manage करण्यासाठी",
+      "B": "IAM roles",
+      "C": "DNS resolution",
+      "D": "Logging only"
+    },
+    "answer": "A",
+    "explanation": "Scheduler allocate resources to ensure task runs successfully."
+  },
+    {
+    "id": 21,
+    "question": "ECS Task Definition मध्ये readonlyRootFilesystem का वापरतात?",
+    "options": {
+      "A": "Security enhance करण्यासाठी",
+      "B": "Billing purposes",
+      "C": "VPC routing",
+      "D": "CloudWatch logs"
+    },
+    "answer": "A",
+    "explanation": "Readonly root filesystem malicious modifications पासून container protect करते."
+  },
+  {
+    "id": 22,
+    "question": "ECS Task Definition मध्ये ulimits का configure करतात?",
+    "options": {
+      "A": "Resource usage limits set करण्यासाठी",
+      "B": "Billing purposes",
+      "C": "DNS resolution",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "ulimits processes memory किंवा file descriptors limits control करतात."
+  },
+  {
+    "id": 23,
+    "question": "ECS Task Definition मध्ये dependsOn का वापरतात?",
+    "options": {
+      "A": "Container startup order define करण्यासाठी",
+      "B": "Billing",
+      "C": "VPC routing",
+      "D": "CloudWatch"
+    },
+    "answer": "A",
+    "explanation": "dependsOn container dependencies control करते."
+  },
+  {
+    "id": 24,
+    "question": "ECS Task Definition मध्ये extraHosts का define करतात?",
+    "options": {
+      "A": "Custom host-to-IP mappings configure करण्यासाठी",
+      "B": "Billing",
+      "C": "DNS only",
+      "D": "VPC route tables"
+    },
+    "answer": "A",
+    "explanation": "Extra hosts container में hostnames define करण्यासाठी वापरतात."
+  },
+  {
+    "id": 25,
+    "question": "ECS Task Definition मध्ये systemControls का configure करतात?",
+    "options": {
+      "A": "Linux kernel parameters adjust करण्यासाठी",
+      "B": "Billing",
+      "C": "VPC routing",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "System controls container level kernel parameters modify करण्यासाठी वापरतात."
+  },
+  {
+    "id": 26,
+    "question": "ECS Task Definition मध्ये logConfiguration का आवश्यक आहे?",
+    "options": {
+      "A": "Centralized logging enable करण्यासाठी",
+      "B": "Billing purposes",
+      "C": "DNS resolution",
+      "D": "VPC peering"
+    },
+    "answer": "A",
+    "explanation": "Log configuration enables sending logs to CloudWatch या अन्य log drivers."
+  },
+  {
+    "id": 27,
+    "question": "ECS Task Definition मध्ये ephemeralStorage कशासाठी वापरतात?",
+    "options": {
+      "A": "Short-lived container data store करण्यासाठी",
+      "B": "IAM permissions",
+      "C": "DNS only",
+      "D": "Billing"
+    },
+    "answer": "A",
+    "explanation": "Ephemeral storage temporary container storage provide करते."
+  },
+  {
+    "id": 28,
+    "question": "ECS Task Definition मध्ये containerHealthCheck का configure करतात?",
+    "options": {
+      "A": "Container alive आहे की नाही monitor करण्यासाठी",
+      "B": "Billing purposes",
+      "C": "DNS resolution",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Health check container liveness आणि readiness track करतो."
+  },
+  {
+    "id": 29,
+    "question": "ECS Task Definition मध्ये firelensConfiguration का वापरतात?",
+    "options": {
+      "A": "Advanced logging options configure करण्यासाठी",
+      "B": "Billing purposes",
+      "C": "DNS only",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "FireLens log router enable करते जे complex logging pipelines create करू शकतात."
+  },
+  {
+    "id": 30,
+    "question": "ECS Task Definition मध्ये pidMode का define करतात?",
+    "options": {
+      "A": "Container process namespace control करण्यासाठी",
+      "B": "Billing",
+      "C": "VPC routing",
+      "D": "CloudWatch only"
+    },
+    "answer": "A",
+    "explanation": "PID mode container process sharing किंवा isolation control करते."
+  },
+  {
+    "id": 31,
+    "question": "ECS Task Definition मध्ये networkBindings का वापरतात?",
+    "options": {
+      "A": "Container traffic host ports connect करण्यासाठी",
+      "B": "Billing purposes",
+      "C": "IAM roles",
+      "D": "CloudWatch logs"
+    },
+    "answer": "A",
+    "explanation": "Network bindings container-host port mapping enable करतात."
+  },
+  {
+    "id": 32,
+    "question": "ECS Task Definition मध्ये dockerLabels का define करतात?",
+    "options": {
+      "A": "Metadata tags provide करण्यासाठी",
+      "B": "Billing",
+      "C": "DNS resolution",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Docker labels metadata म्हणून use करून search, categorize, या tracking facilitate करतात."
+  },
+  {
+    "id": 33,
+    "question": "ECS Task Definition मध्ये repositoryCredentials का configure करतात?",
+    "options": {
+      "A": "Private registry authentication provide करण्यासाठी",
+      "B": "Billing purposes",
+      "C": "VPC routing",
+      "D": "CloudWatch logs"
+    },
+    "answer": "A",
+    "explanation": "Private ECR किंवा Docker registry access करायला credentials specify करतात."
+  },
+  {
+    "id": 34,
+    "question": "ECS Task Definition मध्ये taskRoleArn का आवश्यक आहे?",
+    "options": {
+      "A": "Containers AWS resources access करण्यासाठी",
+      "B": "Billing",
+      "C": "DNS only",
+      "D": "ALB integration"
+    },
+    "answer": "A",
+    "explanation": "Task IAM role containers API access enable करतो."
+  },
+  {
+    "id": 35,
+    "question": "ECS Task Definition मध्ये executionRoleArn का configure करतात?",
+    "options": {
+      "A": "ECS agent container pull, logging and secrets access करता येतो",
+      "B": "Billing",
+      "C": "VPC routing",
+      "D": "DNS only"
+    },
+    "answer": "A",
+    "explanation": "Execution role container runtime operations like pulling images या logging access enable करते."
+  },
+  {
+    "id": 36,
+    "question": "ECS Task Definition मध्ये placementConstraints का वापरतात?",
+    "options": {
+      "A": "Tasks specific instance/zone वर run करण्यासाठी",
+      "B": "Billing",
+      "C": "DNS only",
+      "D": "CloudWatch logs"
+    },
+    "answer": "A",
+    "explanation": "Constraints tasks placement define करतात."
+  },
+  {
+    "id": 37,
+    "question": "ECS Task Definition मध्ये ulimits कसे define करतात?",
+    "options": {
+      "A": "Soft आणि hard limits specify करून",
+      "B": "Billing",
+      "C": "VPC routing",
+      "D": "CloudWatch"
+    },
+    "answer": "A",
+    "explanation": "ULimits container process resource limits set करतात."
+  },
+  {
+    "id": 38,
+    "question": "ECS Task Definition मध्ये taskPlacementStrategies का configure करतात?",
+    "options": {
+      "A": "Task distribution optimization साठी",
+      "B": "Billing",
+      "C": "DNS only",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Strategies tasks evenly distribute करण्यासाठी किंवा custom criteria follow करतात."
+  },
+  {
+    "id": 39,
+    "question": "ECS Task Definition मध्ये ephemeralStorage size maximum किती असू शकते?",
+    "options": {
+      "A": "200 GiB",
+      "B": "50 GiB",
+      "C": "Unlimited",
+      "D": "Depends on EC2 instance"
+    },
+    "answer": "A",
+    "explanation": "ECS ephemeral storage default 20 GiB, max up to 200 GiB define करता येतो."
+  },
+  {
+    "id": 40,
+    "question": "ECS Task Definition मध्ये init containers का configure करतात?",
+    "options": {
+      "A": "Primary container start होण्यापूर्वी pre-processing tasks execute करण्यासाठी",
+      "B": "Billing",
+      "C": "VPC routing",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Init containers dependent tasks या configuration steps execute करतात."
+  },
+  {
+    "id": 41,
+    "question": "ECS Task Definition मध्ये enableExecuteCommand का configure करतात?",
+    "options": {
+      "A": "Container shell commands remotely execute करण्यासाठी",
+      "B": "Billing",
+      "C": "DNS only",
+      "D": "VPC peering"
+    },
+    "answer": "A",
+    "explanation": "Enable execute command container debugging आणि troubleshooting साठी."
+  },
+  {
+    "id": 42,
+    "question": "ECS Task Definition मध्ये proxyConfiguration का वापरतात?",
+    "options": {
+      "A": "App Mesh integration enable करण्यासाठी",
+      "B": "Billing",
+      "C": "DNS only",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Proxy configuration App Mesh compatible container traffic redirect करतो."
+  },
+  {
+    "id": 43,
+    "question": "ECS Task Definition मध्ये container dependencies का configure करतात?",
+    "options": {
+      "A": "Container start order ensure करण्यासाठी",
+      "B": "Billing",
+      "C": "VPC routing",
+      "D": "CloudWatch"
+    },
+    "answer": "A",
+    "explanation": "DependsOn fields containers startup sequence define करतात."
+  },
+  {
+    "id": 44,
+    "question": "ECS Task Definition मध्ये logging driver बदलल्यास?",
+    "options": {
+      "A": "Existing tasks unaffected, new tasks updated revision use करतात",
+      "B": "Automatically all tasks update होतात",
+      "C": "Service fails",
+      "D": "CloudWatch alert triggers"
+    },
+    "answer": "A",
+    "explanation": "Task Definition revision update नंतर new tasks updated config use करतात."
+  },
+  {
+    "id": 45,
+    "question": "ECS Task Definition मध्ये networkMode 'awsvpc' कधी वापरतात?",
+    "options": {
+      "A": "Task each container को dedicated ENI assign करण्यासाठी",
+      "B": "Billing",
+      "C": "DNS only",
+      "D": "CloudWatch only"
+    },
+    "answer": "A",
+    "explanation": "awsvpc mode containers को unique private IP assign करते."
+  },
+  {
+    "id": 46,
+    "question": "ECS Task Definition मध्ये resourceRequirements का configure करतात?",
+    "options": {
+      "A": "CPU, memory, GPU requirements containers define करण्यासाठी",
+      "B": "Billing",
+      "C": "DNS only",
+      "D": "VPC routing"
+    },
+    "answer": "A",
+    "explanation": "Resource requirements container scheduling आणि allocation control करतात."
+  },
+  {
+    "id": 47,
+    "question": "ECS Task Definition मध्ये healthCheck parameters define केल्यास?",
+    "options": {
+      "A": "Container status monitor करण्यास scheduler facilitate होते",
+      "B": "Billing",
+      "C": "DNS only",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Scheduler unhealthy containers stop किंवा restart करतो."
+  },
+  {
+    "id": 48,
+    "question": "ECS Task Definition मध्ये environmentFile का configure करतात?",
+    "options": {
+      "A": "Environment variables centralized store आणि inject करण्यासाठी",
+      "B": "Billing",
+      "C": "DNS only",
+      "D": "CloudWatch only"
+    },
+    "answer": "A",
+    "explanation": "Env file path task definition मध्ये provide करून variables inject करता येतात."
+  },
+  {
+    "id": 49,
+    "question": "ECS Task Definition मध्ये imagePullPolicy का configure करतात?",
+    "options": {
+      "A": "Image always, never किंवा ifNotPresent pull policy control करण्यासाठी",
+      "B": "Billing",
+      "C": "DNS only",
+      "D": "VPC routing"
+    },
+    "answer": "A",
+    "explanation": "Image pull behavior define करण्यासाठी imagePullPolicy set करतात."
+  },
+  {
+    "id": 50,
+    "question": "ECS Task Definition मध्ये task launch करण्यासाठी revision किती महत्वाचे आहे?",
+    "options": {
+      "A": "Task run करण्यासाठी specific revision use करतो",
+      "B": "Billing",
+      "C": "DNS only",
+      "D": "IAM roles"
+    },
+    "answer": "A",
+    "explanation": "Revision uniquely identifies task definition version that ECS scheduler use करतो."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

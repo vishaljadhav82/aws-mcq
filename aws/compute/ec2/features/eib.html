@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Image Builder MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "EC2 Image Builder म्हणजे काय?",
+    "options": {
+      "A": "Monitoring service",
+      "B": "Automated VM image creation service",
+      "C": "Load balancing service",
+      "D": "Backup service"
+    },
+    "answer": "B",
+    "explanation": "EC2 Image Builder ही automated आणि managed image creation service आहे."
+  },
+  {
+    "id": 2,
+    "question": "EC2 Image Builder चा मुख्य उद्देश काय आहे?",
+    "options": {
+      "A": "Manual AMI creation",
+      "B": "Secure आणि standardized images तयार करणे",
+      "C": "Scaling",
+      "D": "Networking"
+    },
+    "answer": "B",
+    "explanation": "Image Builder सुरक्षित, consistent आणि up-to-date images तयार करतो."
+  },
+  {
+    "id": 3,
+    "question": "EC2 Image Builder कोणत्या प्रकारच्या images तयार करू शकतो?",
+    "options": {
+      "A": "Only AMI",
+      "B": "AMI आणि container images",
+      "C": "Only Docker images",
+      "D": "Snapshots only"
+    },
+    "answer": "B",
+    "explanation": "Image Builder AMI आणि container images दोन्ही support करतो."
+  },
+  {
+    "id": 4,
+    "question": "Image Builder मध्ये recipe म्हणजे काय?",
+    "options": {
+      "A": "Billing plan",
+      "B": "Image build instructions",
+      "C": "Security policy",
+      "D": "Network rule"
+    },
+    "answer": "B",
+    "explanation": "Recipe मध्ये image तयार करण्याच्या instructions असतात."
+  },
+  {
+    "id": 5,
+    "question": "Image Builder recipe मध्ये काय define केले जाते?",
+    "options": {
+      "A": "Components आणि base image",
+      "B": "VPC routing",
+      "C": "IAM users",
+      "D": "Load balancer"
+    },
+    "answer": "A",
+    "explanation": "Recipe मध्ये base image आणि components define होतात."
+  },
+  {
+    "id": 6,
+    "question": "Component म्हणजे काय?",
+    "options": {
+      "A": "Security group",
+      "B": "Script किंवा software package",
+      "C": "Subnet",
+      "D": "Snapshot"
+    },
+    "answer": "B",
+    "explanation": "Component म्हणजे install, configure किंवा test करणारी script."
+  },
+  {
+    "id": 7,
+    "question": "Image Builder मध्ये किती प्रकारचे components असतात?",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": "C",
+    "explanation": "Build, Test आणि Validate असे 3 प्रकारचे components असतात."
+  },
+  {
+    "id": 8,
+    "question": "Image Builder pipeline म्हणजे काय?",
+    "options": {
+      "A": "Manual process",
+      "B": "Automated image build workflow",
+      "C": "Network path",
+      "D": "Scaling rule"
+    },
+    "answer": "B",
+    "explanation": "Pipeline automated image build आणि distribution workflow असतो."
+  },
+  {
+    "id": 9,
+    "question": "Image Builder pipeline कधी trigger होऊ शकते?",
+    "options": {
+      "A": "Manually",
+      "B": "Schedule नुसार",
+      "C": "On-demand",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "Pipeline manually किंवा schedule नुसार trigger होऊ शकते."
+  },
+  {
+    "id": 10,
+    "question": "Image Builder base image म्हणजे काय?",
+    "options": {
+      "A": "Final image",
+      "B": "Starting OS image",
+      "C": "Backup image",
+      "D": "Encrypted image"
+    },
+    "answer": "B",
+    "explanation": "Base image म्हणजे OS चा starting point असतो."
+  },
+  {
+    "id": 11,
+    "question": "Image Builder कोणते OS support करते?",
+    "options": {
+      "A": "Only Linux",
+      "B": "Only Windows",
+      "C": "Linux आणि Windows",
+      "D": "macOS only"
+    },
+    "answer": "C",
+    "explanation": "Image Builder Linux आणि Windows दोन्ही support करतो."
+  },
+  {
+    "id": 12,
+    "question": "Image Builder security कशी enhance करते?",
+    "options": {
+      "A": "Manual patching",
+      "B": "Automated patching आणि updates",
+      "C": "Firewall only",
+      "D": "Encryption only"
+    },
+    "answer": "B",
+    "explanation": "Automated patching मुळे security सुधारते."
+  },
+  {
+    "id": 13,
+    "question": "Image Builder मध्ये infrastructure configuration कशासाठी वापरतात?",
+    "options": {
+      "A": "Billing",
+      "B": "Build environment define करण्यासाठी",
+      "C": "Monitoring",
+      "D": "Scaling"
+    },
+    "answer": "B",
+    "explanation": "Infrastructure configuration build instances define करते."
+  },
+  {
+    "id": 14,
+    "question": "Infrastructure configuration मध्ये काय define करता येते?",
+    "options": {
+      "A": "Instance type",
+      "B": "Subnet आणि security groups",
+      "C": "Key pair",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "Infrastructure config मध्ये EC2 settings define होतात."
+  },
+  {
+    "id": 15,
+    "question": "Image Builder मध्ये distribution settings कशासाठी असतात?",
+    "options": {
+      "A": "Build",
+      "B": "Test",
+      "C": "Image share आणि copy करण्यासाठी",
+      "D": "Monitoring"
+    },
+    "answer": "C",
+    "explanation": "Distribution settings image share आणि copy करण्यासाठी वापरतात."
+  },
+  {
+    "id": 16,
+    "question": "Image Builder image कुठे distribute करू शकतो?",
+    "options": {
+      "A": "Single region",
+      "B": "Multiple regions",
+      "C": "Single account",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "Images multi-region आणि multi-account distribute होऊ शकतात."
+  },
+  {
+    "id": 17,
+    "question": "Image Builder IAM role कशासाठी आवश्यक आहे?",
+    "options": {
+      "A": "Networking",
+      "B": "Permissions देण्यासाठी",
+      "C": "Scaling",
+      "D": "Billing"
+    },
+    "answer": "B",
+    "explanation": "IAM role मुळे Image Builder ला आवश्यक permissions मिळतात."
+  },
+  {
+    "id": 18,
+    "question": "Image Builder मध्ये logs कुठे store होतात?",
+    "options": {
+      "A": "EC2 only",
+      "B": "CloudWatch Logs",
+      "C": "S3",
+      "D": "B आणि C दोन्ही"
+    },
+    "answer": "D",
+    "explanation": "Logs CloudWatch Logs आणि S3 मध्ये store होतात."
+  },
+  {
+    "id": 19,
+    "question": "Image Builder cost कशावर आधारित असते?",
+    "options": {
+      "A": "Image Builder usage",
+      "B": "Underlying EC2, S3, EBS usage",
+      "C": "Flat fee",
+      "D": "IAM roles"
+    },
+    "answer": "B",
+    "explanation": "Image Builder service free आहे, EC2/EBS usage साठी charge होतो."
+  },
+  {
+    "id": 20,
+    "question": "Image Builder AMI updates कसे manage करतो?",
+    "options": {
+      "A": "Manual",
+      "B": "Automated pipelines",
+      "C": "Snapshots only",
+      "D": "Lambda"
+    },
+    "answer": "B",
+    "explanation": "Pipelines automated AMI updates करतात."
+  },
+  {
+    "id": 21,
+    "question": "Image Builder compliance कशी सुधारते?",
+    "options": {
+      "A": "Manual audits",
+      "B": "Consistent images वापरून",
+      "C": "Encryption only",
+      "D": "Firewalls"
+    },
+    "answer": "B",
+    "explanation": "Consistent images compliance सुधारतात."
+  },
+  {
+    "id": 22,
+    "question": "Image Builder मध्ये versioning कसे असते?",
+    "options": {
+      "A": "No versioning",
+      "B": "Automatic versioning",
+      "C": "Manual tags",
+      "D": "Snapshots only"
+    },
+    "answer": "B",
+    "explanation": "Recipes आणि images मध्ये automatic versioning असते."
+  },
+  {
+    "id": 23,
+    "question": "Image Builder custom scripts support करतो का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only Linux",
+      "D": "Only Windows"
+    },
+    "answer": "B",
+    "explanation": "Custom scripts components म्हणून वापरता येतात."
+  },
+  {
+    "id": 24,
+    "question": "Image Builder मध्ये testing कशासाठी वापरतात?",
+    "options": {
+      "A": "Billing",
+      "B": "Image validate करण्यासाठी",
+      "C": "Scaling",
+      "D": "Networking"
+    },
+    "answer": "B",
+    "explanation": "Testing components image validate करतात."
+  },
+  {
+    "id": 25,
+    "question": "Image Builder मध्ये failure झाल्यास काय होते?",
+    "options": {
+      "A": "Ignore",
+      "B": "Pipeline stop होते",
+      "C": "Auto retry",
+      "D": "Delete everything"
+    },
+    "answer": "B",
+    "explanation": "Failure झाल्यास pipeline fail होते."
+  },
+  {
+    "id": 26,
+    "question": "Image Builder Auto Scaling सोबत वापरता येतो का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only manually",
+      "D": "Only Lambda"
+    },
+    "answer": "B",
+    "explanation": "Image Builder AMI Auto Scaling साठी वापरता येतात."
+  },
+  {
+    "id": 27,
+    "question": "Golden AMI म्हणजे काय?",
+    "options": {
+      "A": "Encrypted AMI",
+      "B": "Standardized, approved AMI",
+      "C": "Backup AMI",
+      "D": "Old AMI"
+    },
+    "answer": "B",
+    "explanation": "Golden AMI म्हणजे approved आणि standardized image."
+  },
+  {
+    "id": 28,
+    "question": "Image Builder Golden AMI तयार करण्यासाठी योग्य आहे का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only Windows",
+      "D": "Only Linux"
+    },
+    "answer": "B",
+    "explanation": "Golden AMI तयार करण्यासाठी Image Builder best practice आहे."
+  },
+  {
+    "id": 29,
+    "question": "Image Builder मध्ये manual intervention लागते का?",
+    "options": {
+      "A": "Always",
+      "B": "Never",
+      "C": "Only setup वेळी",
+      "D": "Daily"
+    },
+    "answer": "C",
+    "explanation": "Initial setup नंतर automation चालते."
+  },
+  {
+    "id": 30,
+    "question": "Image Builder pipelines किती scalable आहेत?",
+    "options": {
+      "A": "Low",
+      "B": "Medium",
+      "C": "Highly scalable",
+      "D": "Not scalable"
+    },
+    "answer": "C",
+    "explanation": "Image Builder fully managed आणि scalable आहे."
+  },
+  {
+    "id": 31,
+    "question": "Image Builder AMI lifecycle कसे manage करतो?",
+    "options": {
+      "A": "Manual deletion",
+      "B": "Lifecycle policies",
+      "C": "Snapshots only",
+      "D": "Lambda"
+    },
+    "answer": "B",
+    "explanation": "Lifecycle policies वापरून AMI manage करता येतात."
+  },
+  {
+    "id": 32,
+    "question": "Image Builder CI/CD pipelines सोबत integrate होऊ शकतो का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only CodeDeploy",
+      "D": "Only Jenkins"
+    },
+    "answer": "B",
+    "explanation": "Image Builder CI/CD workflows मध्ये वापरता येतो."
+  },
+  {
+    "id": 33,
+    "question": "Image Builder security hardening कसे करते?",
+    "options": {
+      "A": "Manual scripts",
+      "B": "Security components वापरून",
+      "C": "Firewall only",
+      "D": "Encryption only"
+    },
+    "answer": "B",
+    "explanation": "Security hardening components वापरता येतात."
+  },
+  {
+    "id": 34,
+    "question": "Image Builder VPC support करतो का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only default VPC",
+      "D": "Only public subnet"
+    },
+    "answer": "B",
+    "explanation": "Custom VPC आणि subnet मध्ये build करता येते."
+  },
+  {
+    "id": 35,
+    "question": "Image Builder build instance launch कुठे होते?",
+    "options": {
+      "A": "On-premises",
+      "B": "Customer AWS account",
+      "C": "AWS internal",
+      "D": "Lambda"
+    },
+    "answer": "B",
+    "explanation": "Build EC2 instance तुमच्या AWS account मध्ये launch होते."
+  },
+  {
+    "id": 36,
+    "question": "Image Builder मध्ये tagging कशासाठी वापरतात?",
+    "options": {
+      "A": "Billing",
+      "B": "Resource management",
+      "C": "Networking",
+      "D": "Scaling"
+    },
+    "answer": "B",
+    "explanation": "Tags resource organization साठी वापरतात."
+  },
+  {
+    "id": 37,
+    "question": "Image Builder image encryption support करतो का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only snapshots",
+      "D": "Only S3"
+    },
+    "answer": "B",
+    "explanation": "AMI encryption KMS वापरून support आहे."
+  },
+  {
+    "id": 38,
+    "question": "Image Builder मध्ये rollback कसे करता येते?",
+    "options": {
+      "A": "Not possible",
+      "B": "Previous image versions वापरून",
+      "C": "Manual rebuild",
+      "D": "Snapshots only"
+    },
+    "answer": "B",
+    "explanation": "Previous AMI versions वापरून rollback करता येतो."
+  },
+  {
+    "id": 39,
+    "question": "Image Builder large organizations साठी योग्य आहे का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only small teams",
+      "D": "Only enterprises"
+    },
+    "answer": "B",
+    "explanation": "Large आणि multi-account environments साठी योग्य आहे."
+  },
+  {
+    "id": 40,
+    "question": "Image Builder drift कसे कमी करतो?",
+    "options": {
+      "A": "Manual changes",
+      "B": "Immutable images वापरून",
+      "C": "Live patching",
+      "D": "Auto Scaling"
+    },
+    "answer": "B",
+    "explanation": "Immutable images drift कमी करतात."
+  },
+  {
+    "id": 41,
+    "question": "Image Builder auditing कशी मदत करते?",
+    "options": {
+      "A": "CloudTrail integration",
+      "B": "Manual logs",
+      "C": "Snapshots",
+      "D": "Billing reports"
+    },
+    "answer": "A",
+    "explanation": "CloudTrail मुळे image actions audit करता येतात."
+  },
+  {
+    "id": 42,
+    "question": "Image Builder AMI public share करू शकतो का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only private",
+      "D": "Only encrypted"
+    },
+    "answer": "B",
+    "explanation": "AMI public किंवा private share करता येतात."
+  },
+  {
+    "id": 43,
+    "question": "Image Builder मध्ये cleanup कसे होते?",
+    "options": {
+      "A": "Manual delete",
+      "B": "Lifecycle policies",
+      "C": "Snapshots only",
+      "D": "Lambda"
+    },
+    "answer": "B",
+    "explanation": "Old images lifecycle policies ने delete होतात."
+  },
+  {
+    "id": 44,
+    "question": "Image Builder Kubernetes nodes साठी वापरता येतो का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only EKS managed",
+      "D": "Only ECS"
+    },
+    "answer": "B",
+    "explanation": "EKS worker node AMI तयार करण्यासाठी वापरता येतो."
+  },
+  {
+    "id": 45,
+    "question": "Image Builder आणि Packer मध्ये फरक काय?",
+    "options": {
+      "A": "Both same",
+      "B": "Image Builder fully managed आहे",
+      "C": "Packer AWS managed आहे",
+      "D": "Image Builder open source आहे"
+    },
+    "answer": "B",
+    "explanation": "Image Builder AWS managed service आहे."
+  },
+  {
+    "id": 46,
+    "question": "Image Builder DevOps साठी उपयुक्त आहे का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only Ops",
+      "D": "Only Dev"
+    },
+    "answer": "B",
+    "explanation": "DevOps automation साठी Image Builder खूप उपयुक्त आहे."
+  },
+  {
+    "id": 47,
+    "question": "Image Builder मध्ये parallel builds होऊ शकतात का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only one at a time",
+      "D": "Only manual"
+    },
+    "answer": "B",
+    "explanation": "Multiple pipelines parallel चालू शकतात."
+  },
+  {
+    "id": 48,
+    "question": "Image Builder वापरून container image कुठे push होतात?",
+    "options": {
+      "A": "Docker Hub",
+      "B": "Amazon ECR",
+      "C": "S3",
+      "D": "EC2"
+    },
+    "answer": "B",
+    "explanation": "Container images Amazon ECR मध्ये push होतात."
+  },
+  {
+    "id": 49,
+    "question": "Image Builder error troubleshooting कसे करता येते?",
+    "options": {
+      "A": "Ignore",
+      "B": "Logs आणि build output पाहून",
+      "C": "Restart account",
+      "D": "Contact only"
+    },
+    "answer": "B",
+    "explanation": "CloudWatch आणि S3 logs वापरून troubleshoot करता येते."
+  },
+  {
+    "id": 50,
+    "question": "EC2 Image Builder वापरण्याचा मुख्य फायदा काय आहे?",
+    "options": {
+      "A": "Manual image creation",
+      "B": "Consistent, secure आणि automated images",
+      "C": "Only cost saving",
+      "D": "Networking"
+    },
+    "answer": "B",
+    "explanation": "Image Builder automated, secure आणि consistent images तयार करतो."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

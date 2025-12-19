@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Elastic Load Balancer MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "Elastic Load Balancer (ELB) म्हणजे काय?",
+    "options": {
+      "A": "Data storage service",
+      "B": "Traffic multiple targets मध्ये distribute करणारी service",
+      "C": "Monitoring service",
+      "D": "Backup service"
+    },
+    "answer": "B",
+    "explanation": "ELB incoming traffic अनेक targets मध्ये evenly distribute करते."
+  },
+  {
+    "id": 2,
+    "question": "Elastic Load Balancing चा मुख्य उद्देश काय आहे?",
+    "options": {
+      "A": "Cost increase",
+      "B": "High availability आणि fault tolerance",
+      "C": "Manual routing",
+      "D": "Data encryption"
+    },
+    "answer": "B",
+    "explanation": "ELB applications ला highly available आणि fault tolerant बनवते."
+  },
+  {
+    "id": 3,
+    "question": "AWS मध्ये ELB चे किती प्रकार आहेत?",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": "C",
+    "explanation": "AWS मध्ये Classic, Application, आणि Network असे 3 प्रकार आहेत."
+  },
+  {
+    "id": 4,
+    "question": "Application Load Balancer (ALB) कोणत्या layer वर काम करते?",
+    "options": {
+      "A": "Layer 3",
+      "B": "Layer 4",
+      "C": "Layer 7",
+      "D": "Layer 2"
+    },
+    "answer": "C",
+    "explanation": "ALB OSI Layer 7 (Application layer) वर काम करते."
+  },
+  {
+    "id": 5,
+    "question": "Network Load Balancer (NLB) कोणत्या layer वर काम करते?",
+    "options": {
+      "A": "Layer 7",
+      "B": "Layer 6",
+      "C": "Layer 4",
+      "D": "Layer 2"
+    },
+    "answer": "C",
+    "explanation": "NLB OSI Layer 4 (Transport layer) वर काम करते."
+  },
+  {
+    "id": 6,
+    "question": "Classic Load Balancer (CLB) कोणत्या layer वर काम करते?",
+    "options": {
+      "A": "Only Layer 7",
+      "B": "Only Layer 4",
+      "C": "Layer 4 आणि Layer 7 दोन्ही",
+      "D": "Layer 2"
+    },
+    "answer": "C",
+    "explanation": "CLB Layer 4 आणि Layer 7 दोन्हीवर काम करते."
+  },
+  {
+    "id": 7,
+    "question": "ALB मध्ये routing कशावर आधारित असू शकते?",
+    "options": {
+      "A": "IP address",
+      "B": "Path आणि Host-based rules",
+      "C": "MAC address",
+      "D": "Region"
+    },
+    "answer": "B",
+    "explanation": "ALB path-based आणि host-based routing support करते."
+  },
+  {
+    "id": 8,
+    "question": "Target Group म्हणजे काय?",
+    "options": {
+      "A": "Security group",
+      "B": "Collection of registered targets",
+      "C": "IAM group",
+      "D": "VPC"
+    },
+    "answer": "B",
+    "explanation": "Target Group म्हणजे ELB ला जोडलेले targets चा समूह."
+  },
+  {
+    "id": 9,
+    "question": "ALB कोणत्या प्रकारचे targets support करते?",
+    "options": {
+      "A": "EC2 instances",
+      "B": "IP addresses",
+      "C": "Lambda functions",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "ALB EC2, IP आणि Lambda targets support करते."
+  },
+  {
+    "id": 10,
+    "question": "NLB कोणत्या प्रकारचे targets support करते?",
+    "options": {
+      "A": "Only EC2",
+      "B": "EC2 आणि IP addresses",
+      "C": "Lambda only",
+      "D": "S3"
+    },
+    "answer": "B",
+    "explanation": "NLB EC2 instances आणि IP addresses support करते."
+  },
+  {
+    "id": 11,
+    "question": "ELB health check कशासाठी वापरली जाते?",
+    "options": {
+      "A": "Billing",
+      "B": "Healthy targets ओळखण्यासाठी",
+      "C": "Security",
+      "D": "Scaling"
+    },
+    "answer": "B",
+    "explanation": "Health check unhealthy targets काढून टाकते."
+  },
+  {
+    "id": 12,
+    "question": "Unhealthy target आढळल्यास ELB काय करते?",
+    "options": {
+      "A": "Traffic पाठवते",
+      "B": "Traffic थांबवते",
+      "C": "Restart करते",
+      "D": "Delete करते"
+    },
+    "answer": "B",
+    "explanation": "Unhealthy target ला traffic दिले जात नाही."
+  },
+  {
+    "id": 13,
+    "question": "ELB Auto Scaling सोबत integrate होते का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only ALB",
+      "D": "Only NLB"
+    },
+    "answer": "B",
+    "explanation": "ELB आणि Auto Scaling एकत्र वापरता येतात."
+  },
+  {
+    "id": 14,
+    "question": "Sticky sessions म्हणजे काय?",
+    "options": {
+      "A": "Session encryption",
+      "B": "Same client ला same target कडे पाठवणे",
+      "C": "Session termination",
+      "D": "Security policy"
+    },
+    "answer": "B",
+    "explanation": "Sticky sessions मुळे client कायम एका target कडे जातो."
+  },
+  {
+    "id": 15,
+    "question": "Sticky sessions कोणत्या ELB मध्ये support आहेत?",
+    "options": {
+      "A": "Only NLB",
+      "B": "Only ALB",
+      "C": "ALB आणि CLB",
+      "D": "All ELB types"
+    },
+    "answer": "C",
+    "explanation": "Sticky sessions ALB आणि CLB मध्ये support आहेत."
+  },
+  {
+    "id": 16,
+    "question": "SSL/TLS termination कुठे होते?",
+    "options": {
+      "A": "EC2 instance",
+      "B": "Load Balancer",
+      "C": "Client",
+      "D": "VPC"
+    },
+    "answer": "B",
+    "explanation": "SSL/TLS termination Load Balancer वर होऊ शकते."
+  },
+  {
+    "id": 17,
+    "question": "ELB मध्ये certificates कुठून manage होतात?",
+    "options": {
+      "A": "IAM",
+      "B": "ACM",
+      "C": "CloudWatch",
+      "D": "Route 53"
+    },
+    "answer": "B",
+    "explanation": "SSL/TLS certificates ACM मधून manage होतात."
+  },
+  {
+    "id": 18,
+    "question": "ALB WebSocket support करते का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only HTTP",
+      "D": "Only HTTPS"
+    },
+    "answer": "B",
+    "explanation": "ALB WebSocket connections support करते."
+  },
+  {
+    "id": 19,
+    "question": "NLB कधी वापरावा?",
+    "options": {
+      "A": "Content-based routing",
+      "B": "Ultra-low latency आणि high throughput",
+      "C": "Lambda integration",
+      "D": "Path-based routing"
+    },
+    "answer": "B",
+    "explanation": "NLB high performance आणि low latency साठी वापरतात."
+  },
+  {
+    "id": 20,
+    "question": "ALB कधी वापरावा?",
+    "options": {
+      "A": "TCP traffic only",
+      "B": "HTTP/HTTPS routing",
+      "C": "Extreme performance",
+      "D": "Static IP requirement"
+    },
+    "answer": "B",
+    "explanation": "ALB HTTP/HTTPS आणि content-based routing साठी योग्य आहे."
+  },
+  {
+    "id": 21,
+    "question": "NLB static IP support करते का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only ALB",
+      "D": "Only CLB"
+    },
+    "answer": "B",
+    "explanation": "NLB static IP addresses provide करते."
+  },
+  {
+    "id": 22,
+    "question": "ELB Cross-Zone Load Balancing म्हणजे काय?",
+    "options": {
+      "A": "Single AZ routing",
+      "B": "All AZ मध्ये traffic evenly distribute करणे",
+      "C": "Only one AZ",
+      "D": "Backup routing"
+    },
+    "answer": "B",
+    "explanation": "Cross-Zone Load Balancing traffic सर्व AZ मध्ये evenly distribute करते."
+  },
+  {
+    "id": 23,
+    "question": "Cross-Zone Load Balancing default कुठे enable असते?",
+    "options": {
+      "A": "CLB only",
+      "B": "ALB and CLB",
+      "C": "ALB only",
+      "D": "NLB only"
+    },
+    "answer": "C",
+    "explanation": "ALB मध्ये Cross-Zone Load Balancing default enable असते."
+  },
+  {
+    "id": 24,
+    "question": "ELB logging कशासाठी वापरली जाते?",
+    "options": {
+      "A": "Billing",
+      "B": "Access logs analysis",
+      "C": "Scaling",
+      "D": "Encryption"
+    },
+    "answer": "B",
+    "explanation": "ELB access logs traffic analysis साठी वापरतात."
+  },
+  {
+    "id": 25,
+    "question": "ELB access logs कुठे store होतात?",
+    "options": {
+      "A": "EC2",
+      "B": "CloudWatch",
+      "C": "S3",
+      "D": "EBS"
+    },
+    "answer": "C",
+    "explanation": "ELB access logs S3 मध्ये store होतात."
+  },
+  {
+    "id": 26,
+    "question": "ELB मध्ये security groups कुठे apply होतात?",
+    "options": {
+      "A": "Targets",
+      "B": "Load Balancer",
+      "C": "Both",
+      "D": "None"
+    },
+    "answer": "B",
+    "explanation": "Security groups ALB आणि CLB वर apply होतात."
+  },
+  {
+    "id": 27,
+    "question": "NLB security groups support करते का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only outbound",
+      "D": "Only inbound"
+    },
+    "answer": "A",
+    "explanation": "NLB security groups वापरत नाही."
+  },
+  {
+    "id": 28,
+    "question": "ELB idle timeout म्हणजे काय?",
+    "options": {
+      "A": "Scaling delay",
+      "B": "Connection inactive असण्याची मर्यादा",
+      "C": "Health check interval",
+      "D": "Billing cycle"
+    },
+    "answer": "B",
+    "explanation": "Idle timeout म्हणजे inactive connection किती वेळ ठेवायची."
+  },
+  {
+    "id": 29,
+    "question": "ELB IPv6 support करते का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only ALB",
+      "D": "Only NLB"
+    },
+    "answer": "B",
+    "explanation": "ELB IPv6 support करते."
+  },
+  {
+    "id": 30,
+    "question": "ELB cost कशावर आधारित असते?",
+    "options": {
+      "A": "Only instances",
+      "B": "Data transfer आणि hours",
+      "C": "Flat fee",
+      "D": "Storage"
+    },
+    "answer": "B",
+    "explanation": "ELB charges usage आणि data transfer वर आधारित असतात."
+  },
+  {
+    "id": 31,
+    "question": "ELB DNS-based आहे का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only Route 53",
+      "D": "Only ALB"
+    },
+    "answer": "B",
+    "explanation": "ELB DNS नाव वापरून काम करते."
+  },
+  {
+    "id": 32,
+    "question": "ELB मध्ये client IP कसा मिळतो?",
+    "options": {
+      "A": "Not possible",
+      "B": "X-Forwarded-For header",
+      "C": "MAC address",
+      "D": "IAM role"
+    },
+    "answer": "B",
+    "explanation": "ALB client IP X-Forwarded-For header मध्ये पाठवते."
+  },
+  {
+    "id": 33,
+    "question": "NLB client IP preserve करते का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only sometimes",
+      "D": "Only with proxy"
+    },
+    "answer": "B",
+    "explanation": "NLB client IP preserve करते."
+  },
+  {
+    "id": 34,
+    "question": "ELB मध्ये deregistration delay म्हणजे काय?",
+    "options": {
+      "A": "Launch delay",
+      "B": "In-flight requests complete होण्यासाठी दिलेला वेळ",
+      "C": "Billing delay",
+      "D": "Health check delay"
+    },
+    "answer": "B",
+    "explanation": "Deregistration delay मुळे चालू requests पूर्ण होतात."
+  },
+  {
+    "id": 35,
+    "question": "ALB मध्ये default deregistration delay किती असतो?",
+    "options": {
+      "A": "30 seconds",
+      "B": "60 seconds",
+      "C": "300 seconds",
+      "D": "600 seconds"
+    },
+    "answer": "C",
+    "explanation": "Default deregistration delay 300 seconds आहे."
+  },
+  {
+    "id": 36,
+    "question": "ELB मध्ये WAF integrate करता येते का?",
+    "options": {
+      "A": "No",
+      "B": "Yes, ALB सोबत",
+      "C": "Only NLB",
+      "D": "Only CLB"
+    },
+    "answer": "B",
+    "explanation": "AWS WAF ALB सोबत integrate होते."
+  },
+  {
+    "id": 37,
+    "question": "ELB मध्ये HTTP/2 support आहे का?",
+    "options": {
+      "A": "No",
+      "B": "Yes, ALB मध्ये",
+      "C": "Only NLB",
+      "D": "Only CLB"
+    },
+    "answer": "B",
+    "explanation": "HTTP/2 ALB मध्ये support आहे."
+  },
+  {
+    "id": 38,
+    "question": "ELB मध्ये authentication feature कुठे आहे?",
+    "options": {
+      "A": "CLB",
+      "B": "ALB",
+      "C": "NLB",
+      "D": "Route 53"
+    },
+    "answer": "B",
+    "explanation": "ALB authentication (OIDC, Cognito) support करते."
+  },
+  {
+    "id": 39,
+    "question": "ELB मध्ये blue/green deployment कसे करता येते?",
+    "options": {
+      "A": "Single target group",
+      "B": "Multiple target groups आणि routing rules",
+      "C": "Manual DNS",
+      "D": "Only Route 53"
+    },
+    "answer": "B",
+    "explanation": "ALB routing rules वापरून blue/green deployment करता येते."
+  },
+  {
+    "id": 40,
+    "question": "ELB high availability कशी देते?",
+    "options": {
+      "A": "Single AZ",
+      "B": "Multi-AZ architecture",
+      "C": "Manual restart",
+      "D": "Backup"
+    },
+    "answer": "B",
+    "explanation": "ELB Multi-AZ मध्ये चालते म्हणून high availability मिळते."
+  },
+  {
+    "id": 41,
+    "question": "ELB मध्ये target fail झाल्यास काय होते?",
+    "options": {
+      "A": "Traffic थांबते",
+      "B": "Traffic healthy targets कडे वळवले जाते",
+      "C": "Load balancer stop होतो",
+      "D": "Application crash"
+    },
+    "answer": "B",
+    "explanation": "ELB unhealthy targets काढून traffic healthy targets कडे वळवते."
+  },
+  {
+    "id": 42,
+    "question": "ELB मध्ये listener म्हणजे काय?",
+    "options": {
+      "A": "Target",
+      "B": "Protocol आणि port define करणारा component",
+      "C": "Security group",
+      "D": "IAM role"
+    },
+    "answer": "B",
+    "explanation": "Listener incoming traffic कसा handle करायचा ते ठरवतो."
+  },
+  {
+    "id": 43,
+    "question": "ALB मध्ये किती listeners असू शकतात?",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "10",
+      "D": "Multiple"
+    },
+    "answer": "D",
+    "explanation": "ALB मध्ये multiple listeners configure करता येतात."
+  },
+  {
+    "id": 44,
+    "question": "ELB मध्ये redirects वापरता येतात का?",
+    "options": {
+      "A": "No",
+      "B": "Yes, ALB मध्ये",
+      "C": "Only CLB",
+      "D": "Only NLB"
+    },
+    "answer": "B",
+    "explanation": "ALB HTTP to HTTPS redirect support करते."
+  },
+  {
+    "id": 45,
+    "question": "ELB मध्ये fixed response कुठे support आहे?",
+    "options": {
+      "A": "CLB",
+      "B": "ALB",
+      "C": "NLB",
+      "D": "Route 53"
+    },
+    "answer": "B",
+    "explanation": "ALB fixed response (custom error) support करते."
+  },
+  {
+    "id": 46,
+    "question": "ELB मध्ये request tracing कसे करता येते?",
+    "options": {
+      "A": "CloudTrail",
+      "B": "X-Amzn-Trace-Id header",
+      "C": "IAM",
+      "D": "VPC Flow Logs"
+    },
+    "answer": "B",
+    "explanation": "ALB X-Amzn-Trace-Id header वापरते."
+  },
+  {
+    "id": 47,
+    "question": "ELB मध्ये किती availability zones attach करता येतात?",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "All available AZs",
+      "D": "Only default"
+    },
+    "answer": "C",
+    "explanation": "ELB सर्व उपलब्ध AZ मध्ये attach करता येते."
+  },
+  {
+    "id": 48,
+    "question": "ELB मध्ये access control कसे करता येते?",
+    "options": {
+      "A": "IAM users",
+      "B": "Security groups आणि WAF",
+      "C": "Only Route 53",
+      "D": "S3 policies"
+    },
+    "answer": "B",
+    "explanation": "Security groups आणि WAF वापरून access control करता येते."
+  },
+  {
+    "id": 49,
+    "question": "ELB मध्ये traffic encryption end-to-end करता येते का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only client side",
+      "D": "Only backend"
+    },
+    "answer": "B",
+    "explanation": "Client ते LB आणि LB ते targets दोन्हीकडे encryption करता येते."
+  },
+  {
+    "id": 50,
+    "question": "Elastic Load Balancer वापरण्याचा मुख्य फायदा काय आहे?",
+    "options": {
+      "A": "Manual routing",
+      "B": "Single point of failure",
+      "C": "High availability आणि traffic distribution",
+      "D": "Only cost saving"
+    },
+    "answer": "C",
+    "explanation": "ELB मुळे application highly available होते आणि traffic evenly distribute होते."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

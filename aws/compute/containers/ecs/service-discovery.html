@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>ECS Service Discovery MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "ECS Service Discovery म्हणजे काय?",
+    "options": {
+      "A": "Container image registry",
+      "B": "Automatically registering and discovering services in ECS",
+      "C": "Load balancer configuration",
+      "D": "IAM role management"
+    },
+    "answer": "B",
+    "explanation": "ECS Service Discovery services ला dynamically register आणि discover करण्याची सुविधा देते."
+  },
+  {
+    "id": 2,
+    "question": "ECS Service Discovery कोणत्या AWS service वर आधारित आहे?",
+    "options": {
+      "A": "Route 53",
+      "B": "S3",
+      "C": "CloudFront",
+      "D": "CloudWatch"
+    },
+    "answer": "A",
+    "explanation": "ECS Service Discovery DNS entries Route 53 द्वारे manage करते."
+  },
+  {
+    "id": 3,
+    "question": "ECS Service Discovery मध्ये service नाव कसे resolve होते?",
+    "options": {
+      "A": "Static IP",
+      "B": "DNS hostname",
+      "C": "ELB only",
+      "D": "EC2 private IP only"
+    },
+    "answer": "B",
+    "explanation": "Service discovery DNS hostname वापरून tasks locate करते."
+  },
+  {
+    "id": 4,
+    "question": "ECS Service Discovery मध्ये services कशा register होतात?",
+    "options": {
+      "A": "Manual IP entry",
+      "B": "Automatically through ECS task definitions",
+      "C": "EC2 metadata only",
+      "D": "Lambda trigger"
+    },
+    "answer": "B",
+    "explanation": "Tasks चालल्यावर ECS Service Discovery service registry मध्ये auto register होते."
+  },
+  {
+    "id": 5,
+    "question": "ECS Service Discovery केव्हा उपयुक्त आहे?",
+    "options": {
+      "A": "Stateless microservices intercommunication",
+      "B": "Standalone EC2 server",
+      "C": "Only Lambda functions",
+      "D": "S3 bucket management"
+    },
+    "answer": "A",
+    "explanation": "Dynamic service locations microservices मध्ये सहकार्य सुलभ करते."
+  },
+  {
+    "id": 6,
+    "question": "ECS Service Discovery मध्ये DNS-only namespace कोणती आहे?",
+    "options": {
+      "A": "Private DNS namespace",
+      "B": "Public DNS namespace",
+      "C": "Both A and B",
+      "D": "None"
+    },
+    "answer": "C",
+    "explanation": "Service discovery मध्ये private आणि public DNS namespaces दोन्ही वापरता येतात."
+  },
+  {
+    "id": 7,
+    "question": "ECS Service Discovery मध्ये health check support आहे का?",
+    "options": {
+      "A": "Yes, Route 53 health checks वापरून",
+      "B": "No",
+      "C": "Only manual",
+      "D": "Only ALB"
+    },
+    "answer": "A",
+    "explanation": "Route 53 health checks वापरून unhealthy endpoints automatically exclude होतात."
+  },
+  {
+    "id": 8,
+    "question": "ECS Service Discovery मध्ये service IP type काय असू शकते?",
+    "options": {
+      "A": "IPv4 only",
+      "B": "IPv6 only",
+      "C": "IPv4 आणि IPv6 दोन्ही",
+      "D": "MAC address"
+    },
+    "answer": "C",
+    "explanation": "ECS Service Discovery dual-stack networking सपोर्ट करते."
+  },
+  {
+    "id": 9,
+    "question": "ECS Service Discovery मध्ये service discovery कशासाठी configure करतात?",
+    "options": {
+      "A": "IAM permissions",
+      "B": "DNS name, namespace आणि health checks define करण्यासाठी",
+      "C": "VPC peering",
+      "D": "CloudWatch metrics"
+    },
+    "answer": "B",
+    "explanation": "DNS names, namespace आणि optional health checks configure करतात."
+  },
+  {
+    "id": 10,
+    "question": "ECS Service Discovery मध्ये namespace create कसे करतात?",
+    "options": {
+      "A": "EC2 console",
+      "B": "Route 53 namespace service",
+      "C": "CloudWatch",
+      "D": "IAM roles"
+    },
+    "answer": "B",
+    "explanation": "Namespace Route 53 service discovery console किंवा CLI वापरून create करता येतो."
+  },
+  {
+    "id": 11,
+    "question": "ECS Service Discovery मध्ये tasks terminate झाल्यावर काय होते?",
+    "options": {
+      "A": "IP DNS entry remains",
+      "B": "Service auto deregister होते",
+      "C": "Manual cleanup required",
+      "D": "Nothing changes"
+    },
+    "answer": "B",
+    "explanation": "Task terminate झाल्यावर ECS service auto deregister करते."
+  },
+  {
+    "id": 12,
+    "question": "ECS Service Discovery मध्ये Private DNS namespace वापरण्याचा फायदा काय आहे?",
+    "options": {
+      "A": "Public access control",
+      "B": "VPC internal communication सुरक्षित ठेवणे",
+      "C": "Global routing",
+      "D": "CloudFront integration"
+    },
+    "answer": "B",
+    "explanation": "Private DNS namespace फक्त VPC मध्ये visible असते."
+  },
+  {
+    "id": 13,
+    "question": "ECS Service Discovery public DNS namespace का वापरतात?",
+    "options": {
+      "A": "VPC internal traffic",
+      "B": "Internet accessible services",
+      "C": "Private Lambda only",
+      "D": "S3 integration"
+    },
+    "answer": "B",
+    "explanation": "Public DNS namespace बाह्य internet traffic साठी वापरतात."
+  },
+  {
+    "id": 14,
+    "question": "ECS Service Discovery आणि ALB मध्ये फरक काय आहे?",
+    "options": {
+      "A": "ALB traffic distribution साठी, Service Discovery service resolution साठी",
+      "B": "Same functionality",
+      "C": "ALB IAM roles assign करते",
+      "D": "Service Discovery only scaling"
+    },
+    "answer": "A",
+    "explanation": "ALB load balance करते, Service Discovery DNS resolution करते."
+  },
+  {
+    "id": 15,
+    "question": "ECS Service Discovery configure करण्यासाठी कोणते AWS resource आवश्यक आहे?",
+    "options": {
+      "A": "IAM role",
+      "B": "VPC",
+      "C": "Route 53 namespace",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "Task IAM role, VPC connectivity आणि Route 53 namespace आवश्यक आहेत."
+  },
+  {
+    "id": 16,
+    "question": "ECS Service Discovery मध्ये service name unique असणे आवश्यक आहे का?",
+    "options": {
+      "A": "Yes, within namespace",
+      "B": "No",
+      "C": "Only globally",
+      "D": "Optional"
+    },
+    "answer": "A",
+    "explanation": "Namespace मध्ये प्रत्येक service name unique असणे आवश्यक आहे."
+  },
+  {
+    "id": 17,
+    "question": "ECS Service Discovery संगणकीय errors कसे कमी करतो?",
+    "options": {
+      "A": "Manual IP entry",
+      "B": "Dynamic DNS updates",
+      "C": "CloudWatch alerts only",
+      "D": "IAM policies"
+    },
+    "answer": "B",
+    "explanation": "Dynamic DNS updates मुळे IP changes automatically handle होतात."
+  },
+  {
+    "id": 18,
+    "question": "ECS Service Discovery मध्ये discovery failure कधी होऊ शकते?",
+    "options": {
+      "A": "Incorrect namespace configuration",
+      "B": "Task stopped",
+      "C": "VPC connectivity issue",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "Namespace, task state किंवा networking errors discovery fail करू शकतात."
+  },
+  {
+    "id": 19,
+    "question": "ECS Service Discovery मध्ये service discovery log कसे मिळतात?",
+    "options": {
+      "A": "CloudWatch Logs",
+      "B": "S3 bucket",
+      "C": "EC2 instance log only",
+      "D": "Route 53 console only"
+    },
+    "answer": "A",
+    "explanation": "CloudWatch Logs मध्ये service discovery related events capture होतात."
+  },
+  {
+    "id": 20,
+    "question": "ECS Service Discovery मध्ये multiple services एकाच namespace मध्ये असू शकतात का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only one per VPC",
+      "D": "Depends on ALB"
+    },
+    "answer": "B",
+    "explanation": "एक namespace मध्ये अनेक services register होऊ शकतात."
+  },
+  {
+    "id": 21,
+    "question": "ECS Service Discovery मध्ये cross-VPC service discovery support आहे का?",
+    "options": {
+      "A": "Yes, using private DNS and VPC peering",
+      "B": "No",
+      "C": "Only with ALB",
+      "D": "Only public DNS"
+    },
+    "answer": "A",
+    "explanation": "Private DNS आणि VPC peering वापरून cross-VPC discovery करता येतो."
+  },
+  {
+    "id": 22,
+    "question": "ECS Service Discovery मध्ये TTL (Time to Live) किती महत्वाचे आहे?",
+    "options": {
+      "A": "किंवा DNS caching आणि updates control करण्यासाठी",
+      "B": "Billing purposes",
+      "C": "IAM policies",
+      "D": "VPC route tables"
+    },
+    "answer": "A",
+    "explanation": "TTL DNS records कधी refresh होतात हे define करते."
+  },
+  {
+    "id": 23,
+    "question": "ECS Service Discovery मध्ये SRV records कशासाठी वापरतात?",
+    "options": {
+      "A": "Service name resolution with port info",
+      "B": "IP only",
+      "C": "Health check only",
+      "D": "IAM role assignment"
+    },
+    "answer": "A",
+    "explanation": "SRV records service host आणि port information provide करतात."
+  },
+  {
+    "id": 24,
+    "question": "ECS Service Discovery मध्ये service IP dynamic असेल तर काय होते?",
+    "options": {
+      "A": "Static DNS",
+      "B": "DNS update automatically",
+      "C": "Service unavailable",
+      "D": "Manual intervention required"
+    },
+    "answer": "B",
+    "explanation": "Dynamic IP असल्यास ECS Service Discovery DNS update करते."
+  },
+  {
+    "id": 25,
+    "question": "ECS Service Discovery मध्ये service metadata कशासाठी वापरतात?",
+    "options": {
+      "A": "IAM policies",
+      "B": "Custom attributes like version, environment",
+      "C": "Billing",
+      "D": "ALB configuration"
+    },
+    "answer": "B",
+    "explanation": "Metadata custom information share करण्यासाठी वापरतात."
+  },
+  {
+    "id": 26,
+    "question": "ECS Service Discovery मध्ये tasks एका service कसे find करतात?",
+    "options": {
+      "A": "Static IP only",
+      "B": "DNS query to namespace",
+      "C": "Manual environment variables",
+      "D": "CloudWatch metrics"
+    },
+    "answer": "B",
+    "explanation": "DNS query द्वारे tasks dynamically locate होतात."
+  },
+  {
+    "id": 27,
+    "question": "ECS Service Discovery मध्ये service discovery enable करण्यासाठी काय आवश्यक आहे?",
+    "options": {
+      "A": "Namespace आणि IAM role",
+      "B": "VPC only",
+      "C": "ALB only",
+      "D": "S3 bucket"
+    },
+    "answer": "A",
+    "explanation": "Namespace आणि IAM role आवश्यक आहेत."
+  },
+  {
+    "id": 28,
+    "question": "ECS Service Discovery मध्ये DNS name बदलल्यास?",
+    "options": {
+      "A": "Automatic update होतो",
+      "B": "Manual intervention आवश्यक",
+      "C": "Service fail होतो",
+      "D": "CloudWatch alert triggers"
+    },
+    "answer": "A",
+    "explanation": "ECS Service Discovery DNS records auto update करते."
+  },
+  {
+    "id": 29,
+    "question": "ECS Service Discovery मध्ये service discovery log monitor कसे करतात?",
+    "options": {
+      "A": "CloudWatch Logs",
+      "B": "S3 bucket",
+      "C": "IAM console",
+      "D": "EC2 console"
+    },
+    "answer": "A",
+    "explanation": "Service discovery events CloudWatch Logs मध्ये monitor करता येतात."
+  },
+  {
+    "id": 30,
+    "question": "ECS Service Discovery मध्ये private namespace externally access करता येतो का?",
+    "options": {
+      "A": "Yes",
+      "B": "No",
+      "C": "Only with ALB",
+      "D": "Only via Lambda"
+    },
+    "answer": "B",
+    "explanation": "Private namespace फक्त VPC मध्ये accessible असतो."
+  },
+  {
+    "id": 31,
+    "question": "ECS Service Discovery मध्ये custom attributes काय आहेत?",
+    "options": {
+      "A": "Version, environment, custom tags",
+      "B": "Billing info",
+      "C": "IP only",
+      "D": "Route table"
+    },
+    "answer": "A",
+    "explanation": "Custom attributes service metadata म्हणून add करता येतात."
+  },
+  {
+    "id": 32,
+    "question": "ECS Service Discovery मध्ये task restart झाल्यास DNS entry काय होते?",
+    "options": {
+      "A": "Remains same",
+      "B": "Auto update with new IP",
+      "C": "Manual update required",
+      "D": "DNS entry removed"
+    },
+    "answer": "B",
+    "explanation": "Task restart झाल्यावर DNS entry auto update होते."
+  },
+  {
+    "id": 33,
+    "question": "ECS Service Discovery मध्ये IPv6 support आहे का?",
+    "options": {
+      "A": "Yes",
+      "B": "No",
+      "C": "Only IPv4",
+      "D": "Only public DNS"
+    },
+    "answer": "A",
+    "explanation": "IPv4 आणि IPv6 दोन्ही supported आहेत."
+  },
+  {
+    "id": 34,
+    "question": "ECS Service Discovery मध्ये ALB integration आवश्यक आहे का?",
+    "options": {
+      "A": "Yes",
+      "B": "No",
+      "C": "Only for public namespace",
+      "D": "Only for private namespace"
+    },
+    "answer": "B",
+    "explanation": "Service discovery ALB शिवाय देखील काम करते."
+  },
+  {
+    "id": 35,
+    "question": "ECS Service Discovery मध्ये service failover कसा manage होतो?",
+    "options": {
+      "A": "Route 53 health checks",
+      "B": "ALB only",
+      "C": "Manual restart",
+      "D": "CloudWatch alarms"
+    },
+    "answer": "A",
+    "explanation": "Health checks unhealthy endpoints exclude करतात."
+  },
+  {
+    "id": 36,
+    "question": "ECS Service Discovery मध्ये multi-region service discovery supported आहे का?",
+    "options": {
+      "A": "Yes, using Route 53",
+      "B": "No",
+      "C": "Only via ALB",
+      "D": "Only public DNS"
+    },
+    "answer": "A",
+    "explanation": "Route 53 cross-region routing सक्षम करते."
+  },
+  {
+    "id": 37,
+    "question": "ECS Service Discovery मध्ये private DNS namespace create करण्यासाठी काय आवश्यक आहे?",
+    "options": {
+      "A": "VPC ID",
+      "B": "Namespace name",
+      "C": "IAM permissions",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "Private namespace create करण्यासाठी सर्व resources आवश्यक आहेत."
+  },
+  {
+    "id": 38,
+    "question": "ECS Service Discovery मध्ये service DNS name बदलल्यास automatic update होतो का?",
+    "options": {
+      "A": "Yes",
+      "B": "No",
+      "C": "Only manually",
+      "D": "Only with ALB"
+    },
+    "answer": "A",
+    "explanation": "DNS records dynamically update होतात."
+  },
+  {
+    "id": 39,
+    "question": "ECS Service Discovery मध्ये SRV records कोणत्या कामासाठी?",
+    "options": {
+      "A": "Port number आणि protocol माहिती provide करण्यासाठी",
+      "B": "Billing",
+      "C": "IAM roles",
+      "D": "VPC routing"
+    },
+    "answer": "A",
+    "explanation": "SRV records service host, port आणि protocol provide करतात."
+  },
+  {
+    "id": 40,
+    "question": "ECS Service Discovery मध्ये task health unhealthy झाल्यास DNS entry काय होते?",
+    "options": {
+      "A": "Entry remains",
+      "B": "Entry removed or excluded",
+      "C": "Manual cleanup required",
+      "D": "Task stops only"
+    },
+    "answer": "B",
+    "explanation": "Unhealthy endpoints automatically DNS entry मधून exclude होतात."
+  },
+  {
+    "id": 41,
+    "question": "ECS Service Discovery मध्ये tasks scaling चा DNS वर परिणाम कसा?",
+    "options": {
+      "A": "DNS automatically update",
+      "B": "Manual update required",
+      "C": "No effect",
+      "D": "Only with ALB"
+    },
+    "answer": "A",
+    "explanation": "Scaling changes automatically DNS records मध्ये reflect होतात."
+  },
+  {
+    "id": 42,
+    "question": "ECS Service Discovery मध्ये service discovery enable न केल्यास?",
+    "options": {
+      "A": "Tasks DNS name use करू शकत नाहीत",
+      "B": "Tasks manually communicate करावे लागतात",
+      "C": "ALB traffic still works",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "Without service discovery, DNS based communication fails, manual IP use आवश्यक आणि ALB independent आहे."
+  },
+  {
+    "id": 43,
+    "question": "ECS Service Discovery मध्ये namespace delete केल्यास?",
+    "options": {
+      "A": "All associated services deregister होतात",
+      "B": "Nothing changes",
+      "C": "Manual cleanup required",
+      "D": "ALB stops working"
+    },
+    "answer": "A",
+    "explanation": "Namespace delete केल्यास त्या namespace मधील सर्व services deregister होतात."
+  },
+  {
+    "id": 44,
+    "question": "ECS Service Discovery मध्ये DNS caching का महत्वाचे आहे?",
+    "options": {
+      "A": "Reduce latency and improve resolution efficiency",
+      "B": "Billing purposes",
+      "C": "IAM roles",
+      "D": "CloudWatch only"
+    },
+    "answer": "A",
+    "explanation": "DNS caching query latency कमी करते आणि efficiency वाढवते."
+  },
+  {
+    "id": 45,
+    "question": "ECS Service Discovery मध्ये namespace types किती आहेत?",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": "B",
+    "explanation": "Private आणि Public DNS namespaces आहेत."
+  },
+  {
+    "id": 46,
+    "question": "ECS Service Discovery मध्ये namespace globally unique असणे आवश्यक आहे का?",
+    "options": {
+      "A": "Yes, for public namespace",
+      "B": "No, private namespace only unique in VPC",
+      "C": "Always unique",
+      "D": "Optional"
+    },
+    "answer": "B",
+    "explanation": "Private namespace VPC-specific असते, public namespace globally unique असणे आवश्यक आहे."
+  },
+  {
+    "id": 47,
+    "question": "ECS Service Discovery मध्ये tasks communicate कसे करतात?",
+    "options": {
+      "A": "Static IP only",
+      "B": "DNS name from service discovery",
+      "C": "Manual environment variable",
+      "D": "CloudWatch logs"
+    },
+    "answer": "B",
+    "explanation": "Tasks DNS name वापरून dynamically communicate करतात."
+  },
+  {
+    "id": 48,
+    "question": "ECS Service Discovery मध्ये service versioning कसे manage करतात?",
+    "options": {
+      "A": "Using custom attributes or tags",
+      "B": "CloudWatch only",
+      "C": "IAM policies",
+      "D": "Manual IP entry"
+    },
+    "answer": "A",
+    "explanation": "Versioning service metadata किंवा custom attributes मध्ये ठेवता येतो."
+  },
+  {
+    "id": 49,
+    "question": "ECS Service Discovery मध्ये cross-region failover कसे achieve करतात?",
+    "options": {
+      "A": "Route 53 latency-based routing",
+      "B": "ALB only",
+      "C": "Manual DNS updates",
+      "D": "CloudWatch events"
+    },
+    "answer": "A",
+    "explanation": "Route 53 latency-based routing cross-region failover सक्षम करते."
+  },
+  {
+    "id": 50,
+    "question": "ECS Service Discovery मध्ये service discovery rate limit कधी लागतो?",
+    "options": {
+      "A": "Excessive DNS queries over short period",
+      "B": "Tasks scale up",
+      "C": "VPC peering",
+      "D": "IAM role changes"
+    },
+    "answer": "A",
+    "explanation": "Excessive DNS queries rate limiting trigger करतात."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

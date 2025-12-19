@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Lightshell MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "AWS Lightsail म्हणजे काय?",
+    "options": {
+      "A": "Fully managed Kubernetes service",
+      "B": "Simple virtual private server (VPS) service",
+      "C": "Serverless compute service",
+      "D": "Big data analytics service"
+    },
+    "answer": "B",
+    "explanation": "Lightsail हे simple VPS सेवा आहे, ज्यामध्ये pre-configured virtual servers, storage आणि networking मिळतात."
+  },
+  {
+    "id": 2,
+    "question": "Lightsail मुख्यतः कोणत्या users साठी design केले आहे?",
+    "options": {
+      "A": "Enterprise HPC workloads",
+      "B": "Beginners आणि small projects",
+      "C": "GPU-intensive workloads",
+      "D": "High-frequency trading"
+    },
+    "answer": "B",
+    "explanation": "Lightsail beginners आणि small scale projects साठी सोपी आणि budget-friendly आहे."
+  },
+  {
+    "id": 3,
+    "question": "Lightsail instance setup करताना कोणत्या OS options उपलब्ध आहेत?",
+    "options": {
+      "A": "Linux only",
+      "B": "Windows only",
+      "C": "Linux आणि Windows दोन्ही",
+      "D": "macOS"
+    },
+    "answer": "C",
+    "explanation": "Lightsail Linux आणि Windows VPS दोन्हीसाठी available आहे."
+  },
+  {
+    "id": 4,
+    "question": "Lightsail मध्ये pre-configured application stacks काय आहेत?",
+    "options": {
+      "A": "WordPress, Drupal, Magento",
+      "B": "Only WordPress",
+      "C": "EC2, RDS, Lambda",
+      "D": "Only custom OS"
+    },
+    "answer": "A",
+    "explanation": "Lightsail pre-configured application stacks मध्ये popular apps जसे WordPress, Drupal, Magento इत्यादी आहेत."
+  },
+  {
+    "id": 5,
+    "question": "Lightsail pricing कशी आहे?",
+    "options": {
+      "A": "Pay-as-you-go hourly only",
+      "B": "Simple monthly flat rate",
+      "C": "Spot bidding",
+      "D": "Reserved only"
+    },
+    "answer": "B",
+    "explanation": "Lightsail simple monthly flat-rate pricing offer करते."
+  },
+  {
+    "id": 6,
+    "question": "Lightsail instance primary storage कोणता आहे?",
+    "options": {
+      "A": "EBS volumes",
+      "B": "S3 buckets",
+      "C": "Ephemeral SSD included",
+      "D": "Glacier"
+    },
+    "answer": "C",
+    "explanation": "Lightsail instances primary storage ephemeral SSD आहे."
+  },
+  {
+    "id": 7,
+    "question": "Lightsail static IP feature का उपयुक्त आहे?",
+    "options": {
+      "A": "High-speed networking",
+      "B": "Permanent IP for instances",
+      "C": "Free DNS",
+      "D": "Backup storage"
+    },
+    "answer": "B",
+    "explanation": "Static IP instance ला permanent IP assign करण्यासाठी वापरला जातो."
+  },
+  {
+    "id": 8,
+    "question": "Lightsail DNS management कसा प्रदान करतो?",
+    "options": {
+      "A": "Only Route53 integration",
+      "B": "Built-in DNS management",
+      "C": "Third-party DNS only",
+      "D": "DNS नाही"
+    },
+    "answer": "B",
+    "explanation": "Lightsail built-in DNS management feature देते."
+  },
+  {
+    "id": 9,
+    "question": "Lightsail मध्ये snapshot feature काय आहे?",
+    "options": {
+      "A": "Live migration",
+      "B": "Backup instance images",
+      "C": "Monitoring CPU only",
+      "D": "Static IP allocation"
+    },
+    "answer": "B",
+    "explanation": "Snapshot feature instance किंवा disk चे backup images create करण्यासाठी वापरले जाते."
+  },
+  {
+    "id": 10,
+    "question": "Lightsail instance scale करण्यासाठी काय करता येते?",
+    "options": {
+      "A": "Direct auto-scaling like EC2",
+      "B": "Manually upgrade plans",
+      "C": "Spot instance scaling",
+      "D": "Lambda triggers"
+    },
+    "answer": "B",
+    "explanation": "Lightsail automatic scaling नाही; manually instance plan upgrade करावे लागते."
+  },
+  {
+    "id": 11,
+    "question": "Lightsail database options काय आहेत?",
+    "options": {
+      "A": "Managed relational databases",
+      "B": "Only EC2 databases",
+      "C": "Serverless RDS only",
+      "D": "DynamoDB only"
+    },
+    "answer": "A",
+    "explanation": "Lightsail managed relational databases support करते जसे MySQL, PostgreSQL."
+  },
+  {
+    "id": 12,
+    "question": "Lightsail container service कसा वापरतात?",
+    "options": {
+      "A": "EC2 only",
+      "B": "Deploy Docker containers easily",
+      "C": "Spot container service",
+      "D": "Lambda integration only"
+    },
+    "answer": "B",
+    "explanation": "Lightsail container service allows easy Docker container deployments."
+  },
+  {
+    "id": 13,
+    "question": "Lightsail monitoring feature काय provide करते?",
+    "options": {
+      "A": "Only CPU metrics",
+      "B": "Basic metrics (CPU, Network, Disk)",
+      "C": "Advanced CloudWatch only",
+      "D": "No monitoring"
+    },
+    "answer": "B",
+    "explanation": "Lightsail basic monitoring provide करते: CPU, network, disk utilization."
+  },
+  {
+    "id": 14,
+    "question": "Lightsail VPN connectivity support करते का?",
+    "options": {
+      "A": "होय, site-to-site VPN",
+      "B": "नाही",
+      "C": "Only client VPN",
+      "D": "Only VPC peering"
+    },
+    "answer": "A",
+    "explanation": "Lightsail site-to-site VPN connectivity support करते."
+  },
+  {
+    "id": 15,
+    "question": "Lightsail instances EC2 security groups वापरतात का?",
+    "options": {
+      "A": "होय, same as EC2",
+      "B": "No, Lightsail simplified firewall",
+      "C": "Only for database",
+      "D": "Only for containers"
+    },
+    "answer": "B",
+    "explanation": "Lightsail firewall simplified आहे, traditional EC2 security groups नाही."
+  },
+  {
+    "id": 16,
+    "question": "Lightsail cost predictability कशी आहे?",
+    "options": {
+      "A": "Hourly unpredictable",
+      "B": "Flat monthly pricing, predictable",
+      "C": "Spot-based bidding",
+      "D": "Reserved only"
+    },
+    "answer": "B",
+    "explanation": "Lightsail flat monthly plans offer predictable cost."
+  },
+  {
+    "id": 17,
+    "question": "Lightsail instance cloning कसा होतो?",
+    "options": {
+      "A": "Manual snapshot restore",
+      "B": "Automatic multi-region clone",
+      "C": "Spot instances only",
+      "D": "Lambda trigger needed"
+    },
+    "answer": "A",
+    "explanation": "Instance clone करण्यासाठी snapshot create करून restore करावे लागते."
+  },
+  {
+    "id": 18,
+    "question": "Lightsail object storage काय provide करते?",
+    "options": {
+      "A": "S3 buckets directly",
+      "B": "Simple object storage compatible with S3",
+      "C": "EBS volumes",
+      "D": "Glacier only"
+    },
+    "answer": "B",
+    "explanation": "Lightsail simple object storage S3-compatible आहे."
+  },
+  {
+    "id": 19,
+    "question": "Lightsail CDN support कसा मिळतो?",
+    "options": {
+      "A": "Integrated CloudFront distribution",
+      "B": "No CDN support",
+      "C": "Only third-party CDN",
+      "D": "Lambda@Edge only"
+    },
+    "answer": "A",
+    "explanation": "Lightsail CloudFront distribution easily attach करून CDN support देतो."
+  },
+  {
+    "id": 20,
+    "question": "Lightsail instance shutdown कसा करतात?",
+    "options": {
+      "A": "Automatic after idle",
+      "B": "Manual stop or reboot",
+      "C": "Lambda trigger only",
+      "D": "Not allowed"
+    },
+    "answer": "B",
+    "explanation": "Lightsail instances manually stop किंवा reboot करता येतात."
+  },
+  {
+    "id": 21,
+    "question": "Lightsail instance plans मध्ये RAM आणि CPU allocation कसे define होते?",
+    "options": {
+      "A": "Fixed per plan",
+      "B": "Dynamic based on usage",
+      "C": "Only CPU flexible",
+      "D": "Only RAM flexible"
+    },
+    "answer": "A",
+    "explanation": "Lightsail plans fixed RAM आणि CPU resources सह येतात."
+  },
+  {
+    "id": 22,
+    "question": "Lightsail SSH access कसा मिळतो?",
+    "options": {
+      "A": "Browser-based SSH client किंवा key pair",
+      "B": "Only password-based",
+      "C": "Only Windows RDP",
+      "D": "Not available"
+    },
+    "answer": "A",
+    "explanation": "Lightsail instances browser-based SSH client किंवा key pair वापरून access करता येतात."
+  },
+  {
+    "id": 23,
+    "question": "Lightsail instances public IP किती मिळतो?",
+    "options": {
+      "A": "Dynamic by default, static optional",
+      "B": "Always static",
+      "C": "No public IP",
+      "D": "Only private IP"
+    },
+    "answer": "A",
+    "explanation": "Lightsail default dynamic public IP देते; static IP separately assign करता येतो."
+  },
+  {
+    "id": 24,
+    "question": "Lightsail database auto-backup support करते का?",
+    "options": {
+      "A": "होय, daily snapshots",
+      "B": "No backup",
+      "C": "Manual backup only",
+      "D": "Hourly only"
+    },
+    "answer": "A",
+    "explanation": "Lightsail managed databases automatic daily snapshot backup support करतात."
+  },
+  {
+    "id": 25,
+    "question": "Lightsail container deployments किती instances run करतात?",
+    "options": {
+      "A": "Single container instance only",
+      "B": "Multiple containers with load balancing",
+      "C": "Spot containers only",
+      "D": "Lambda-managed containers"
+    },
+    "answer": "B",
+    "explanation": "Lightsail container service multiple container instances deploy करून load balancing करू शकते."
+  },
+  {
+    "id": 26,
+    "question": "Lightsail firewall rules किती प्रकारचे असतात?",
+    "options": {
+      "A": "Allow and Deny traffic per port",
+      "B": "EC2 security groups only",
+      "C": "Only full open or closed",
+      "D": "None"
+    },
+    "answer": "A",
+    "explanation": "Lightsail firewall ports open/close करण्यासाठी allow/deny rules provide करते."
+  },
+  {
+    "id": 27,
+    "question": "Lightsail monitoring alert कसे configure करतात?",
+    "options": {
+      "A": "Via CloudWatch alarms",
+      "B": "Not possible",
+      "C": "Lambda triggers only",
+      "D": "SNS only"
+    },
+    "answer": "A",
+    "explanation": "Lightsail metrics CloudWatch alarms वापरून alerts configure करता येतात."
+  },
+  {
+    "id": 28,
+    "question": "Lightsail snapshots किती region मध्ये restore करता येतात?",
+    "options": {
+      "A": "Only same region",
+      "B": "Multiple regions supported",
+      "C": "Single AZ only",
+      "D": "Not allowed"
+    },
+    "answer": "B",
+    "explanation": "Lightsail snapshots दुसऱ्या region मध्ये copy करून restore करता येतात."
+  },
+  {
+    "id": 29,
+    "question": "Lightsail instances auto-update OS करतात का?",
+    "options": {
+      "A": "होय, fully automatic",
+      "B": "Manual OS update required",
+      "C": "Only security patches",
+      "D": "Not possible"
+    },
+    "answer": "B",
+    "explanation": "Lightsail OS updates manually handle करावे लागतात."
+  },
+  {
+    "id": 30,
+    "question": "Lightsail CDN performance कशी वाढवते?",
+    "options": {
+      "A": "Content caching at edge locations",
+      "B": "Higher RAM instances",
+      "C": "Auto-scaling CPU",
+      "D": "Disk I/O optimization"
+    },
+    "answer": "A",
+    "explanation": "Lightsail CloudFront distribution content caching करून latency कमी करते."
+  },
+  {
+    "id": 31,
+    "question": "Lightsail networking में virtual private cloud (VPC) integration आहे का?",
+    "options": {
+      "A": "होय, simplified VPC",
+      "B": "No VPC",
+      "C": "Only EC2 VPC",
+      "D": "VPN only"
+    },
+    "answer": "A",
+    "explanation": "Lightsail instances simplified VPC networking मध्ये work करतात."
+  },
+  {
+    "id": 32,
+    "question": "Lightsail database instance upgrade कसे करता येते?",
+    "options": {
+      "A": "Manual scale up plan",
+      "B": "Automatic scaling like RDS",
+      "C": "Not possible",
+      "D": "Lambda triggers"
+    },
+    "answer": "A",
+    "explanation": "Lightsail databases manually higher plan मध्ये upgrade करावे लागतात."
+  },
+  {
+    "id": 33,
+    "question": "Lightsail instance stop केल्यावर billing कसा चालतो?",
+    "options": {
+      "A": "No billing for stopped instance",
+      "B": "Storage continues billing",
+      "C": "Full compute charge",
+      "D": "Only static IP charges"
+    },
+    "answer": "B",
+    "explanation": "Stopped instances compute billing बंद होते, पण attached storage charges चालू राहतात."
+  },
+  {
+    "id": 34,
+    "question": "Lightsail object storage bucket versioning support करते का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही",
+      "C": "Only manual versioning",
+      "D": "S3 integration needed"
+    },
+    "answer": "A",
+    "explanation": "Lightsail object storage S3-compatible, versioning support करते."
+  },
+  {
+    "id": 35,
+    "question": "Lightsail load balancer feature कशासाठी वापरतात?",
+    "options": {
+      "A": "Distribute traffic across multiple instances",
+      "B": "Increase storage",
+      "C": "Backup instances",
+      "D": "Monitoring CPU"
+    },
+    "answer": "A",
+    "explanation": "Lightsail load balancer multiple instances traffic evenly distribute करतो."
+  },
+  {
+    "id": 36,
+    "question": "Lightsail container deployments auto-scale करतात का?",
+    "options": {
+      "A": "होय, automatically",
+      "B": "नाही, manually scale करावे लागते",
+      "C": "Only during traffic spikes",
+      "D": "Only with Lambda"
+    },
+    "answer": "B",
+    "explanation": "Lightsail container service manually scaling support करतो, automatic नाही."
+  },
+  {
+    "id": 37,
+    "question": "Lightsail pricing plans कोणत्या components cover करतात?",
+    "options": {
+      "A": "Compute, SSD storage, data transfer",
+      "B": "Compute only",
+      "C": "Storage only",
+      "D": "Networking only"
+    },
+    "answer": "A",
+    "explanation": "Lightsail plans compute, SSD storage, data transfer साठी flat monthly rate cover करतात."
+  },
+  {
+    "id": 38,
+    "question": "Lightsail instance snapshot restore केल्यावर original IP मिळतो का?",
+    "options": {
+      "A": "होय, automatically",
+      "B": "नाही, new IP assign होते",
+      "C": "Only static IP restore",
+      "D": "Depends on region"
+    },
+    "answer": "B",
+    "explanation": "Snapshot restore केल्यावर new public IP assign होते; static IP separately attach करावी लागते."
+  },
+  {
+    "id": 39,
+    "question": "Lightsail VPN connectivity support कोणत्या प्रकारचे आहे?",
+    "options": {
+      "A": "Site-to-site VPN",
+      "B": "Client VPN only",
+      "C": "No VPN support",
+      "D": "Only VPC peering"
+    },
+    "answer": "A",
+    "explanation": "Lightsail site-to-site VPN connection support करतो."
+  },
+  {
+    "id": 40,
+    "question": "Lightsail server instance migrate करण्याचा easiest method काय आहे?",
+    "options": {
+      "A": "Snapshot create आणि restore in new instance",
+      "B": "Direct migrate button",
+      "C": "Export to S3 and import",
+      "D": "Not possible"
+    },
+    "answer": "A",
+    "explanation": "Snapshot create करून restore करणे Lightsail instance migrate करण्याचा easiest method आहे."
+  },
+  {
+    "id": 41,
+    "question": "Lightsail container service load balancing support करते का?",
+    "options": {
+      "A": "होय, built-in load balancing",
+      "B": "No, single container only",
+      "C": "Only EC2 integration",
+      "D": "Only with CloudFront"
+    },
+    "answer": "A",
+    "explanation": "Lightsail container service built-in load balancing support करते."
+  },
+  {
+    "id": 42,
+    "question": "Lightsail SSH keys management कसे केले जाते?",
+    "options": {
+      "A": "Web console for key pair",
+      "B": "Manual key upload only",
+      "C": "No SSH support",
+      "D": "AWS KMS only"
+    },
+    "answer": "A",
+    "explanation": "Lightsail SSH keys console मधून manage करता येतात."
+  },
+  {
+    "id": 43,
+    "question": "Lightsail monitoring metrics update किती वेळात होते?",
+    "options": {
+      "A": "Every minute",
+      "B": "Every 5 minutes",
+      "C": "Hourly",
+      "D": "Daily"
+    },
+    "answer": "B",
+    "explanation": "Lightsail metrics default 5-minute intervals मध्ये update होतात."
+  },
+  {
+    "id": 44,
+    "question": "Lightsail object storage data transfer charges कसे आहेत?",
+    "options": {
+      "A": "Included in plan up to limit",
+      "B": "Always free",
+      "C": "Hourly billed",
+      "D": "Only inbound traffic free"
+    },
+    "answer": "A",
+    "explanation": "Lightsail storage plans data transfer included up to monthly limit."
+  },
+  {
+    "id": 45,
+    "question": "Lightsail instance firewall rule बदलताना कोणत्या port configure करता येतो?",
+    "options": {
+      "A": "Specific TCP/UDP port",
+      "B": "Only all ports open",
+      "C": "Only HTTP/HTTPS",
+      "D": "Cannot change"
+    },
+    "answer": "A",
+    "explanation": "Lightsail firewall allows specific TCP/UDP port configuration."
+  },
+  {
+    "id": 46,
+    "question": "Lightsail instance backup scheduling कसे केले जाते?",
+    "options": {
+      "A": "Automatic daily snapshots",
+      "B": "Only manual snapshots",
+      "C": "Hourly snapshots automatically",
+      "D": "Not supported"
+    },
+    "answer": "A",
+    "explanation": "Lightsail daily automatic snapshots schedule करण्याचा option देते."
+  },
+  {
+    "id": 47,
+    "question": "Lightsail object storage S3-compatible आहे का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही",
+      "C": "Only partial S3 API",
+      "D": "Only AWS proprietary"
+    },
+    "answer": "A",
+    "explanation": "Lightsail object storage fully S3-compatible आहे."
+  },
+  {
+    "id": 48,
+    "question": "Lightsail instance plans change कधी करता येतात?",
+    "options": {
+      "A": "Any time manually",
+      "B": "Only yearly",
+      "C": "Automatic monthly",
+      "D": "Not possible"
+    },
+    "answer": "A",
+    "explanation": "Lightsail instances manually anytime higher/lower plan मध्ये upgrade/downscale करता येतात."
+  },
+  {
+    "id": 49,
+    "question": "Lightsail container service logs access कसे मिळते?",
+    "options": {
+      "A": "Web console or API",
+      "B": "CloudWatch only",
+      "C": "Not available",
+      "D": "Lambda triggers only"
+    },
+    "answer": "A",
+    "explanation": "Lightsail container logs console किंवा API द्वारे access करता येतात."
+  },
+  {
+    "id": 50,
+    "question": "Lightsail instance delete केल्यावर snapshot retain करता येतो का?",
+    "options": {
+      "A": "होय, optional retain",
+      "B": "नाही, automatically deleted",
+      "C": "Only with backup plan",
+      "D": "Depends on region"
+    },
+    "answer": "A",
+    "explanation": "Lightsail instance delete करताना snapshot retain करण्याचा option आहे."
+  }
+]
+;
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

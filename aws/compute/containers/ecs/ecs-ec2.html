@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>ECS on EC2 MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "Amazon ECS on EC2 म्हणजे काय?",
+    "options": {
+      "A": "Serverless container service",
+      "B": "EC2 instances वर containers चालवण्याची service",
+      "C": "Virtual machine service",
+      "D": "Only Docker registry"
+    },
+    "answer": "B",
+    "explanation": "ECS on EC2 मध्ये containers हे EC2 instances वर चालतात."
+  },
+  {
+    "id": 2,
+    "question": "ECS on EC2 मध्ये underlying infrastructure कोण manage करतो?",
+    "options": {
+      "A": "AWS पूर्णपणे",
+      "B": "User (EC2 instances)",
+      "C": "ECS agent",
+      "D": "Load Balancer"
+    },
+    "answer": "B",
+    "explanation": "ECS on EC2 मध्ये EC2 instances user manage करतो."
+  },
+  {
+    "id": 3,
+    "question": "ECS Cluster म्हणजे काय?",
+    "options": {
+      "A": "Single container",
+      "B": "Group of EC2 instances किंवा capacity",
+      "C": "IAM group",
+      "D": "Security group"
+    },
+    "answer": "B",
+    "explanation": "ECS Cluster म्हणजे ECS resources चा logical group."
+  },
+  {
+    "id": 4,
+    "question": "ECS on EC2 मध्ये container कुठे run होतो?",
+    "options": {
+      "A": "Lambda",
+      "B": "Fargate",
+      "C": "EC2 instances",
+      "D": "S3"
+    },
+    "answer": "C",
+    "explanation": "ECS on EC2 मध्ये containers EC2 instances वर run होतात."
+  },
+  {
+    "id": 5,
+    "question": "ECS Task Definition म्हणजे काय?",
+    "options": {
+      "A": "Cluster configuration",
+      "B": "Container blueprint",
+      "C": "Load balancer rule",
+      "D": "Auto Scaling policy"
+    },
+    "answer": "B",
+    "explanation": "Task Definition मध्ये container image, CPU, memory इ. define असते."
+  },
+  {
+    "id": 6,
+    "question": "Task Definition मध्ये कोणती माहिती असते?",
+    "options": {
+      "A": "Container image",
+      "B": "CPU आणि Memory",
+      "C": "Port mappings",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "Task Definition container ची पूर्ण configuration ठेवते."
+  },
+  {
+    "id": 7,
+    "question": "ECS Task म्हणजे काय?",
+    "options": {
+      "A": "Running container instance",
+      "B": "Running instance of Task Definition",
+      "C": "EC2 instance",
+      "D": "Cluster"
+    },
+    "answer": "B",
+    "explanation": "Task म्हणजे Task Definition चा running instance."
+  },
+  {
+    "id": 8,
+    "question": "ECS Service कशासाठी वापरली जाते?",
+    "options": {
+      "A": "One-time task",
+      "B": "Long-running applications manage करण्यासाठी",
+      "C": "Image storage",
+      "D": "Networking"
+    },
+    "answer": "B",
+    "explanation": "Service ensure करते की required tasks कायम चालू राहतील."
+  },
+  {
+    "id": 9,
+    "question": "ECS on EC2 मध्ये किती प्रकारचे launch types आहेत?",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": "B",
+    "explanation": "EC2 आणि Fargate असे 2 launch types आहेत."
+  },
+  {
+    "id": 10,
+    "question": "ECS on EC2 मध्ये ECS Agent कशासाठी असतो?",
+    "options": {
+      "A": "Billing",
+      "B": "Cluster सोबत EC2 communicate करण्यासाठी",
+      "C": "Load balancing",
+      "D": "Monitoring"
+    },
+    "answer": "B",
+    "explanation": "ECS Agent EC2 instance ला ECS cluster शी जोडतो."
+  },
+  {
+    "id": 11,
+    "question": "ECS optimized AMI म्हणजे काय?",
+    "options": {
+      "A": "General purpose AMI",
+      "B": "ECS agent pre-installed AMI",
+      "C": "Windows AMI only",
+      "D": "Encrypted AMI"
+    },
+    "answer": "B",
+    "explanation": "ECS optimized AMI मध्ये ECS agent आणि Docker pre-installed असतात."
+  },
+  {
+    "id": 12,
+    "question": "ECS on EC2 मध्ये Auto Scaling कसे होते?",
+    "options": {
+      "A": "Manual only",
+      "B": "EC2 Auto Scaling Groups वापरून",
+      "C": "Lambda",
+      "D": "CloudFront"
+    },
+    "answer": "B",
+    "explanation": "EC2 Auto Scaling Groups वापरून capacity scale होते."
+  },
+  {
+    "id": 13,
+    "question": "ECS Service Auto Scaling कशावर आधारित असते?",
+    "options": {
+      "A": "CPU/Memory utilization",
+      "B": "Custom metrics",
+      "C": "CloudWatch alarms",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "ECS Service Auto Scaling विविध metrics वापरते."
+  },
+  {
+    "id": 14,
+    "question": "ECS on EC2 मध्ये Load Balancer वापरता येतो का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only Classic ELB",
+      "D": "Only NLB"
+    },
+    "answer": "B",
+    "explanation": "ALB/NLB वापरून ECS services expose करता येतात."
+  },
+  {
+    "id": 15,
+    "question": "ECS on EC2 मध्ये networking mode कोणते असू शकतात?",
+    "options": {
+      "A": "bridge",
+      "B": "host",
+      "C": "awsvpc",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "ECS on EC2 मध्ये multiple networking modes supported आहेत."
+  },
+  {
+    "id": 16,
+    "question": "awsvpc network mode चा फायदा काय आहे?",
+    "options": {
+      "A": "Shared IP",
+      "B": "Each task ला dedicated ENI",
+      "C": "No security groups",
+      "D": "Lower cost"
+    },
+    "answer": "B",
+    "explanation": "awsvpc mode मध्ये प्रत्येक task ला स्वतःचा ENI मिळतो."
+  },
+  {
+    "id": 17,
+    "question": "ECS on EC2 मध्ये IAM Role for Task कशासाठी असतो?",
+    "options": {
+      "A": "EC2 access",
+      "B": "Container ला AWS services access देण्यासाठी",
+      "C": "Billing",
+      "D": "Monitoring"
+    },
+    "answer": "B",
+    "explanation": "IAM Role for Task मुळे container AWS services access करू शकतो."
+  },
+  {
+    "id": 18,
+    "question": "ECS on EC2 मध्ये container images कुठून pull होतात?",
+    "options": {
+      "A": "S3",
+      "B": "Amazon ECR",
+      "C": "Docker Hub",
+      "D": "B आणि C दोन्ही"
+    },
+    "answer": "D",
+    "explanation": "Images ECR किंवा public/private registries मधून pull होतात."
+  },
+  {
+    "id": 19,
+    "question": "ECS on EC2 मध्ये logging कसे होते?",
+    "options": {
+      "A": "Local files only",
+      "B": "CloudWatch Logs",
+      "C": "S3",
+      "D": "B आणि C दोन्ही"
+    },
+    "answer": "B",
+    "explanation": "CloudWatch Logs ECS container logs साठी वापरले जातात."
+  },
+  {
+    "id": 20,
+    "question": "ECS on EC2 मध्ये task placement strategy म्हणजे काय?",
+    "options": {
+      "A": "Billing strategy",
+      "B": "Tasks कुठे place करायचे याचे rules",
+      "C": "Security policy",
+      "D": "Network routing"
+    },
+    "answer": "B",
+    "explanation": "Placement strategy task distribution ठरवते."
+  },
+  {
+    "id": 21,
+    "question": "ECS task placement strategies कोणत्या आहेत?",
+    "options": {
+      "A": "binpack",
+      "B": "spread",
+      "C": "random",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "ECS multiple placement strategies support करते."
+  },
+  {
+    "id": 22,
+    "question": "binpack strategy कशासाठी वापरतात?",
+    "options": {
+      "A": "High availability",
+      "B": "Cost optimization",
+      "C": "Security",
+      "D": "Networking"
+    },
+    "answer": "B",
+    "explanation": "binpack instances efficiently वापरून cost कमी करते."
+  },
+  {
+    "id": 23,
+    "question": "spread strategy कशासाठी वापरतात?",
+    "options": {
+      "A": "Cost saving",
+      "B": "Fault tolerance",
+      "C": "Faster deployment",
+      "D": "Logging"
+    },
+    "answer": "B",
+    "explanation": "spread strategy tasks AZ/instances मध्ये evenly distribute करते."
+  },
+  {
+    "id": 24,
+    "question": "ECS on EC2 मध्ये volumes कोणते support होतात?",
+    "options": {
+      "A": "EBS",
+      "B": "EFS",
+      "C": "Docker volumes",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "ECS on EC2 मध्ये multiple volume types supported आहेत."
+  },
+  {
+    "id": 25,
+    "question": "ECS on EC2 मध्ये persistent storage साठी काय वापरावे?",
+    "options": {
+      "A": "Instance storage",
+      "B": "EFS",
+      "C": "Temporary volume",
+      "D": "Memory"
+    },
+    "answer": "B",
+    "explanation": "EFS shared आणि persistent storage देते."
+  },
+  {
+    "id": 26,
+    "question": "ECS on EC2 मध्ये blue/green deployment कसे करता येते?",
+    "options": {
+      "A": "Manual",
+      "B": "ALB target groups वापरून",
+      "C": "Only DNS",
+      "D": "Not possible"
+    },
+    "answer": "B",
+    "explanation": "ALB आणि multiple target groups वापरून blue/green deployment करता येते."
+  },
+  {
+    "id": 27,
+    "question": "ECS on EC2 मध्ये rolling update म्हणजे काय?",
+    "options": {
+      "A": "All tasks stop",
+      "B": "Gradually new tasks start करणे",
+      "C": "Cluster shutdown",
+      "D": "AMI update"
+    },
+    "answer": "B",
+    "explanation": "Rolling update मध्ये tasks हळूहळू replace होतात."
+  },
+  {
+    "id": 28,
+    "question": "ECS on EC2 मध्ये capacity provider म्हणजे काय?",
+    "options": {
+      "A": "Load balancer",
+      "B": "EC2 capacity manage करणारी abstraction",
+      "C": "IAM role",
+      "D": "Task definition"
+    },
+    "answer": "B",
+    "explanation": "Capacity providers ECS ला EC2 capacity manage करायला मदत करतात."
+  },
+  {
+    "id": 29,
+    "question": "ECS on EC2 मध्ये Spot Instances वापरता येतात का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only On-Demand",
+      "D": "Only Reserved"
+    },
+    "answer": "B",
+    "explanation": "Spot Instances वापरून ECS cost optimize करता येते."
+  },
+  {
+    "id": 30,
+    "question": "ECS on EC2 मध्ये interruption handle कसे करतात?",
+    "options": {
+      "A": "Ignore",
+      "B": "Task draining",
+      "C": "Manual restart",
+      "D": "Disable scaling"
+    },
+    "answer": "B",
+    "explanation": "Task draining मुळे Spot interruption graceful होते."
+  },
+  {
+    "id": 31,
+    "question": "ECS on EC2 मध्ये security groups कुठे apply होतात?",
+    "options": {
+      "A": "Only EC2",
+      "B": "Only Task",
+      "C": "EC2 आणि awsvpc tasks",
+      "D": "IAM only"
+    },
+    "answer": "C",
+    "explanation": "awsvpc mode मध्ये tasks ला security groups attach होतात."
+  },
+  {
+    "id": 32,
+    "question": "ECS on EC2 मध्ये monitoring कसे करता येते?",
+    "options": {
+      "A": "CloudWatch",
+      "B": "Container Insights",
+      "C": "Logs",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "CloudWatch आणि Container Insights monitoring साठी वापरतात."
+  },
+  {
+    "id": 33,
+    "question": "ECS Container Insights कशासाठी वापरले जाते?",
+    "options": {
+      "A": "Billing",
+      "B": "Detailed metrics आणि logs",
+      "C": "Security",
+      "D": "Networking"
+    },
+    "answer": "B",
+    "explanation": "Container Insights detailed ECS metrics देते."
+  },
+  {
+    "id": 34,
+    "question": "ECS on EC2 मध्ये stateful applications चालू शकतात का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only stateless",
+      "D": "Only databases"
+    },
+    "answer": "B",
+    "explanation": "Proper storage वापरल्यास stateful apps चालू शकतात."
+  },
+  {
+    "id": 35,
+    "question": "ECS on EC2 मध्ये maintenance कोण करतो?",
+    "options": {
+      "A": "AWS",
+      "B": "User",
+      "C": "ECS Service",
+      "D": "Load Balancer"
+    },
+    "answer": "B",
+    "explanation": "EC2 patching आणि maintenance user करतो."
+  },
+  {
+    "id": 36,
+    "question": "ECS on EC2 आणि Fargate मधील मुख्य फरक काय आहे?",
+    "options": {
+      "A": "Pricing",
+      "B": "Infrastructure management",
+      "C": "Networking",
+      "D": "Logging"
+    },
+    "answer": "B",
+    "explanation": "EC2 मध्ये infra user manage करतो, Fargate serverless आहे."
+  },
+  {
+    "id": 37,
+    "question": "ECS on EC2 मध्ये maximum control कुठे मिळतो?",
+    "options": {
+      "A": "Networking",
+      "B": "Instance types आणि OS",
+      "C": "Storage",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "EC2 launch type मध्ये full control मिळतो."
+  },
+  {
+    "id": 38,
+    "question": "ECS on EC2 मध्ये cost कशावर अवलंबून असतो?",
+    "options": {
+      "A": "Number of containers",
+      "B": "EC2 instances आणि resources",
+      "C": "Task definitions",
+      "D": "IAM roles"
+    },
+    "answer": "B",
+    "explanation": "Cost EC2 instance usage वर आधारित असतो."
+  },
+  {
+    "id": 39,
+    "question": "ECS on EC2 मध्ये cluster scale down केल्यास काय होते?",
+    "options": {
+      "A": "Tasks lost",
+      "B": "Tasks rescheduled",
+      "C": "Service stop",
+      "D": "Data deleted"
+    },
+    "answer": "B",
+    "explanation": "ECS services tasks दुसऱ्या instances वर reschedule करतात."
+  },
+  {
+    "id": 40,
+    "question": "ECS on EC2 मध्ये task failure झाल्यास काय होते?",
+    "options": {
+      "A": "Ignore",
+      "B": "Service नवीन task start करते",
+      "C": "Cluster stop",
+      "D": "Instance reboot"
+    },
+    "answer": "B",
+    "explanation": "Service desired count maintain करण्यासाठी नवीन task start करते."
+  },
+  {
+    "id": 41,
+    "question": "ECS on EC2 मध्ये deployment strategies कोणत्या आहेत?",
+    "options": {
+      "A": "Rolling update",
+      "B": "Blue/Green",
+      "C": "Canary",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "ECS विविध deployment strategies support करते."
+  },
+  {
+    "id": 42,
+    "question": "ECS on EC2 मध्ये secrets कसे manage करतात?",
+    "options": {
+      "A": "Hardcode",
+      "B": "AWS Secrets Manager",
+      "C": "SSM Parameter Store",
+      "D": "B आणि C दोन्ही"
+    },
+    "answer": "D",
+    "explanation": "Secrets Manager आणि Parameter Store वापरले जातात."
+  },
+  {
+    "id": 43,
+    "question": "ECS on EC2 मध्ये container restart policy कुठे define होते?",
+    "options": {
+      "A": "Cluster",
+      "B": "Task Definition",
+      "C": "Service",
+      "D": "EC2 instance"
+    },
+    "answer": "B",
+    "explanation": "Restart behavior Task Definition मध्ये define असते."
+  },
+  {
+    "id": 44,
+    "question": "ECS on EC2 मध्ये high availability कशी मिळते?",
+    "options": {
+      "A": "Single instance",
+      "B": "Multi-AZ आणि multiple instances",
+      "C": "Manual restart",
+      "D": "Snapshots"
+    },
+    "answer": "B",
+    "explanation": "Multi-AZ deployment मुळे high availability मिळते."
+  },
+  {
+    "id": 45,
+    "question": "ECS on EC2 मध्ये container CPU limits कसे लागू होतात?",
+    "options": {
+      "A": "Ignored",
+      "B": "Shared EC2 resources वर",
+      "C": "Dedicated hardware",
+      "D": "Lambda limits"
+    },
+    "answer": "B",
+    "explanation": "Containers EC2 instance चे resources share करतात."
+  },
+  {
+    "id": 46,
+    "question": "ECS on EC2 मध्ये Docker daemon कुठे चालतो?",
+    "options": {
+      "A": "AWS managed",
+      "B": "Inside ECS",
+      "C": "EC2 instance वर",
+      "D": "Client side"
+    },
+    "answer": "C",
+    "explanation": "Docker daemon EC2 instance वर चालतो."
+  },
+  {
+    "id": 47,
+    "question": "ECS on EC2 मध्ये cluster networking कोण manage करतो?",
+    "options": {
+      "A": "AWS only",
+      "B": "User (VPC, subnets)",
+      "C": "ECS agent",
+      "D": "Load balancer"
+    },
+    "answer": "B",
+    "explanation": "VPC आणि subnet configuration user manage करतो."
+  },
+  {
+    "id": 48,
+    "question": "ECS on EC2 मध्ये compliance control जास्त का असतो?",
+    "options": {
+      "A": "Less managed",
+      "B": "More infrastructure control",
+      "C": "No automation",
+      "D": "No scaling"
+    },
+    "answer": "B",
+    "explanation": "EC2 control मुळे compliance requirements पूर्ण करता येतात."
+  },
+  {
+    "id": 49,
+    "question": "ECS on EC2 कुठल्या workloads साठी योग्य आहे?",
+    "options": {
+      "A": "Simple apps only",
+      "B": "High customization आणि control आवश्यक असलेले workloads",
+      "C": "Serverless only",
+      "D": "Short-lived tasks"
+    },
+    "answer": "B",
+    "explanation": "Custom OS, agents, GPU workloads साठी ECS on EC2 योग्य आहे."
+  },
+  {
+    "id": 50,
+    "question": "ECS on EC2 वापरण्याचा मुख्य फायदा काय आहे?",
+    "options": {
+      "A": "No infrastructure management",
+      "B": "Maximum control आणि flexibility",
+      "C": "Only low cost",
+      "D": "No scaling"
+    },
+    "answer": "B",
+    "explanation": "ECS on EC2 मध्ये infrastructure वर पूर्ण control आणि flexibility मिळते."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

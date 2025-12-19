@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Reserved Instance (RI) MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "AWS Reserved Instances (RI) म्हणजे काय?",
+    "options": {
+      "A": "Short-term instances",
+      "B": "Pay-as-you-go instances",
+      "C": "Long-term commitment pricing option",
+      "D": "Free EC2 instances"
+    },
+    "answer": "C",
+    "explanation": "Reserved Instances long-term commitment साठी discount देतात."
+  },
+  {
+    "id": 2,
+    "question": "Reserved Instances साठी commitment period किती असतो?",
+    "options": {
+      "A": "1 month",
+      "B": "6 months",
+      "C": "1 किंवा 3 years",
+      "D": "5 years"
+    },
+    "answer": "C",
+    "explanation": "RI 1 किंवा 3 years साठी available असतात."
+  },
+  {
+    "id": 3,
+    "question": "Reserved Instances वापरण्याचा मुख्य फायदा काय आहे?",
+    "options": {
+      "A": "Highest flexibility",
+      "B": "Lowest cost compared to On-Demand",
+      "C": "No commitment",
+      "D": "Free storage"
+    },
+    "answer": "B",
+    "explanation": "Reserved Instances मध्ये मोठा discount मिळतो."
+  },
+  {
+    "id": 4,
+    "question": "Reserved Instances कोणत्या workload साठी योग्य आहेत?",
+    "options": {
+      "A": "Unpredictable workloads",
+      "B": "Short-term testing",
+      "C": "Steady-state workloads",
+      "D": "Disaster recovery only"
+    },
+    "answer": "C",
+    "explanation": "Steady-state workloads साठी RI योग्य आहेत."
+  },
+  {
+    "id": 5,
+    "question": "Reserved Instances मध्ये upfront payment options कोणते आहेत?",
+    "options": {
+      "A": "Only No Upfront",
+      "B": "No Upfront, Partial Upfront, All Upfront",
+      "C": "Monthly only",
+      "D": "Annual only"
+    },
+    "answer": "B",
+    "explanation": "RI मध्ये तीन upfront options असतात."
+  },
+  {
+    "id": 6,
+    "question": "All Upfront Reserved Instances चा फायदा काय आहे?",
+    "options": {
+      "A": "Maximum flexibility",
+      "B": "Maximum discount",
+      "C": "No billing",
+      "D": "Free GPU"
+    },
+    "answer": "B",
+    "explanation": "All Upfront मध्ये सर्वात जास्त discount मिळतो."
+  },
+  {
+    "id": 7,
+    "question": "No Upfront Reserved Instances मध्ये काय होते?",
+    "options": {
+      "A": "No payment ever",
+      "B": "Monthly discounted billing",
+      "C": "One-time payment",
+      "D": "Free tier"
+    },
+    "answer": "B",
+    "explanation": "No Upfront मध्ये monthly discounted billing होते."
+  },
+  {
+    "id": 8,
+    "question": "Reserved Instances किती टक्के पर्यंत discount देऊ शकतात?",
+    "options": {
+      "A": "Up to 10%",
+      "B": "Up to 30%",
+      "C": "Up to 72%",
+      "D": "Up to 5%"
+    },
+    "answer": "C",
+    "explanation": "RI मध्ये On-Demand पेक्षा सुमारे 72% पर्यंत discount मिळू शकतो."
+  },
+  {
+    "id": 9,
+    "question": "Standard Reserved Instances ची खासियत काय आहे?",
+    "options": {
+      "A": "More flexibility",
+      "B": "Higher discount, less flexibility",
+      "C": "Short-term usage",
+      "D": "Spot-based pricing"
+    },
+    "answer": "B",
+    "explanation": "Standard RI मध्ये जास्त discount पण कमी flexibility असते."
+  },
+  {
+    "id": 10,
+    "question": "Convertible Reserved Instances कशासाठी वापरले जातात?",
+    "options": {
+      "A": "Free conversion",
+      "B": "Exchange instance attributes",
+      "C": "Short-term workloads",
+      "D": "Spot pricing"
+    },
+    "answer": "B",
+    "explanation": "Convertible RI instance attributes बदलण्यासाठी वापरले जातात."
+  },
+  {
+    "id": 11,
+    "question": "Convertible Reserved Instances मध्ये discount कसा असतो?",
+    "options": {
+      "A": "Standard RI पेक्षा जास्त",
+      "B": "Standard RI पेक्षा कमी",
+      "C": "On-Demand सारखा",
+      "D": "No discount"
+    },
+    "answer": "B",
+    "explanation": "Convertible RI मध्ये flexibility जास्त पण discount कमी असतो."
+  },
+  {
+    "id": 12,
+    "question": "Reserved Instances instance launch करतात का?",
+    "options": {
+      "A": "होय, automatically",
+      "B": "नाही, billing discount देतात",
+      "C": "फक्त Spot साठी",
+      "D": "फक्त EC2 साठी नाही"
+    },
+    "answer": "B",
+    "explanation": "RI instance launch करत नाहीत, billing discount देतात."
+  },
+  {
+    "id": 13,
+    "question": "Reserved Instances billing कशावर apply होते?",
+    "options": {
+      "A": "Specific instance ID",
+      "B": "Matching instance usage",
+      "C": "All AWS services",
+      "D": "Only storage"
+    },
+    "answer": "B",
+    "explanation": "Matching instance usage वर RI discount लागू होतो."
+  },
+  {
+    "id": 14,
+    "question": "Regional Reserved Instances चा फायदा काय आहे?",
+    "options": {
+      "A": "AZ capacity reservation",
+      "B": "Instance size flexibility",
+      "C": "Free data transfer",
+      "D": "GPU support"
+    },
+    "answer": "B",
+    "explanation": "Regional RI मध्ये instance size flexibility असते."
+  },
+  {
+    "id": 15,
+    "question": "Zonal Reserved Instances चा फायदा काय आहे?",
+    "options": {
+      "A": "Size flexibility",
+      "B": "Capacity reservation in AZ",
+      "C": "Free storage",
+      "D": "Region flexibility"
+    },
+    "answer": "B",
+    "explanation": "Zonal RI मध्ये AZ-level capacity reservation मिळते."
+  },
+  {
+    "id": 16,
+    "question": "Reserved Instances Auto Scaling सोबत वापरता येतात का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय",
+      "C": "फक्त Spot",
+      "D": "फक्त Manual"
+    },
+    "answer": "B",
+    "explanation": "Auto Scaling मध्ये RI discounts apply होतात."
+  },
+  {
+    "id": 17,
+    "question": "Reserved Instances मध्ये instance type change करता येतो का?",
+    "options": {
+      "A": "Standard RI मध्ये नाही",
+      "B": "Convertible RI मध्ये होय",
+      "C": "दोन्हीमध्ये नाही",
+      "D": "दोन्हीमध्ये होय"
+    },
+    "answer": "B",
+    "explanation": "Convertible RI मध्ये instance attributes बदलता येतात."
+  },
+  {
+    "id": 18,
+    "question": "Reserved Instances आणि Savings Plans मध्ये मुख्य फरक काय आहे?",
+    "options": {
+      "A": "Savings Plans अधिक flexible आहेत",
+      "B": "RI free आहेत",
+      "C": "RI short-term आहेत",
+      "D": "Savings Plans less discount देतात"
+    },
+    "answer": "A",
+    "explanation": "Savings Plans instance-family independent असतात."
+  },
+  {
+    "id": 19,
+    "question": "Reserved Instances वापरताना मुख्य risk काय आहे?",
+    "options": {
+      "A": "Interruption",
+      "B": "Underutilization",
+      "C": "High latency",
+      "D": "Low performance"
+    },
+    "answer": "B",
+    "explanation": "Unused RI चा खर्च वाया जाऊ शकतो."
+  },
+  {
+    "id": 20,
+    "question": "Reserved Instances कोणत्या services साठी available आहेत?",
+    "options": {
+      "A": "EC2 only",
+      "B": "EC2, RDS, Redshift, ElastiCache",
+      "C": "S3 only",
+      "D": "Lambda only"
+    },
+    "answer": "B",
+    "explanation": "RI अनेक compute services साठी उपलब्ध आहेत."
+  },
+  {
+    "id": 21,
+    "question": "Reserved Instances मध्ये billing कसे होते?",
+    "options": {
+      "A": "Per request",
+      "B": "Monthly subscription",
+      "C": "Upfront + discounted hourly",
+      "D": "Free billing"
+    },
+    "answer": "C",
+    "explanation": "Upfront payment आणि discounted hourly billing होते."
+  },
+  {
+    "id": 22,
+    "question": "Reserved Instances marketplace कशासाठी वापरले जाते?",
+    "options": {
+      "A": "Buy Spot Instances",
+      "B": "Sell unused RI",
+      "C": "Free instances",
+      "D": "Upgrade hardware"
+    },
+    "answer": "B",
+    "explanation": "Unused RI marketplace मध्ये विकता येतात."
+  },
+  {
+    "id": 23,
+    "question": "Reserved Instances marketplace मध्ये कोणत्या RI विकता येतात?",
+    "options": {
+      "A": "Only Convertible RI",
+      "B": "Only Standard RI",
+      "C": "All RI",
+      "D": "No RI"
+    },
+    "answer": "B",
+    "explanation": "Marketplace मध्ये फक्त Standard RI विकता येतात."
+  },
+  {
+    "id": 24,
+    "question": "Reserved Instances free tier मध्ये येतात का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही",
+      "C": "फक्त 1 year",
+      "D": "फक्त 3 year"
+    },
+    "answer": "B",
+    "explanation": "Free tier RI साठी लागू होत नाही."
+  },
+  {
+    "id": 25,
+    "question": "Reserved Instances compliance workloads साठी का योग्य आहेत?",
+    "options": {
+      "A": "Free",
+      "B": "Predictable cost",
+      "C": "Interruption-based",
+      "D": "Short-term"
+    },
+    "answer": "B",
+    "explanation": "Predictable cost compliance साठी महत्त्वाची आहे."
+  },
+  {
+    "id": 26,
+    "question": "Reserved Instances मध्ये monitoring कसे करावे?",
+    "options": {
+      "A": "CloudWatch",
+      "B": "Cost Explorer",
+      "C": "IAM",
+      "D": "CloudTrail"
+    },
+    "answer": "B",
+    "explanation": "Cost Explorer RI utilization दाखवतो."
+  },
+  {
+    "id": 27,
+    "question": "Reserved Instances underutilization टाळण्यासाठी काय करावे?",
+    "options": {
+      "A": "Buy more RI",
+      "B": "Right-size instances",
+      "C": "Disable Auto Scaling",
+      "D": "Use Spot only"
+    },
+    "answer": "B",
+    "explanation": "Right-sizing मुळे underutilization कमी होते."
+  },
+  {
+    "id": 28,
+    "question": "Reserved Instances मध्ये AZ बदलता येतो का?",
+    "options": {
+      "A": "Zonal RI मध्ये नाही",
+      "B": "Regional RI मध्ये होय",
+      "C": "दोन्हीमध्ये नाही",
+      "D": "दोन्हीमध्ये होय"
+    },
+    "answer": "B",
+    "explanation": "Regional RI AZ-agnostic असतात."
+  },
+  {
+    "id": 29,
+    "question": "Reserved Instances multi-account setup मध्ये कसे वापरले जातात?",
+    "options": {
+      "A": "Not supported",
+      "B": "AWS Organizations sharing",
+      "C": "Only single account",
+      "D": "Manual billing"
+    },
+    "answer": "B",
+    "explanation": "AWS Organizations मध्ये RI share करता येतात."
+  },
+  {
+    "id": 30,
+    "question": "Reserved Instances long-term production साठी का योग्य आहेत?",
+    "options": {
+      "A": "High flexibility",
+      "B": "Lowest cost with predictable usage",
+      "C": "Interruption risk",
+      "D": "Free upgrades"
+    },
+    "answer": "B",
+    "explanation": "Long-term predictable usage साठी RI सर्वात cost-effective आहेत."
+  },
+   {
+    "id": 31,
+    "question": "Reserved Instances मध्ये payment schedule कसा असतो?",
+    "options": {
+      "A": "Daily billing",
+      "B": "Weekly billing",
+      "C": "Upfront + monthly/hourly charges",
+      "D": "Only at end of term"
+    },
+    "answer": "C",
+    "explanation": "RI मध्ये upfront payment आणि discounted hourly/monthly billing असते."
+  },
+  {
+    "id": 32,
+    "question": "Reserved Instances मध्ये capacity guarantee कधी मिळते?",
+    "options": {
+      "A": "Regional RI मध्ये",
+      "B": "Zonal RI मध्ये",
+      "C": "Convertible RI मध्ये",
+      "D": "Savings Plans मध्ये"
+    },
+    "answer": "B",
+    "explanation": "Zonal RI मध्ये AZ-level capacity guarantee मिळते."
+  },
+  {
+    "id": 33,
+    "question": "Reserved Instances instance family change कधी शक्य आहे?",
+    "options": {
+      "A": "Standard RI मध्ये",
+      "B": "Convertible RI मध्ये",
+      "C": "No Upfront RI मध्ये",
+      "D": "Marketplace RI मध्ये"
+    },
+    "answer": "B",
+    "explanation": "Convertible RI मध्ये instance family बदलता येते."
+  },
+  {
+    "id": 34,
+    "question": "Reserved Instances मध्ये operating system बदलता येतो का?",
+    "options": {
+      "A": "Standard RI मध्ये नाही",
+      "B": "Convertible RI मध्ये होय",
+      "C": "दोन्हीमध्ये नाही",
+      "D": "दोन्हीमध्ये होय"
+    },
+    "answer": "B",
+    "explanation": "Convertible RI OS बदलण्याची flexibility देते."
+  },
+  {
+    "id": 35,
+    "question": "Reserved Instances वापरताना cost predictability का जास्त असते?",
+    "options": {
+      "A": "Variable pricing",
+      "B": "Fixed discounted rates",
+      "C": "Spot pricing",
+      "D": "Hourly bidding"
+    },
+    "answer": "B",
+    "explanation": "Fixed discounted rates मुळे cost predictable असते."
+  },
+  {
+    "id": 36,
+    "question": "Reserved Instances मध्ये unused hours चा refund मिळतो का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही",
+      "C": "फक्त 1-year RI साठी",
+      "D": "फक्त 3-year RI साठी"
+    },
+    "answer": "B",
+    "explanation": "Unused RI hours साठी refund मिळत नाही."
+  },
+  {
+    "id": 37,
+    "question": "Reserved Instances आणि Spot Instances मध्ये मुख्य फरक काय आहे?",
+    "options": {
+      "A": "Both are long-term",
+      "B": "RI predictable, Spot interruptible",
+      "C": "Both are cheap",
+      "D": "Both guarantee capacity"
+    },
+    "answer": "B",
+    "explanation": "Spot interruptible असतात, RI stable असतात."
+  },
+  {
+    "id": 38,
+    "question": "Reserved Instances मध्ये license-included AMI वापरल्यास काय होते?",
+    "options": {
+      "A": "No discount",
+      "B": "License cost RI मध्ये include होतो",
+      "C": "Free license",
+      "D": "Extra upfront payment नाही"
+    },
+    "answer": "B",
+    "explanation": "License cost RI pricing मध्ये समाविष्ट असतो."
+  },
+  {
+    "id": 39,
+    "question": "Reserved Instances मध्ये term संपल्यावर काय होते?",
+    "options": {
+      "A": "Instance stop होते",
+      "B": "Automatic renewal",
+      "C": "Billing On-Demand वर जाते",
+      "D": "Account suspend होते"
+    },
+    "answer": "C",
+    "explanation": "RI term संपल्यावर usage On-Demand दराने bill होते."
+  },
+  {
+    "id": 40,
+    "question": "Reserved Instances purchase करण्यासाठी कोणती AWS service वापरतात?",
+    "options": {
+      "A": "AWS Marketplace",
+      "B": "EC2 Console",
+      "C": "IAM",
+      "D": "CloudFormation only"
+    },
+    "answer": "B",
+    "explanation": "EC2 Console मधून RI purchase करता येतात."
+  },
+  {
+    "id": 41,
+    "question": "Reserved Instances मध्ये instance size flexibility कशावर अवलंबून असते?",
+    "options": {
+      "A": "Zonal RI",
+      "B": "Regional RI",
+      "C": "Convertible RI only",
+      "D": "Spot RI"
+    },
+    "answer": "B",
+    "explanation": "Regional RI मध्ये size flexibility मिळते."
+  },
+  {
+    "id": 42,
+    "question": "Reserved Instances मध्ये network किंवा storage cost समाविष्ट असते का?",
+    "options": {
+      "A": "होय, सर्व",
+      "B": "नाही, फक्त compute",
+      "C": "Only storage",
+      "D": "Only network"
+    },
+    "answer": "B",
+    "explanation": "RI discount फक्त compute cost वर लागू होतो."
+  },
+  {
+    "id": 43,
+    "question": "Reserved Instances enterprise workloads साठी का योग्य आहेत?",
+    "options": {
+      "A": "High interruption",
+      "B": "Stable performance आणि predictable cost",
+      "C": "Free scaling",
+      "D": "Short-term usage"
+    },
+    "answer": "B",
+    "explanation": "Enterprise workloads ला stability आणि predictable cost लागते."
+  },
+  {
+    "id": 44,
+    "question": "Reserved Instances वापरताना AWS Organizations चा फायदा काय?",
+    "options": {
+      "A": "Free RI",
+      "B": "RI sharing across accounts",
+      "C": "Automatic conversion",
+      "D": "Spot discounts"
+    },
+    "answer": "B",
+    "explanation": "RI organization accounts मध्ये share करता येतात."
+  },
+  {
+    "id": 45,
+    "question": "Reserved Instances मध्ये compute capacity वापरली नाही तर काय होते?",
+    "options": {
+      "A": "Refund मिळतो",
+      "B": "Cost वाया जातो",
+      "C": "AWS credits मिळतात",
+      "D": "Automatic resize"
+    },
+    "answer": "B",
+    "explanation": "Unused RI cost wasted होऊ शकतो."
+  },
+  {
+    "id": 46,
+    "question": "Reserved Instances मध्ये billing visibility कशी मिळते?",
+    "options": {
+      "A": "IAM",
+      "B": "AWS Cost Explorer",
+      "C": "CloudTrail",
+      "D": "SNS"
+    },
+    "answer": "B",
+    "explanation": "Cost Explorer RI utilization आणि coverage दाखवतो."
+  },
+  {
+    "id": 47,
+    "question": "Reserved Instances disaster recovery baseline साठी का वापरतात?",
+    "options": {
+      "A": "Free",
+      "B": "Guaranteed discount for standby resources",
+      "C": "Spot availability",
+      "D": "Auto shutdown"
+    },
+    "answer": "B",
+    "explanation": "Standby resources साठी predictable cost मिळतो."
+  },
+  {
+    "id": 48,
+    "question": "Reserved Instances मध्ये instance count वाढवायचा असल्यास काय करावे?",
+    "options": {
+      "A": "Existing RI modify करणे",
+      "B": "Additional RI purchase करणे",
+      "C": "Only Spot वापरणे",
+      "D": "Nothing needed"
+    },
+    "answer": "B",
+    "explanation": "नवीन RI purchase करावे लागतात."
+  },
+  {
+    "id": 49,
+    "question": "Reserved Instances मध्ये billing discount कधी लागू होतो?",
+    "options": {
+      "A": "Instance launch केल्यावर",
+      "B": "Matching usage झाल्यावर",
+      "C": "Month end ला",
+      "D": "Manual approval नंतर"
+    },
+    "answer": "B",
+    "explanation": "Matching instance usage वर discount लागू होतो."
+  },
+  {
+    "id": 50,
+    "question": "AWS pricing options मध्ये Reserved Instances चे मुख्य स्थान काय?",
+    "options": {
+      "A": "Most flexible option",
+      "B": "Best for unpredictable workloads",
+      "C": "Best for long-term predictable workloads",
+      "D": "Only for testing"
+    },
+    "answer": "C",
+    "explanation": "Long-term predictable workloads साठी RI सर्वोत्तम आहेत."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

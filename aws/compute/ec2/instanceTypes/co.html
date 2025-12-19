@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Compute Optimized Instance MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "AWS मध्ये 'Compute Optimized' EC2 instance चा main use काय आहे?",
+    "options": {
+      "A": "High memory database workloads",
+      "B": "Balanced compute, memory आणि networking",
+      "C": "Compute-intensive applications जे जास्त CPU वापरतात",
+      "D": "फक्त storage heavy workload"
+    },
+    "answer": "C",
+    "explanation": "Compute Optimized instances हे CPU intensive workloads साठी design केलेले असतात, जसे की batch processing, high-performance web servers आणि scientific modeling."
+  },
+  {
+    "id": 2,
+    "question": "खाली दिलेल्या पैकी कोणती EC2 Compute Optimized family आहे?",
+    "options": {
+      "A": "M5",
+      "B": "C6i",
+      "C": "R6g",
+      "D": "T3"
+    },
+    "answer": "B",
+    "explanation": "C family (C5, C6i) ही Compute Optimized आहे आणि high CPU workloads साठी design केलेली आहे."
+  },
+  {
+    "id": 3,
+    "question": "Compute Optimized instances चा मुख्य फायदा काय आहे?",
+    "options": {
+      "A": "High GPU availability",
+      "B": "Burstable CPU performance",
+      "C": "High CPU-to-memory ratio",
+      "D": "Dedicated storage"
+    },
+    "answer": "C",
+    "explanation": "Compute Optimized instances मध्ये CPU-to-memory ratio जास्त असतो, म्हणजे high compute workloads efficiently handle करता येतात."
+  },
+  {
+    "id": 4,
+    "question": "C5 instance मुख्यत्वे कोणत्या workloads साठी योग्य आहे?",
+    "options": {
+      "A": "High memory database",
+      "B": "Web servers आणि batch processing",
+      "C": "GPU intensive workloads",
+      "D": "Low CPU burst workloads"
+    },
+    "answer": "B",
+    "explanation": "C5 instance CPU-intensive workloads जसे की high-performance web servers, batch processing, and scientific modeling साठी ideal आहे."
+  },
+  {
+    "id": 5,
+    "question": "Compute Optimized instances मध्ये खालील पैकी कोणता high CPU-to-memory ratio साठी ओळखला जातो?",
+    "options": {
+      "A": "C5",
+      "B": "R5",
+      "C": "M5",
+      "D": "T3"
+    },
+    "answer": "A",
+    "explanation": "C5 instances मध्ये high CPU-to-memory ratio आहे, म्हणजे CPU-intensive tasks साठी optimized आहेत."
+  },
+  {
+    "id": 6,
+    "question": "C6g instance चे main feature काय आहे?",
+    "options": {
+      "A": "ARM-based processor",
+      "B": "GPU optimized",
+      "C": "Burstable CPU",
+      "D": "High storage throughput"
+    },
+    "answer": "A",
+    "explanation": "C6g instances ARM-based AWS Graviton processors वापरतात जे high performance आणि cost efficiency देतात."
+  },
+  {
+    "id": 7,
+    "question": "खालील पैकी कोणत्या workload साठी Compute Optimized instance योग्य नाही?",
+    "options": {
+      "A": "High-performance web server",
+      "B": "Scientific modeling",
+      "C": "In-memory database",
+      "D": "Batch processing"
+    },
+    "answer": "C",
+    "explanation": "In-memory database workloads साठी memory optimized instances (R family) जास्त योग्य आहेत."
+  },
+  {
+    "id": 8,
+    "question": "Compute Optimized instance मध्ये CPU performance कसे manage केले जाते?",
+    "options": {
+      "A": "Dedicated CPUs only",
+      "B": "High memory throughput",
+      "C": "High CPU-to-memory ratio for compute tasks",
+      "D": "Burstable CPU credits"
+    },
+    "answer": "C",
+    "explanation": "Compute Optimized instances मध्ये high CPU-to-memory ratio असतो, ज्यामुळे heavy compute tasks efficiently run होतात."
+  },
+  {
+    "id": 9,
+    "question": "C7g instance मुख्यत्वे कोणत्या प्रकारच्या processor वर चालतो?",
+    "options": {
+      "A": "Intel Xeon",
+      "B": "AMD EPYC",
+      "C": "AWS Graviton ARM",
+      "D": "NVIDIA GPU"
+    },
+    "answer": "C",
+    "explanation": "C7g instances ARM-based AWS Graviton processors वापरतात."
+  },
+  {
+    "id": 10,
+    "question": "Compute Optimized instances ची pricing कशी असते?",
+    "options": {
+      "A": "Always cheapest",
+      "B": "CPU intensive workloads साठी cost effective",
+      "C": "Memory heavy workloads साठी cheap",
+      "D": "Burstable usage साठी expensive"
+    },
+    "answer": "B",
+    "explanation": "Compute Optimized instances CPU-intensive workloads साठी design केलेले आहेत, त्यामुळे high CPU usage scenarios मध्ये cost effective असतात."
+  },
+  {
+    "id": 11,
+    "question": "खालील पैकी कोणती EC2 instance Compute Optimized नाही?",
+    "options": {
+      "A": "C5",
+      "B": "C6i",
+      "C": "R5",
+      "D": "C6g"
+    },
+    "answer": "C",
+    "explanation": "R5 ही memory optimized instance आहे, Compute Optimized नाही."
+  },
+  {
+    "id": 12,
+    "question": "Compute Optimized instances साठी optimal use-case काय आहे?",
+    "options": {
+      "A": "Real-time big data analytics",
+      "B": "GPU rendering",
+      "C": "Machine learning training with GPU",
+      "D": "High CPU web servers"
+    },
+    "answer": "D",
+    "explanation": "Compute Optimized instances high CPU web servers, batch processing आणि scientific modeling साठी ideal आहेत."
+  },
+  {
+    "id": 13,
+    "question": "Compute Optimized C6i instance ची generation कोणती आहे?",
+    "options": {
+      "A": "Previous generation",
+      "B": "Current generation",
+      "C": "Old generation",
+      "D": "Next generation"
+    },
+    "answer": "B",
+    "explanation": "C6i instances current generation C-family Compute Optimized instances आहेत."
+  },
+  {
+    "id": 14,
+    "question": "C5n instance चा मुख्य फायदा काय आहे?",
+    "options": {
+      "A": "High network bandwidth",
+      "B": "High memory",
+      "C": "GPU support",
+      "D": "Burstable CPU"
+    },
+    "answer": "A",
+    "explanation": "C5n instances high network bandwidth देतात, ज्यामुळे network-intensive, compute-heavy workloads handle करता येतात."
+  },
+  {
+    "id": 15,
+    "question": "Compute Optimized instances मध्ये storage performance कशी असते?",
+    "options": {
+      "A": "Always high",
+      "B": "Moderate, focus CPU",
+      "C": "Low, only EBS supported",
+      "D": "High NVMe only"
+    },
+    "answer": "B",
+    "explanation": "Compute Optimized instances primary focus CPU performance वर असतो; storage medium throughput आहे."
+  },
+  {
+    "id": 16,
+    "question": "C6a instances कोणत्या processor वर आधारित आहेत?",
+    "options": {
+      "A": "Intel Xeon",
+      "B": "AMD EPYC",
+      "C": "AWS Graviton ARM",
+      "D": "NVIDIA GPU"
+    },
+    "answer": "B",
+    "explanation": "C6a instances AMD EPYC processors वर आधारित आहेत, high CPU performance साठी."
+  },
+  {
+    "id": 17,
+    "question": "Compute Optimized instance ची optimal memory-to-CPU ratio काय असते?",
+    "options": {
+      "A": "High memory, low CPU",
+      "B": "Balanced",
+      "C": "High CPU, medium memory",
+      "D": "Low memory, low CPU"
+    },
+    "answer": "C",
+    "explanation": "Compute Optimized instances मध्ये high CPU आणि medium memory ratio असते."
+  },
+  {
+    "id": 18,
+    "question": "C5 instance आणि M5 instance मध्ये मुख्य फरक काय आहे?",
+    "options": {
+      "A": "C5 memory optimized, M5 compute optimized",
+      "B": "C5 compute optimized, M5 general purpose",
+      "C": "C5 GPU optimized, M5 CPU optimized",
+      "D": "No difference"
+    },
+    "answer": "B",
+    "explanation": "C5 instance CPU-intensive workloads साठी, M5 general purpose workloads साठी design केलेले आहे."
+  },
+  {
+    "id": 19,
+    "question": "खालील पैकी कोणती Compute Optimized instance ARM architecture वर चालते?",
+    "options": {
+      "A": "C6g",
+      "B": "C5",
+      "C": "C5n",
+      "D": "M5"
+    },
+    "answer": "A",
+    "explanation": "C6g instance ARM-based AWS Graviton processor वापरतो."
+  },
+  {
+    "id": 20,
+    "question": "Compute Optimized instances मध्ये network performance कशी असते?",
+    "options": {
+      "A": "Low",
+      "B": "Medium to High depending on generation",
+      "C": "High only for GPU instances",
+      "D": "Always maximum"
+    },
+    "answer": "B",
+    "explanation": "Network performance generation वर अवलंबून आहे; C5n किंवा C6i high network throughput देतात."
+  },
+   {
+    "id": 21,
+    "question": "C6i instance चा main advantage काय आहे?",
+    "options": {
+      "A": "High GPU performance",
+      "B": "Latest Intel Xeon CPUs",
+      "C": "Burstable memory",
+      "D": "Low cost storage"
+    },
+    "answer": "B",
+    "explanation": "C6i instances latest Intel Xeon processors वापरतात ज्यामुळे compute-intensive workloads साठी high performance मिळते."
+  },
+  {
+    "id": 22,
+    "question": "Compute Optimized instances मध्ये best use-case कोणता आहे?",
+    "options": {
+      "A": "In-memory caching",
+      "B": "GPU training",
+      "C": "High-performance web servers",
+      "D": "Archival storage"
+    },
+    "answer": "C",
+    "explanation": "Compute Optimized instances CPU-intensive web servers, batch processing आणि scientific modeling साठी ideal आहेत."
+  },
+  {
+    "id": 23,
+    "question": "C5n instances मध्ये special feature काय आहे?",
+    "options": {
+      "A": "High network throughput",
+      "B": "GPU acceleration",
+      "C": "ARM processor",
+      "D": "Burstable CPU"
+    },
+    "answer": "A",
+    "explanation": "C5n instances high network throughput देतात, ज्यामुळे network-intensive compute workloads handle करता येतात."
+  },
+  {
+    "id": 24,
+    "question": "Compute Optimized instances मध्ये storage type कसा वापरला जातो?",
+    "options": {
+      "A": "Always NVMe",
+      "B": "EBS optimized by default",
+      "C": "Instance store only",
+      "D": "S3 integrated"
+    },
+    "answer": "B",
+    "explanation": "Compute Optimized instances EBS optimized आहेत, ज्यामुळे fast I/O storage support मिळतो."
+  },
+  {
+    "id": 25,
+    "question": "C7g instances कोणत्या processor architecture वापरतात?",
+    "options": {
+      "A": "Intel Xeon",
+      "B": "AMD EPYC",
+      "C": "AWS Graviton ARM",
+      "D": "NVIDIA GPU"
+    },
+    "answer": "C",
+    "explanation": "C7g instances ARM-based AWS Graviton processor वापरतात, high performance आणि cost efficiency साठी."
+  },
+  {
+    "id": 26,
+    "question": "Compute Optimized instances मध्ये memory-to-CPU ratio कसा असतो?",
+    "options": {
+      "A": "High memory, low CPU",
+      "B": "Low memory, high CPU",
+      "C": "Balanced",
+      "D": "Variable only for burstable"
+    },
+    "answer": "B",
+    "explanation": "Compute Optimized instances मध्ये high CPU-to-memory ratio असतो, ज्यामुळे heavy compute workloads efficiently handle होतात."
+  },
+  {
+    "id": 27,
+    "question": "C5 instance मुख्यत्वे कोणत्या workloads साठी design केले आहे?",
+    "options": {
+      "A": "GPU rendering",
+      "B": "High CPU batch processing",
+      "C": "Memory caching",
+      "D": "Low-latency storage"
+    },
+    "answer": "B",
+    "explanation": "C5 instance CPU-intensive workloads जसे की batch processing, high-performance web servers साठी ideal आहे."
+  },
+  {
+    "id": 28,
+    "question": "Compute Optimized instance साठी optimal pricing condition काय आहे?",
+    "options": {
+      "A": "Low CPU utilization",
+      "B": "High CPU utilization",
+      "C": "High storage usage",
+      "D": "Low network usage"
+    },
+    "answer": "B",
+    "explanation": "Compute Optimized instances high CPU utilization scenarios मध्ये cost effective असतात."
+  },
+  {
+    "id": 29,
+    "question": "C6a instance मुख्यत्वे कोणत्या processor वर चालतो?",
+    "options": {
+      "A": "Intel Xeon",
+      "B": "AMD EPYC",
+      "C": "AWS Graviton",
+      "D": "NVIDIA GPU"
+    },
+    "answer": "B",
+    "explanation": "C6a instances AMD EPYC processors वापरतात, ज्यामुळे high CPU workloads efficiently handle होतात."
+  },
+  {
+    "id": 30,
+    "question": "Compute Optimized instances मध्ये network performance कसा control होतो?",
+    "options": {
+      "A": "Always low",
+      "B": "Depends on generation and instance type",
+      "C": "Only for GPU instances",
+      "D": "Network unlimited"
+    },
+    "answer": "B",
+    "explanation": "Compute Optimized instances मध्ये network performance instance generation आणि type वर अवलंबून असते."
+  },
+  {
+    "id": 31,
+    "question": "C5d instance मध्ये special feature काय आहे?",
+    "options": {
+      "A": "Instance store NVMe disks",
+      "B": "GPU support",
+      "C": "ARM architecture",
+      "D": "Burstable CPU"
+    },
+    "answer": "A",
+    "explanation": "C5d instances मध्ये high-speed local NVMe instance store disks आहेत."
+  },
+  {
+    "id": 32,
+    "question": "Compute Optimized instances मध्ये burstable CPU support आहे का?",
+    "options": {
+      "A": "Yes, always",
+      "B": "No, fixed CPU performance",
+      "C": "Only for C5n",
+      "D": "Depends on storage"
+    },
+    "answer": "B",
+    "explanation": "Compute Optimized instances fixed high CPU performance देतात; burstable T-series instances नाहीत."
+  },
+  {
+    "id": 33,
+    "question": "C6gn instance मुख्यत्वे कोणत्या feature साठी ओळखला जातो?",
+    "options": {
+      "A": "High network throughput with ARM processor",
+      "B": "GPU acceleration",
+      "C": "Memory caching",
+      "D": "Burstable CPU"
+    },
+    "answer": "A",
+    "explanation": "C6gn instances ARM-based Graviton processor आणि high network throughput साठी ओळखले जातात."
+  },
+  {
+    "id": 34,
+    "question": "Compute Optimized instances चा main benefit काय आहे?",
+    "options": {
+      "A": "High CPU performance for compute workloads",
+      "B": "High GPU for rendering",
+      "C": "High memory for databases",
+      "D": "Low cost storage"
+    },
+    "answer": "A",
+    "explanation": "Compute Optimized instances primary focus CPU-intensive workloads वर असतो."
+  },
+  {
+    "id": 35,
+    "question": "Compute Optimized instances साठी suitable workload कोणता आहे?",
+    "options": {
+      "A": "GPU training for ML",
+      "B": "CPU-heavy analytics",
+      "C": "In-memory caching",
+      "D": "Archival storage"
+    },
+    "answer": "B",
+    "explanation": "Compute Optimized instances CPU-heavy workloads जसे की analytics, batch processing आणि web servers साठी ideal आहेत."
+  },
+  {
+    "id": 36,
+    "question": "C5n instance मध्ये special network support कोणते आहे?",
+    "options": {
+      "A": "Enhanced networking with up to 100 Gbps",
+      "B": "No network enhancements",
+      "C": "Only EBS network",
+      "D": "ARM network optimization"
+    },
+    "answer": "A",
+    "explanation": "C5n instances enhanced networking देते with up to 100 Gbps throughput."
+  },
+  {
+    "id": 37,
+    "question": "Compute Optimized instances मध्ये storage कसा allocate होतो?",
+    "options": {
+      "A": "Always ephemeral only",
+      "B": "EBS optimized with optional instance store",
+      "C": "Only S3 integrated",
+      "D": "No storage supported"
+    },
+    "answer": "B",
+    "explanation": "Compute Optimized instances EBS optimized आहेत आणि optional instance store support देतात."
+  },
+  {
+    "id": 38,
+    "question": "C7g instance मुख्यत्वे कोणत्या processor वर चालतो?",
+    "options": {
+      "A": "Intel Xeon",
+      "B": "AMD EPYC",
+      "C": "AWS Graviton ARM",
+      "D": "NVIDIA GPU"
+    },
+    "answer": "C",
+    "explanation": "C7g instance ARM-based AWS Graviton processor वापरतो."
+  },
+  {
+    "id": 39,
+    "question": "Compute Optimized instance चा best use-case कोणता आहे?",
+    "options": {
+      "A": "GPU intensive ML training",
+      "B": "CPU-intensive web servers",
+      "C": "Memory-intensive databases",
+      "D": "Archival storage"
+    },
+    "answer": "B",
+    "explanation": "CPU-intensive web servers Compute Optimized instances मध्ये efficiently run होतात."
+  },
+  {
+    "id": 40,
+    "question": "C6i instance ची generation कोणती आहे?",
+    "options": {
+      "A": "Old generation",
+      "B": "Current generation",
+      "C": "Next generation",
+      "D": "Previous generation"
+    },
+    "answer": "B",
+    "explanation": "C6i instances current generation C-family Compute Optimized instances आहेत."
+  },
+  {
+    "id": 41,
+    "question": "Compute Optimized instances मध्ये CPU-to-memory ratio कसा असतो?",
+    "options": {
+      "A": "High CPU, medium memory",
+      "B": "Low CPU, high memory",
+      "C": "Balanced",
+      "D": "Variable only in burst mode"
+    },
+    "answer": "A",
+    "explanation": "High CPU-to-medium memory ratio असतो, ज्यामुळे CPU-intensive workloads efficiently handle होतात."
+  },
+  {
+    "id": 42,
+    "question": "C5d instance मध्ये storage type काय आहे?",
+    "options": {
+      "A": "EBS only",
+      "B": "Instance store NVMe",
+      "C": "S3 attached",
+      "D": "No storage"
+    },
+    "answer": "B",
+    "explanation": "C5d instances instance store NVMe disks support करतात, ज्यामुळे local fast storage उपलब्ध होते."
+  },
+  {
+    "id": 43,
+    "question": "Compute Optimized instances साठी recommended workload कोणता आहे?",
+    "options": {
+      "A": "GPU ML training",
+      "B": "CPU-intensive analytics and batch jobs",
+      "C": "In-memory databases",
+      "D": "Storage heavy workloads"
+    },
+    "answer": "B",
+    "explanation": "CPU-intensive workloads आणि batch jobs Compute Optimized instances मध्ये best run होतात."
+  },
+  {
+    "id": 44,
+    "question": "C6g instance primary advantage काय आहे?",
+    "options": {
+      "A": "ARM-based high performance CPU",
+      "B": "GPU acceleration",
+      "C": "High memory bandwidth",
+      "D": "Burstable CPU"
+    },
+    "answer": "A",
+    "explanation": "C6g instances ARM-based AWS Graviton processor वापरतात, high performance and cost efficiency साठी."
+  },
+  {
+    "id": 45,
+    "question": "Compute Optimized instances मध्ये network performance कधी high असते?",
+    "options": {
+      "A": "Always low",
+      "B": "C5n, C6i and later generations",
+      "C": "Only for burstable instances",
+      "D": "Only with EBS"
+    },
+    "answer": "B",
+    "explanation": "High network performance C5n, C6i and later generations मध्ये available आहे."
+  },
+  {
+    "id": 46,
+    "question": "C7g instance मुख्य feature कोणता आहे?",
+    "options": {
+      "A": "ARM Graviton CPU with high compute",
+      "B": "GPU acceleration",
+      "C": "High memory",
+      "D": "Burstable CPU"
+    },
+    "answer": "A",
+    "explanation": "C7g instances ARM-based Graviton CPU वापरतात ज्यामुळे high compute workloads efficiently handle होतात."
+  },
+  {
+    "id": 47,
+    "question": "Compute Optimized instances मध्ये optimal CPU usage कधी आहे?",
+    "options": {
+      "A": "High CPU-intensive workloads",
+      "B": "Low CPU usage",
+      "C": "High storage usage",
+      "D": "Low network usage"
+    },
+    "answer": "A",
+    "explanation": "High CPU-intensive workloads Compute Optimized instances मध्ये most cost-effective आहेत."
+  },
+  {
+    "id": 48,
+    "question": "C5 instance आणि C5n instance मध्ये main difference काय आहे?",
+    "options": {
+      "A": "C5n higher network throughput",
+      "B": "C5n more memory",
+      "C": "C5n GPU support",
+      "D": "No difference"
+    },
+    "answer": "A",
+    "explanation": "C5n instances enhanced networking support करतात with higher throughput than C5."
+  },
+  {
+    "id": 49,
+    "question": "Compute Optimized instances चा main limitation काय आहे?",
+    "options": {
+      "A": "Low CPU",
+      "B": "Medium memory, not memory optimized",
+      "C": "No network",
+      "D": "No storage"
+    },
+    "answer": "B",
+    "explanation": "Compute Optimized instances memory medium आहे; memory-intensive workloads साठी not ideal आहेत."
+  },
+  {
+    "id": 50,
+    "question": "C6gn instance primary use-case काय आहे?",
+    "options": {
+      "A": "GPU rendering",
+      "B": "ARM CPU with high network throughput workloads",
+      "C": "Memory-intensive databases",
+      "D": "Low CPU burst workloads"
+    },
+    "answer": "B",
+    "explanation": "C6gn instances ARM CPU and high network throughput workloads साठी ideal आहेत."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

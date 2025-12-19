@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Categories - Single View</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Roboto', sans-serif;
+        background: #f5f7fa;
+    }
+
+    /* Navbar */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: linear-gradient(90deg, #232526, #414345);
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        overflow-x: auto;
+    }
+
+    nav ul li a {
+        display: block;
+        padding: 14px 20px;
+        color: #fff;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 0.3s, transform 0.2s;
+    }
+
+    nav ul li a:hover {
+        background: #ff9900;
+        transform: scale(1.05);
+    }
+
+    /* Grid container for cards */
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-top: 70px; /* space for navbar */
+        height: calc(100vh - 70px); /* fill remaining viewport height */
+        align-items: center; /* vertical centering */
+    }
+
+    .card {
+        background: linear-gradient(145deg, #ffffff, #f0f0f0);
+        border-radius: 12px;
+        padding: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+
+    .card h2 {
+        color: #ff9900;
+        margin: 10px 0 5px;
+        font-size: 1.1rem;
+    }
+
+    .card p {
+        font-size: 0.9rem;
+        line-height: 1.2;
+    }
+
+    .card i {
+        font-size: 30px;
+        color: #ff9900;
+    }
+
+    @media (max-width: 768px) {
+        .grid-container {
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            height: auto; /* allow height to adjust for small screens */
+        }
+        .card h2 { font-size: 1rem; }
+        .card i { font-size: 25px; }
+        .card p { font-size: 0.8rem; }
+    }
+</style>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="/compute/compute.html">Compute</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#network">Networking</a></li>
+        <li><a href="#storage">Storage</a></li>
+        <li><a href="#database">Database</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+        <li><a href="#ml">Machine Learning</a></li>
+        <li><a href="#developer">Developer Tools</a></li>
+        <li><a href="#management">Management</a></li>
+        <li><a href="#iot">IoT</a></li>
+    </ul>
+</nav>
+
+<div class="grid-container">
+    <div class="card"><i class="fas fa-server"></i><h2>Compute</h2><p>Virtual servers, containers, serverless computing.</p></div>
+    <div class="card"><i class="fas fa-shield-alt"></i><h2>Security</h2><p>Manage security, identities, compliance.</p></div>
+    <div class="card"><i class="fas fa-network-wired"></i><h2>Networking</h2><p>Connect, route, and deliver content globally.</p></div>
+    <div class="card"><i class="fas fa-database"></i><h2>Storage</h2><p>Object, block, file storage solutions.</p></div>
+    <div class="card"><i class="fas fa-table"></i><h2>Database</h2><p>Relational, NoSQL, caching services.</p></div>
+    <div class="card"><i class="fas fa-chart-line"></i><h2>Analytics</h2><p>Data processing, analytics, business intelligence.</p></div>
+    <div class="card"><i class="fas fa-robot"></i><h2>Machine Learning</h2><p>Build, train, and deploy ML models.</p></div>
+    <div class="card"><i class="fas fa-code"></i><h2>Developer Tools</h2><p>Develop, test, and deploy applications.</p></div>
+    <div class="card"><i class="fas fa-cogs"></i><h2>Management</h2><p>Monitor, manage, and govern resources.</p></div>
+    <div class="card"><i class="fas fa-wifi"></i><h2>IoT</h2><p>Connect, manage, and secure IoT devices.</p></div>
+</div>
+
+</body>
+</html>

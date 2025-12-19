@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Fargate MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "AWS Fargate म्हणजे काय?",
+    "options": {
+      "A": "Virtual machine service",
+      "B": "Serverless compute engine for containers",
+      "C": "Load balancing service",
+      "D": "Storage service"
+    },
+    "answer": "B",
+    "explanation": "Fargate ही containers साठी serverless compute service आहे."
+  },
+  {
+    "id": 2,
+    "question": "AWS Fargate कोणत्या services सोबत वापरता येते?",
+    "options": {
+      "A": "Only EC2",
+      "B": "ECS आणि EKS",
+      "C": "Only Lambda",
+      "D": "Only S3"
+    },
+    "answer": "B",
+    "explanation": "Fargate ECS आणि EKS दोन्ही सोबत काम करते."
+  },
+  {
+    "id": 3,
+    "question": "Fargate मध्ये infrastructure कोण manage करतो?",
+    "options": {
+      "A": "User",
+      "B": "AWS",
+      "C": "ECS agent",
+      "D": "Auto Scaling Group"
+    },
+    "answer": "B",
+    "explanation": "Fargate मध्ये underlying infrastructure AWS manage करते."
+  },
+  {
+    "id": 4,
+    "question": "Fargate मध्ये EC2 instances दिसतात का?",
+    "options": {
+      "A": "Yes",
+      "B": "No",
+      "C": "Sometimes",
+      "D": "Only logs मध्ये"
+    },
+    "answer": "B",
+    "explanation": "Fargate fully serverless असल्यामुळे EC2 दिसत नाहीत."
+  },
+  {
+    "id": 5,
+    "question": "Fargate मध्ये task definition का आवश्यक असते?",
+    "options": {
+      "A": "Billing साठी",
+      "B": "Container configuration define करण्यासाठी",
+      "C": "Networking",
+      "D": "Monitoring"
+    },
+    "answer": "B",
+    "explanation": "Task definition मध्ये container image, CPU, memory define असते."
+  },
+  {
+    "id": 6,
+    "question": "Fargate मध्ये CPU आणि Memory कसे allocate होतात?",
+    "options": {
+      "A": "Dynamically",
+      "B": "Task level वर predefined values",
+      "C": "Instance level",
+      "D": "Unlimited"
+    },
+    "answer": "B",
+    "explanation": "Fargate मध्ये predefined CPU/Memory combinations वापरतात."
+  },
+  {
+    "id": 7,
+    "question": "Fargate मध्ये networking mode कोणते असते?",
+    "options": {
+      "A": "bridge",
+      "B": "host",
+      "C": "awsvpc",
+      "D": "none"
+    },
+    "answer": "C",
+    "explanation": "Fargate मध्ये फक्त awsvpc networking mode supported आहे."
+  },
+  {
+    "id": 8,
+    "question": "awsvpc mode चा फायदा काय आहे?",
+    "options": {
+      "A": "Shared IP",
+      "B": "Each task ला स्वतःचा ENI",
+      "C": "Lower cost",
+      "D": "No security groups"
+    },
+    "answer": "B",
+    "explanation": "प्रत्येक task ला dedicated ENI आणि security groups मिळतात."
+  },
+  {
+    "id": 9,
+    "question": "Fargate मध्ये Auto Scaling कसे होते?",
+    "options": {
+      "A": "EC2 Auto Scaling",
+      "B": "ECS Service Auto Scaling",
+      "C": "Manual only",
+      "D": "Not supported"
+    },
+    "answer": "B",
+    "explanation": "ECS Service Auto Scaling वापरून tasks scale होतात."
+  },
+  {
+    "id": 10,
+    "question": "Fargate मध्ये billing कशावर आधारित असते?",
+    "options": {
+      "A": "Number of containers",
+      "B": "CPU आणि Memory usage time",
+      "C": "EC2 instances",
+      "D": "Task definitions"
+    },
+    "answer": "B",
+    "explanation": "Fargate मध्ये CPU आणि Memory वापराच्या duration वर charge होतो."
+  },
+  {
+    "id": 11,
+    "question": "Fargate मध्ये Spot option उपलब्ध आहे का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only EC2",
+      "D": "Only Lambda"
+    },
+    "answer": "B",
+    "explanation": "Fargate Spot वापरून cost कमी करता येतो."
+  },
+  {
+    "id": 12,
+    "question": "Fargate Spot चा risk काय आहे?",
+    "options": {
+      "A": "High cost",
+      "B": "Task interruption",
+      "C": "No scaling",
+      "D": "No networking"
+    },
+    "answer": "B",
+    "explanation": "Spot capacity interrupt होऊ शकते."
+  },
+  {
+    "id": 13,
+    "question": "Fargate मध्ये Load Balancer वापरता येतो का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only Classic ELB",
+      "D": "Only NLB"
+    },
+    "answer": "B",
+    "explanation": "ALB आणि NLB दोन्ही Fargate सोबत वापरता येतात."
+  },
+  {
+    "id": 14,
+    "question": "Fargate मध्ये persistent storage साठी काय वापरतात?",
+    "options": {
+      "A": "Instance storage",
+      "B": "EBS",
+      "C": "EFS",
+      "D": "S3 only"
+    },
+    "answer": "C",
+    "explanation": "Fargate मध्ये persistent storage साठी EFS वापरले जाते."
+  },
+  {
+    "id": 15,
+    "question": "Fargate मध्ये IAM Role for Task कशासाठी असते?",
+    "options": {
+      "A": "EC2 access",
+      "B": "Containers ला AWS services access देण्यासाठी",
+      "C": "Billing",
+      "D": "Networking"
+    },
+    "answer": "B",
+    "explanation": "IAM Role for Task मुळे container AWS services वापरू शकतो."
+  },
+  {
+    "id": 16,
+    "question": "Fargate मध्ये container images कुठून pull होतात?",
+    "options": {
+      "A": "S3",
+      "B": "Amazon ECR",
+      "C": "Docker Hub",
+      "D": "B आणि C दोन्ही"
+    },
+    "answer": "D",
+    "explanation": "Fargate ECR आणि external registries support करते."
+  },
+  {
+    "id": 17,
+    "question": "Fargate मध्ये logging कसे होते?",
+    "options": {
+      "A": "Local files",
+      "B": "CloudWatch Logs",
+      "C": "S3 only",
+      "D": "Not supported"
+    },
+    "answer": "B",
+    "explanation": "Container logs CloudWatch Logs मध्ये जातात."
+  },
+  {
+    "id": 18,
+    "question": "Fargate मध्ये OS-level access मिळते का?",
+    "options": {
+      "A": "Yes",
+      "B": "No",
+      "C": "Only read-only",
+      "D": "Only Linux"
+    },
+    "answer": "B",
+    "explanation": "Fargate मध्ये underlying OS access मिळत नाही."
+  },
+  {
+    "id": 19,
+    "question": "Fargate मध्ये security groups कुठे apply होतात?",
+    "options": {
+      "A": "Cluster",
+      "B": "Task level",
+      "C": "Service level",
+      "D": "IAM only"
+    },
+    "answer": "B",
+    "explanation": "प्रत्येक task ला स्वतःचे security groups असतात."
+  },
+  {
+    "id": 20,
+    "question": "Fargate मध्ये scaling कोण manage करतो?",
+    "options": {
+      "A": "User",
+      "B": "AWS",
+      "C": "Auto Scaling Group",
+      "D": "CloudFront"
+    },
+    "answer": "B",
+    "explanation": "Infrastructure scaling AWS manage करते."
+  },
+  {
+    "id": 21,
+    "question": "Fargate मध्ये high availability कशी मिळते?",
+    "options": {
+      "A": "Single AZ",
+      "B": "Multi-AZ by default",
+      "C": "Manual setup",
+      "D": "Snapshots"
+    },
+    "answer": "B",
+    "explanation": "Fargate tasks Multi-AZ infrastructure वर run होतात."
+  },
+  {
+    "id": 22,
+    "question": "Fargate long-running workloads साठी योग्य आहे का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only batch jobs",
+      "D": "Only short jobs"
+    },
+    "answer": "B",
+    "explanation": "Fargate long-running services आणि batch jobs दोन्ही support करते."
+  },
+  {
+    "id": 23,
+    "question": "Fargate मध्ये blue/green deployment कसे करता येते?",
+    "options": {
+      "A": "Manual",
+      "B": "ALB target groups वापरून",
+      "C": "DNS only",
+      "D": "Not supported"
+    },
+    "answer": "B",
+    "explanation": "ALB वापरून blue/green deployment करता येते."
+  },
+  {
+    "id": 24,
+    "question": "Fargate मध्ये secrets कसे manage करतात?",
+    "options": {
+      "A": "Hardcode",
+      "B": "AWS Secrets Manager",
+      "C": "SSM Parameter Store",
+      "D": "B आणि C दोन्ही"
+    },
+    "answer": "D",
+    "explanation": "Secrets Manager आणि Parameter Store supported आहेत."
+  },
+  {
+    "id": 25,
+    "question": "Fargate मध्ये container restart कसे होते?",
+    "options": {
+      "A": "Manual",
+      "B": "ECS Service द्वारे automatic",
+      "C": "OS reboot",
+      "D": "Not possible"
+    },
+    "answer": "B",
+    "explanation": "Service desired count maintain करते."
+  },
+  {
+    "id": 26,
+    "question": "Fargate मध्ये maximum control कुठे कमी असतो?",
+    "options": {
+      "A": "Application code",
+      "B": "Infrastructure आणि OS",
+      "C": "Networking",
+      "D": "Security groups"
+    },
+    "answer": "B",
+    "explanation": "OS आणि infrastructure control AWS कडे असतो."
+  },
+  {
+    "id": 27,
+    "question": "Fargate आणि ECS on EC2 मधील मुख्य फरक काय?",
+    "options": {
+      "A": "Containers",
+      "B": "Infrastructure management",
+      "C": "IAM roles",
+      "D": "Load balancers"
+    },
+    "answer": "B",
+    "explanation": "Fargate serverless आहे, EC2 मध्ये infra user manage करतो."
+  },
+  {
+    "id": 28,
+    "question": "Fargate मध्ये maintenance कोण करतो?",
+    "options": {
+      "A": "User",
+      "B": "AWS",
+      "C": "ECS Agent",
+      "D": "DevOps team"
+    },
+    "answer": "B",
+    "explanation": "Patching आणि maintenance AWS करते."
+  },
+  {
+    "id": 29,
+    "question": "Fargate मध्ये GPU workloads चालतात का?",
+    "options": {
+      "A": "Yes",
+      "B": "No",
+      "C": "Only EC2",
+      "D": "Only Lambda"
+    },
+    "answer": "B",
+    "explanation": "GPU workloads साठी ECS on EC2 वापरावे लागते."
+  },
+  {
+    "id": 30,
+    "question": "Fargate batch jobs साठी योग्य आहे का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only streaming",
+      "D": "Only APIs"
+    },
+    "answer": "B",
+    "explanation": "Fargate batch आणि scheduled jobs साठी योग्य आहे."
+  },
+  {
+    "id": 31,
+    "question": "Fargate scheduled tasks कसे चालवतात?",
+    "options": {
+      "A": "Cron on EC2",
+      "B": "EventBridge rules",
+      "C": "Lambda only",
+      "D": "Manual"
+    },
+    "answer": "B",
+    "explanation": "EventBridge वापरून scheduled tasks चालवतात."
+  },
+  {
+    "id": 32,
+    "question": "Fargate मध्ये container isolation कशी मिळते?",
+    "options": {
+      "A": "Shared VM",
+      "B": "Strong isolation per task",
+      "C": "No isolation",
+      "D": "Docker only"
+    },
+    "answer": "B",
+    "explanation": "प्रत्येक task isolated compute environment मध्ये run होतो."
+  },
+  {
+    "id": 33,
+    "question": "Fargate मध्ये compliance कशी सुधारते?",
+    "options": {
+      "A": "Manual audits",
+      "B": "Less infra management",
+      "C": "No security",
+      "D": "No logs"
+    },
+    "answer": "B",
+    "explanation": "AWS-managed infra मुळे compliance सोपे होते."
+  },
+  {
+    "id": 34,
+    "question": "Fargate मध्ये VPC configuration कोण करतो?",
+    "options": {
+      "A": "AWS",
+      "B": "User",
+      "C": "ECS Agent",
+      "D": "Auto Scaling"
+    },
+    "answer": "B",
+    "explanation": "User VPC, subnets आणि security groups define करतो."
+  },
+  {
+    "id": 35,
+    "question": "Fargate मध्ये cost optimization कसे करता येते?",
+    "options": {
+      "A": "Overprovisioning",
+      "B": "Right-sizing CPU/Memory",
+      "C": "Always On-Demand",
+      "D": "No scaling"
+    },
+    "answer": "B",
+    "explanation": "Proper CPU/Memory selection मुळे cost कमी होतो."
+  },
+  {
+    "id": 36,
+    "question": "Fargate Spot कशासाठी best आहे?",
+    "options": {
+      "A": "Mission-critical apps",
+      "B": "Fault-tolerant workloads",
+      "C": "Databases",
+      "D": "Stateful apps"
+    },
+    "answer": "B",
+    "explanation": "Interruptions tolerate करणाऱ्या workloads साठी योग्य आहे."
+  },
+  {
+    "id": 37,
+    "question": "Fargate मध्ये stateful applications चालू शकतात का?",
+    "options": {
+      "A": "No",
+      "B": "Yes, with EFS",
+      "C": "Only databases",
+      "D": "Only cache"
+    },
+    "answer": "B",
+    "explanation": "EFS वापरून stateful apps चालवता येतात."
+  },
+  {
+    "id": 38,
+    "question": "Fargate मध्ये container health checks कुठे define होतात?",
+    "options": {
+      "A": "Cluster",
+      "B": "Task Definition",
+      "C": "Service",
+      "D": "ALB only"
+    },
+    "answer": "B",
+    "explanation": "Health checks task definition मध्ये define होतात."
+  },
+  {
+    "id": 39,
+    "question": "Fargate मध्ये maximum execution time limit आहे का?",
+    "options": {
+      "A": "Yes, 15 minutes",
+      "B": "Yes, 1 hour",
+      "C": "No hard limit",
+      "D": "Depends on region"
+    },
+    "answer": "C",
+    "explanation": "Fargate मध्ये Lambda सारखी time limit नाही."
+  },
+  {
+    "id": 40,
+    "question": "Fargate container failures कसे handle करतो?",
+    "options": {
+      "A": "Ignore",
+      "B": "Automatic restart via service",
+      "C": "Manual fix",
+      "D": "Cluster shutdown"
+    },
+    "answer": "B",
+    "explanation": "Service desired count maintain करते."
+  },
+  {
+    "id": 41,
+    "question": "Fargate मध्ये deployment type कोणते supported आहेत?",
+    "options": {
+      "A": "Rolling update",
+      "B": "Blue/Green",
+      "C": "Canary",
+      "D": "वरील सर्व"
+    },
+    "answer": "D",
+    "explanation": "ALB आणि ECS वापरून विविध deployment strategies वापरता येतात."
+  },
+  {
+    "id": 42,
+    "question": "Fargate मध्ये container metrics कुठे दिसतात?",
+    "options": {
+      "A": "EC2 console",
+      "B": "CloudWatch",
+      "C": "S3",
+      "D": "IAM"
+    },
+    "answer": "B",
+    "explanation": "CloudWatch मध्ये CPU, Memory metrics दिसतात."
+  },
+  {
+    "id": 43,
+    "question": "Fargate मध्ये Docker daemon access मिळते का?",
+    "options": {
+      "A": "Yes",
+      "B": "No",
+      "C": "Read-only",
+      "D": "Only root"
+    },
+    "answer": "B",
+    "explanation": "Docker daemon AWS managed असतो."
+  },
+  {
+    "id": 44,
+    "question": "Fargate multi-container tasks support करतो का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only single container",
+      "D": "Only sidecars"
+    },
+    "answer": "B",
+    "explanation": "एकाच task मध्ये multiple containers define करता येतात."
+  },
+  {
+    "id": 45,
+    "question": "Fargate sidecar pattern support करतो का?",
+    "options": {
+      "A": "No",
+      "B": "Yes",
+      "C": "Only EC2",
+      "D": "Only EKS"
+    },
+    "answer": "B",
+    "explanation": "Logging, monitoring sidecars वापरता येतात."
+  },
+  {
+    "id": 46,
+    "question": "Fargate मध्ये cluster capacity planning आवश्यक आहे का?",
+    "options": {
+      "A": "Yes",
+      "B": "No",
+      "C": "Sometimes",
+      "D": "Only Spot"
+    },
+    "answer": "B",
+    "explanation": "Capacity planning AWS manage करते."
+  },
+  {
+    "id": 47,
+    "question": "Fargate मध्ये environment variables कुठे define होतात?",
+    "options": {
+      "A": "Cluster",
+      "B": "Task Definition",
+      "C": "Service",
+      "D": "IAM"
+    },
+    "answer": "B",
+    "explanation": "Environment variables task definition मध्ये define होतात."
+  },
+  {
+    "id": 48,
+    "question": "Fargate मध्ये zero-downtime deployments कसे शक्य होतात?",
+    "options": {
+      "A": "Manual restart",
+      "B": "Service scheduler आणि load balancer",
+      "C": "DNS only",
+      "D": "Snapshots"
+    },
+    "answer": "B",
+    "explanation": "ECS scheduler आणि ALB मुळे zero-downtime deployments होतात."
+  },
+  {
+    "id": 49,
+    "question": "Fargate कुठल्या प्रकारच्या users साठी best आहे?",
+    "options": {
+      "A": "Infra-heavy teams",
+      "B": "Developers ज्यांना infra manage नको आहे",
+      "C": "Only sysadmins",
+      "D": "Only networking teams"
+    },
+    "answer": "B",
+    "explanation": "Developers साठी serverless container experience देते."
+  },
+  {
+    "id": 50,
+    "question": "AWS Fargate वापरण्याचा मुख्य फायदा काय आहे?",
+    "options": {
+      "A": "Full OS control",
+      "B": "No server management आणि easy scaling",
+      "C": "Lowest possible cost",
+      "D": "Manual scaling"
+    },
+    "answer": "B",
+    "explanation": "Fargate server management eliminate करून scalability सोपी करते."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

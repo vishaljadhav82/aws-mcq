@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Compute Services Menu</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #232f3e;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Top level */
+.navbar > ul {
+    display: flex;
+}
+
+.navbar li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    background-color: #37475a;
+}
+
+/* First dropdown */
+.navbar > ul > li > ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background-color: #37475a;
+    z-index: 1000;
+}
+
+/* Side dropdowns */
+.navbar li ul li ul {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 260px;
+    background-color: #4a5a72;
+}
+
+/* Show on hover (desktop) */
+.navbar li:hover > ul {
+    display: block;
+}
+
+/* Click-open support (mobile) */
+.navbar li.open > ul {
+    display: block;
+}
+
+/* Arrow indicators */
+.has-children > a::after {
+    content: " ▶";
+    float: right;
+    font-size: 12px;
+}
+
+.navbar > ul > .has-children > a::after {
+    content: " ▼";
+}
+
+/* ================= QUIZ CSS (ADDED) ================= */
+
+.quiz-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.option {
+    background: #f4f4f4;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.option:hover {
+    background: #e0e0e0;
+}
+
+.correct {
+    background: #c8e6c9 !important;
+}
+
+.wrong {
+    background: #ffcdd2 !important;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.explanation {
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.next-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #232f3e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<ul>
+    <li><a href="#">Virtual Servers</a>
+        <ul>
+            <li><a href="/compute/ec2/ec2.html">Amazon EC2</a>
+                <ul>
+                    <li><a href="#">Instance Types</a>
+                        <ul>
+                            <li><a href="/compute/ec2/instanceTypes/gp.html">General Purpose</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/co.html">Compute Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/mo.html">Memory Optimized</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/gpu.html">GPU / Accelerated</a></li>
+                            <li><a href="/compute/ec2/instanceTypes/so.html">Storage Optimized</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pricing Options</a>
+                        <ul>
+                            <li><a href="/compute/ec2/pricingOptions/od.html">On-Demand</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/reserved.html">Reserved</a></li>
+                            <li><a href="/compute/ec2/pricingOptions/sp.html">Spot Instances</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Features</a>
+                        <ul>
+                            <li><a href="/compute/ec2/features/as.html">Auto Scaling</a></li>
+                            <li><a href="/compute/ec2/features/elb.html">Elastic Load Balancing</a></li>
+                            <li><a href="/compute/ec2/features/eib.html">EC2 Image Builder</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="/compute/ec2/lightshell.html">Amazon Lightsail</a></li>
+            <li><a href="/compute/ec2/vm-ex.html">VM Import/Export</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Containers & Orchestration</a>
+        <ul>
+            <li><a href="/compute/containers/ecs/ecs.html">Amazon ECS</a>
+                <ul>
+                    <li><a href="/compute/containers/ecs/ecs-ec2.html">ECS on EC2</a></li>
+                    <li><a href="/compute/containers/ecs/fargate.html">ECS on Fargate</a></li>
+                    <li><a href="/compute/containers/ecs/service-discovery.html">Service Discovery</a></li>
+                    <li><a href="/compute/containers/ecs/task-definitions.html">Task Definitions</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/eks/eks.html">Amazon EKS</a>
+                <ul>
+                    <li><a href="/compute/containers/eks/eks-ec2.html">EKS on EC2</a></li>
+                    <li><a href="/compute/containers/eks/eks-fargate.html">EKS on Fargate</a></li>
+                    <li><a href="/compute/containers/eks/manaed-node-groups.html">Managed Node Groups</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/containers/app-runner.html">AWS App Runner</a></li>
+            <li><a href="/compute/containers/bottlerocket.html">AWS Bottlerocket</a></li>
+            <li><a href="/compute/containers/copilot-cli.html">AWS Copilot CLI</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Serverless Compute</a>
+        <ul>
+            <li><a href="/compute/serverless/lambda/lambda.html">AWS Lambda</a>
+                <ul>
+                    <li><a href="/compute/serverless/lambda/event-sources.html">Event Sources</a></li>
+                    <li><a href="/compute/serverless/lambda/layers-extentions.html">Layers & Extensions</a></li>
+                </ul>
+            </li>
+            <li><a href="#">AWS Lambda@Edge</a></li>
+            <li><a href="/compute/serverless/fargate.html">AWS Fargate</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">HPC & Specialized</a>
+        <ul>
+            <li><a href="/compute/hpc/batch.html">AWS Batch</a></li>
+            <li><a href="/compute/hpc/beanstalk.html">AWS Elastic Beanstalk</a></li>
+            <li><a href="/compute/hpc/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hpc/wavelength.html">AWS Wavelength</a></li>
+            <li><a href="/compute/hpc/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hpc/hpc.html">AWS HPC</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Edge & IoT Compute</a>
+        <ul>
+            <li><a href="/compute/edge-iot-compute/greengrass.html">AWS IoT Greengrass</a></li>
+            <li><a href="#">AWS Snow Family</a>
+                <ul>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowcone.html">Snowcone</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowball.html">Snowball</a></li>
+                    <li><a href="/compute/edge-iot-compute/snow-family/snowmobile.html">Snowmobile</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/edge-iot-compute/cloudfront-functions.html">AWS CloudFront Functions</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">ML & AI Compute</a>
+        <ul>
+            <li><a href="#">Amazon SageMaker</a>
+                <ul>
+                    <li><a href="/compute/ai-ml/sagemaker/traning.html">Training</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/inference.html">Inference</a></li>
+                    <li><a href="/compute/ai-ml/sagemaker/model-deployement.html">Model Deployment</a></li>
+                </ul>
+            </li>
+            <li><a href="/compute/ai-ml/deepLearning-AMI-Conatainers.html">AWS Deep Learning AMIs / Containers</a></li>
+            <li><a href="/compute/ai-ml/tranium-infrentia.html">AWS Inferentia / Trainium</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#">Hybrid & On-Premises</a>
+        <ul>
+            <li><a href="/compute/hybrid/outposts.html">AWS Outposts</a></li>
+            <li><a href="/compute/hybrid/vm-cloud.html">VMware Cloud on AWS</a></li>
+            <li><a href="/compute/hybrid/lz.html">AWS Local Zones</a></li>
+            <li><a href="/compute/hybrid/wavelength.html">AWS Wavelength</a></li>
+        </ul>
+    </li>
+</ul>
+</nav>
+
+
+<!-- ================= QUIZ HTML (ADDED) ================= -->
+<h1>Storage Optimized Instance MCQ</h1>
+<div class="quiz-container">
+    <div class="score"></div>
+    <div class="question"></div>
+    <div class="options"></div>
+    <div class="result"></div>
+    <div class="explanation"></div>
+    <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+/* Add classes + mobile click support */
+document.querySelectorAll(".navbar li").forEach(li => {
+    const submenu = li.querySelector("ul");
+    if (submenu) {
+        li.classList.add("has-children");
+
+        li.querySelector("a").addEventListener("click", e => {
+            if (window.innerWidth <= 992) {
+                e.preventDefault();
+                li.classList.toggle("open");
+            }
+        });
+    }
+});
+
+/* ===== JSON DATA (shortened example – add full 50 here) ===== */
+const mcqs = [
+  {
+    "id": 1,
+    "question": "AWS मध्ये Storage Optimized EC2 instances चा मुख्य उपयोग काय आहे?",
+    "options": {
+      "A": "High CPU performance",
+      "B": "Low memory workloads",
+      "C": "High IOPS आणि throughput",
+      "D": "Graphics rendering"
+    },
+    "answer": "C",
+    "explanation": "Storage Optimized instances high IOPS आणि throughput साठी design केलेले असतात."
+  },
+  {
+    "id": 2,
+    "question": "खालील पैकी कोणती EC2 Storage Optimized instance family आहे?",
+    "options": {
+      "A": "R6g",
+      "B": "I3",
+      "C": "C6i",
+      "D": "G5"
+    },
+    "answer": "B",
+    "explanation": "I family (I3, I4i) ही Storage Optimized instances साठी आहे."
+  },
+  {
+    "id": 3,
+    "question": "Storage Optimized instances कोणत्या workload साठी योग्य आहेत?",
+    "options": {
+      "A": "In-memory caching",
+      "B": "Distributed databases",
+      "C": "Email hosting",
+      "D": "Static websites"
+    },
+    "answer": "B",
+    "explanation": "Distributed databases ला high disk performance लागते."
+  },
+  {
+    "id": 4,
+    "question": "I3 instances मध्ये कोणत्या प्रकारचा storage वापरला जातो?",
+    "options": {
+      "A": "HDD",
+      "B": "Magnetic tape",
+      "C": "NVMe SSD",
+      "D": "S3"
+    },
+    "answer": "C",
+    "explanation": "I3 instances NVMe SSD storage वापरतात."
+  },
+  {
+    "id": 5,
+    "question": "AWS मध्ये Storage Optimized instances चा primary benefit काय आहे?",
+    "options": {
+      "A": "Low latency disk access",
+      "B": "Low cost CPU",
+      "C": "More GPU cores",
+      "D": "More RAM"
+    },
+    "answer": "A",
+    "explanation": "Low latency disk access हा मुख्य फायदा आहे."
+  },
+  {
+    "id": 6,
+    "question": "NoSQL databases साठी कोणती instance family योग्य आहे?",
+    "options": {
+      "A": "T3",
+      "B": "I4i",
+      "C": "M5",
+      "D": "C5"
+    },
+    "answer": "B",
+    "explanation": "I4i instances high-performance NoSQL databases साठी योग्य आहेत."
+  },
+  {
+    "id": 7,
+    "question": "Storage Optimized instances मध्ये data कुठे store होते?",
+    "options": {
+      "A": "EFS",
+      "B": "Instance Store",
+      "C": "Glacier",
+      "D": "S3 only"
+    },
+    "answer": "B",
+    "explanation": "Storage Optimized instances local instance store वापरतात."
+  },
+  {
+    "id": 8,
+    "question": "Instance store चा मुख्य disadvantage काय आहे?",
+    "options": {
+      "A": "Low speed",
+      "B": "High latency",
+      "C": "Data persistence नाही",
+      "D": "Limited OS support"
+    },
+    "answer": "C",
+    "explanation": "Instance stop/terminate केल्यावर data lost होतो."
+  },
+  {
+    "id": 9,
+    "question": "Storage Optimized instances कोणत्या use case साठी योग्य नाहीत?",
+    "options": {
+      "A": "Data warehousing",
+      "B": "Log processing",
+      "C": "Boot volume storage",
+      "D": "High IOPS databases"
+    },
+    "answer": "C",
+    "explanation": "Boot volume साठी EBS वापरले जाते."
+  },
+  {
+    "id": 10,
+    "question": "AWS मध्ये H1 instances कशासाठी design केल्या आहेत?",
+    "options": {
+      "A": "Low latency SSD",
+      "B": "High throughput HDD",
+      "C": "GPU workloads",
+      "D": "Memory caching"
+    },
+    "answer": "B",
+    "explanation": "H1 instances high throughput HDD-based workloads साठी आहेत."
+  },
+  {
+    "id": 11,
+    "question": "Big data analytics साठी कोणती Storage Optimized instance योग्य आहे?",
+    "options": {
+      "A": "I3",
+      "B": "T3",
+      "C": "R5",
+      "D": "G4"
+    },
+    "answer": "A",
+    "explanation": "I3 instances big data analytics साठी योग्य आहेत."
+  },
+  {
+    "id": 12,
+    "question": "Storage Optimized instances मध्ये RAID configuration का वापरली जाते?",
+    "options": {
+      "A": "Security साठी",
+      "B": "Performance वाढवण्यासाठी",
+      "C": "Cost कमी करण्यासाठी",
+      "D": "Networking साठी"
+    },
+    "answer": "B",
+    "explanation": "RAID performance वाढवते."
+  },
+  {
+    "id": 13,
+    "question": "AWS मध्ये I4i instances कोणत्या प्रकारच्या SSD वापरतात?",
+    "options": {
+      "A": "SATA SSD",
+      "B": "NVMe SSD",
+      "C": "HDD",
+      "D": "Optical"
+    },
+    "answer": "B",
+    "explanation": "I4i instances NVMe SSD वापरतात."
+  },
+  {
+    "id": 14,
+    "question": "ElasticSearch clusters साठी Storage Optimized instances का वापरले जातात?",
+    "options": {
+      "A": "High RAM",
+      "B": "High disk I/O",
+      "C": "GPU support",
+      "D": "Low cost"
+    },
+    "answer": "B",
+    "explanation": "ElasticSearch ला high disk I/O लागतो."
+  },
+  {
+    "id": 15,
+    "question": "Storage Optimized instances मध्ये CPU चा role काय असतो?",
+    "options": {
+      "A": "No role",
+      "B": "Support data processing",
+      "C": "Only networking",
+      "D": "Only booting"
+    },
+    "answer": "B",
+    "explanation": "CPU data processing साठी वापरला जातो."
+  },
+  {
+    "id": 16,
+    "question": "Which AWS instance is best for high-frequency OLTP databases?",
+    "options": {
+      "A": "I4i",
+      "B": "T2",
+      "C": "M1",
+      "D": "G3"
+    },
+    "answer": "A",
+    "explanation": "I4i instances OLTP databases साठी optimized आहेत."
+  },
+  {
+    "id": 17,
+    "question": "Storage Optimized instances मध्ये EBS attach करता येते का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय",
+      "C": "फक्त HDD साठी",
+      "D": "फक्त root volume"
+    },
+    "answer": "B",
+    "explanation": "EBS volumes attach करता येतात."
+  },
+  {
+    "id": 18,
+    "question": "AWS मध्ये D2 instances कशासाठी वापरले जातात?",
+    "options": {
+      "A": "High IOPS SSD",
+      "B": "Dense HDD storage",
+      "C": "ML training",
+      "D": "In-memory cache"
+    },
+    "answer": "B",
+    "explanation": "D2 instances dense HDD storage साठी आहेत."
+  },
+  {
+    "id": 19,
+    "question": "Storage Optimized instances मध्ये latency कमी कशामुळे असते?",
+    "options": {
+      "A": "More RAM",
+      "B": "Local storage",
+      "C": "Extra CPU",
+      "D": "Network acceleration"
+    },
+    "answer": "B",
+    "explanation": "Local instance store मुळे latency कमी असते."
+  },
+  {
+    "id": 20,
+    "question": "AWS मध्ये Storage Optimized instances चा billing कसा होतो?",
+    "options": {
+      "A": "Per GB stored",
+      "B": "Per request",
+      "C": "Per hour/second",
+      "D": "Free tier"
+    },
+    "answer": "C",
+    "explanation": "EC2 instances per second/hour billed होतात."
+  },
+  {
+    "id": 21,
+    "question": "Log analytics साठी Storage Optimized instances का वापरतात?",
+    "options": {
+      "A": "Low memory",
+      "B": "Fast read/write",
+      "C": "GPU support",
+      "D": "Cheap CPU"
+    },
+    "answer": "B",
+    "explanation": "Log analytics मध्ये fast disk I/O लागतो."
+  },
+  {
+    "id": 22,
+    "question": "AWS मध्ये H1 instances कोणत्या disk type वर आधारित आहेत?",
+    "options": {
+      "A": "NVMe SSD",
+      "B": "SATA SSD",
+      "C": "High-density HDD",
+      "D": "EBS only"
+    },
+    "answer": "C",
+    "explanation": "H1 instances high-density HDD वापरतात."
+  },
+  {
+    "id": 23,
+    "question": "Storage Optimized instances चा वापर streaming analytics मध्ये का होतो?",
+    "options": {
+      "A": "Low network cost",
+      "B": "High throughput storage",
+      "C": "High GPU power",
+      "D": "Simple setup"
+    },
+    "answer": "B",
+    "explanation": "Streaming analytics ला high throughput लागतो."
+  },
+  {
+    "id": 24,
+    "question": "Which workload does NOT benefit from Storage Optimized instances?",
+    "options": {
+      "A": "Data warehousing",
+      "B": "Search indexing",
+      "C": "High IOPS databases",
+      "D": "Simple web hosting"
+    },
+    "answer": "D",
+    "explanation": "Simple web hosting ला high storage I/O लागत नाही."
+  },
+  {
+    "id": 25,
+    "question": "AWS मध्ये I3en instances कशासाठी optimize केलेले आहेत?",
+    "options": {
+      "A": "Low latency SSD",
+      "B": "High capacity NVMe storage",
+      "C": "GPU workloads",
+      "D": "Memory caching"
+    },
+    "answer": "B",
+    "explanation": "I3en instances high capacity NVMe storage देतात."
+  },
+  {
+    "id": 26,
+    "question": "Storage Optimized instances मध्ये data durability कशी ensure करावी?",
+    "options": {
+      "A": "Only instance store वापरून",
+      "B": "Replication/Backup वापरून",
+      "C": "Stopping instance",
+      "D": "RAID 0 only"
+    },
+    "answer": "B",
+    "explanation": "Replication किंवा backups आवश्यक असतात."
+  },
+  {
+    "id": 27,
+    "question": "AWS मध्ये D2 instances कोणत्या use case साठी योग्य आहेत?",
+    "options": {
+      "A": "OLTP databases",
+      "B": "Data lakes",
+      "C": "ML inference",
+      "D": "Web servers"
+    },
+    "answer": "B",
+    "explanation": "D2 instances data lakes साठी वापरले जातात."
+  },
+  {
+    "id": 28,
+    "question": "Storage Optimized instances मध्ये network performance कशी असते?",
+    "options": {
+      "A": "Low",
+      "B": "Moderate",
+      "C": "High",
+      "D": "Not available"
+    },
+    "answer": "C",
+    "explanation": "High network throughput support केला जातो."
+  },
+  {
+    "id": 29,
+    "question": "AWS मध्ये Storage Optimized instances Auto Scaling मध्ये वापरता येतात का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय",
+      "C": "फक्त manual",
+      "D": "फक्त Spot"
+    },
+    "answer": "B",
+    "explanation": "Auto Scaling groups मध्ये वापरता येतात."
+  },
+  {
+    "id": 30,
+    "question": "High-performance file systems साठी Storage Optimized instances का योग्य आहेत?",
+    "options": {
+      "A": "Low cost",
+      "B": "Fast disk access",
+      "C": "GPU support",
+      "D": "High RAM"
+    },
+    "answer": "B",
+    "explanation": "Fast disk access मुख्य कारण आहे."
+  },
+  {
+    "id": 31,
+    "question": "AWS मध्ये Storage Optimized instances bare metal मध्ये उपलब्ध आहेत का?",
+    "options": {
+      "A": "होय",
+      "B": "नाही",
+      "C": "फक्त HDD साठी",
+      "D": "फक्त SSD साठी"
+    },
+    "answer": "A",
+    "explanation": "Bare metal variants उपलब्ध आहेत."
+  },
+  {
+    "id": 32,
+    "question": "Which AWS service commonly uses Storage Optimized instances?",
+    "options": {
+      "A": "Amazon OpenSearch",
+      "B": "Amazon SES",
+      "C": "AWS IAM",
+      "D": "Amazon SNS"
+    },
+    "answer": "A",
+    "explanation": "OpenSearch ला high disk I/O लागतो."
+  },
+  {
+    "id": 33,
+    "question": "Storage Optimized instances मध्ये SSD wear leveling कशासाठी महत्त्वाचे आहे?",
+    "options": {
+      "A": "Security",
+      "B": "Performance",
+      "C": "Longevity",
+      "D": "Networking"
+    },
+    "answer": "C",
+    "explanation": "SSD lifespan वाढवण्यासाठी wear leveling गरजेचे आहे."
+  },
+  {
+    "id": 34,
+    "question": "AWS मध्ये I4i instances कोणत्या processor वर आधारित आहेत?",
+    "options": {
+      "A": "AMD EPYC",
+      "B": "Intel Xeon",
+      "C": "ARM Graviton",
+      "D": "IBM Power"
+    },
+    "answer": "B",
+    "explanation": "I4i instances Intel Xeon processors वापरतात."
+  },
+  {
+    "id": 35,
+    "question": "Storage Optimized instances चा वापर time-series databases मध्ये का होतो?",
+    "options": {
+      "A": "Low latency writes",
+      "B": "GPU support",
+      "C": "Cheap storage",
+      "D": "Low memory usage"
+    },
+    "answer": "A",
+    "explanation": "Time-series databases ला fast writes लागतात."
+  },
+  {
+    "id": 36,
+    "question": "Which instance is best for large-scale data ingestion?",
+    "options": {
+      "A": "I3en",
+      "B": "T3",
+      "C": "R5",
+      "D": "C5"
+    },
+    "answer": "A",
+    "explanation": "I3en large-scale ingestion साठी योग्य आहे."
+  },
+  {
+    "id": 37,
+    "question": "Storage Optimized instances वापरताना मुख्य limitation काय आहे?",
+    "options": {
+      "A": "Low CPU",
+      "B": "Ephemeral storage",
+      "C": "Low RAM",
+      "D": "No networking"
+    },
+    "answer": "B",
+    "explanation": "Instance store ephemeral असतो."
+  },
+  {
+    "id": 38,
+    "question": "AWS मध्ये I family instances कोणत्या category मध्ये येतात?",
+    "options": {
+      "A": "General purpose",
+      "B": "Compute optimized",
+      "C": "Storage optimized",
+      "D": "Accelerated computing"
+    },
+    "answer": "C",
+    "explanation": "I family ही Storage Optimized आहे."
+  },
+  {
+    "id": 39,
+    "question": "Storage Optimized instances मध्ये throughput कशावर अवलंबून असतो?",
+    "options": {
+      "A": "CPU cores",
+      "B": "Disk type आणि count",
+      "C": "RAM size",
+      "D": "Region"
+    },
+    "answer": "B",
+    "explanation": "Disk type आणि संख्या throughput ठरवतात."
+  },
+  {
+    "id": 40,
+    "question": "AWS मध्ये Storage Optimized instances साठी best practice काय आहे?",
+    "options": {
+      "A": "Single disk वापरणे",
+      "B": "RAID 0 configuration",
+      "C": "Stop instance regularly",
+      "D": "Disable backups"
+    },
+    "answer": "B",
+    "explanation": "RAID 0 performance maximize करते."
+  },
+  {
+    "id": 41,
+    "question": "Storage Optimized instances चा वापर blockchain workloads मध्ये का होतो?",
+    "options": {
+      "A": "High disk writes",
+      "B": "GPU mining",
+      "C": "Low memory",
+      "D": "Cheap hosting"
+    },
+    "answer": "A",
+    "explanation": "Blockchain मध्ये heavy disk writes होतात."
+  },
+  {
+    "id": 42,
+    "question": "AWS मध्ये Storage Optimized instances Spot pricing मध्ये वापरता येतात का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय",
+      "C": "फक्त D2",
+      "D": "फक्त I3"
+    },
+    "answer": "B",
+    "explanation": "Spot pricing supported आहे."
+  },
+  {
+    "id": 43,
+    "question": "Which workload requires both high IOPS and low latency?",
+    "options": {
+      "A": "Backup storage",
+      "B": "OLTP databases",
+      "C": "Cold archives",
+      "D": "Email services"
+    },
+    "answer": "B",
+    "explanation": "OLTP databases ला high IOPS आणि low latency लागते."
+  },
+  {
+    "id": 44,
+    "question": "Storage Optimized instances मध्ये snapshot कसे घ्यावे?",
+    "options": {
+      "A": "Instance store snapshot directly",
+      "B": "EBS volumes वापरून",
+      "C": "Automatically stored",
+      "D": "Not possible"
+    },
+    "answer": "B",
+    "explanation": "Instance store snapshot direct शक्य नाही."
+  },
+  {
+    "id": 45,
+    "question": "AWS मध्ये D2 instances कोणत्या storage media वर आधारित आहेत?",
+    "options": {
+      "A": "NVMe SSD",
+      "B": "SATA SSD",
+      "C": "HDD",
+      "D": "EBS only"
+    },
+    "answer": "C",
+    "explanation": "D2 instances HDD-based आहेत."
+  },
+  {
+    "id": 46,
+    "question": "Storage Optimized instances मध्ये durability कशी वाढवता येते?",
+    "options": {
+      "A": "Single AZ वापरून",
+      "B": "Multi-node replication",
+      "C": "Stopping instances",
+      "D": "More CPU"
+    },
+    "answer": "B",
+    "explanation": "Replication durability वाढवते."
+  },
+  {
+    "id": 47,
+    "question": "Which AWS instance family replaced older I2 instances?",
+    "options": {
+      "A": "I3",
+      "B": "D2",
+      "C": "H1",
+      "D": "M4"
+    },
+    "answer": "A",
+    "explanation": "I3 ने I2 instances replace केल्या."
+  },
+  {
+    "id": 48,
+    "question": "Storage Optimized instances चा वापर recommendation engines मध्ये का होतो?",
+    "options": {
+      "A": "High disk read speed",
+      "B": "GPU support",
+      "C": "Low memory",
+      "D": "Cheap instances"
+    },
+    "answer": "A",
+    "explanation": "Recommendation engines ला fast reads लागतात."
+  },
+  {
+    "id": 49,
+    "question": "AWS मध्ये Storage Optimized instances Nitro system वापरतात का?",
+    "options": {
+      "A": "नाही",
+      "B": "होय",
+      "C": "फक्त HDD साठी",
+      "D": "फक्त SSD साठी"
+    },
+    "answer": "B",
+    "explanation": "Modern Storage Optimized instances Nitro वापरतात."
+  },
+  {
+    "id": 50,
+    "question": "Storage Optimized instances वापरण्याचा मुख्य disadvantage काय आहे?",
+    "options": {
+      "A": "Low performance",
+      "B": "High cost",
+      "C": "No CPU",
+      "D": "No networking"
+    },
+    "answer": "B",
+    "explanation": "High-performance storage मुळे cost जास्त असते."
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.querySelector(".question");
+const optionsEl = document.querySelector(".options");
+const resultEl = document.querySelector(".result");
+const explanationEl = document.querySelector(".explanation");
+const scoreEl = document.querySelector(".score");
+
+function loadQuestion() {
+    answered = false;
+    const q = mcqs[currentIndex];
+
+    scoreEl.textContent = `Score: ${score} / ${mcqs.length}`;
+    questionEl.textContent = `${currentIndex + 1}. ${q.question}`;
+
+    optionsEl.innerHTML = "";
+    resultEl.textContent = "";
+    explanationEl.textContent = "";
+
+    for (let key in q.options) {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = `${key}. ${q.options[key]}`;
+        div.onclick = () => checkAnswer(div, key);
+        optionsEl.appendChild(div);
+    }
+}
+
+function checkAnswer(element, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correct = mcqs[currentIndex].answer;
+    const options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if (selected === correct) {
+        element.classList.add("correct");
+        resultEl.textContent = "✅ बरोबर उत्तर!";
+        score++;
+    } else {
+        element.classList.add("wrong");
+        resultEl.textContent = "❌ चुकलेलं उत्तर!";
+        options.forEach(opt => {
+            if (opt.textContent.startsWith(correct)) {
+                opt.classList.add("correct");
+            }
+        });
+    }
+
+    explanationEl.textContent = mcqs[currentIndex].explanation;
+}
+
+function nextQuestion() {
+    if (currentIndex < mcqs.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        questionEl.textContent = "🎉 Test Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.textContent = `Final Score: ${score} / ${mcqs.length}`;
+        explanationEl.textContent = "";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
